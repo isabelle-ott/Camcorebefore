@@ -2,6 +2,27 @@ add_executable(camcore_unit_test
     version_test.cpp
 )
 
+target_compile_options(camcore_unit_test
+    PUBLIC
+    -Wall
+    -Wextra
+    -Werror
+    -Wpedantic
+)
+
+if(CAMCORE_ENABLE_SANITIZERS)
+    target_compile_options(camcore_unit_test
+        PRIVATE
+            -fsanitize=address,undefined
+            -fno-omit-frame-pointer
+    )
+
+    target_link_options(camcore_unit_test
+        PRIVATE
+            -fsanitize=address,undefined
+    )
+endif()
+
 target_link_libraries(camcore_unit_test 
     PRIVATE 
         CamCore::camcore
