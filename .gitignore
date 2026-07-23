@@ -1,0 +1,18 @@
+# 敏感信息与密钥
+.env
+.env.*
+*.pem
+*.key
+
+# 编译与构建产物
+build/
+devel/
+bin/
+*.o
+*.so
+
+# IDE 与编辑器配置
+.vscode/
+.idea/
+.cursor/
+.cursorrules
