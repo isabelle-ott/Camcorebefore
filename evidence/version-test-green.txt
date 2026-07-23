@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 1: VersionTest.ReturnsProjectVersion
+1/1 Test #1: VersionTest.ReturnsProjectVersion ...   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec

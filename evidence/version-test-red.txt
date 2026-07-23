@@ -1,0 +1,36 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 1: VersionTest.ReturnsProjectVersion
+1/1 Test #1: VersionTest.ReturnsProjectVersion ...***Failed    0.00 sec
+Running main() from /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = VersionTest.ReturnsProjectVersion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VersionTest
+[ RUN      ] VersionTest.ReturnsProjectVersion
+/home/luka/Documents/camcore/tests/version_test.cpp:6: Failure
+Expected equality of these values:
+  camcore::version()
+    Which is: "0.1.0"
+  "0.2.0"
+    Which is: 0x5c6c9fe9704c
+
+[  FAILED  ] VersionTest.ReturnsProjectVersion (0 ms)
+[----------] 1 test from VersionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] VersionTest.ReturnsProjectVersion
+
+ 1 FAILED TEST
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+
+The following tests FAILED:
+	  1 - VersionTest.ReturnsProjectVersion (Failed)
+Errors while running CTest
