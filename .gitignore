@@ -1,8 +1,10 @@
 # 敏感信息与密钥
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+
 
 # 编译与构建产物
 build/
