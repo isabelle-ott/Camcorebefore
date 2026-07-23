@@ -10,11 +10,12 @@ target_compile_options(camcore_unit_test
     -Wpedantic
 )
 
+
 if(CAMCORE_ENABLE_SANITIZERS)
     target_compile_options(camcore_unit_test
         PRIVATE
-            -fsanitize=address,undefined
-            -fno-omit-frame-pointer
+            -fsanitize=address,undefined    #Asan UBSan
+            -fno-omit-frame-pointer         #保留帧指针
     )
 
     target_link_options(camcore_unit_test
