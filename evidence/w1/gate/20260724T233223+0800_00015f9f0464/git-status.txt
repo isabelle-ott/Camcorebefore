@@ -1,0 +1,4 @@
+ M Makefile
+ M docs/agent_snapshots/2026-07-24-2.md
+?? docs/agent_snapshots/W1.md
+?? docs/agent_snapshots/final_misson.md
