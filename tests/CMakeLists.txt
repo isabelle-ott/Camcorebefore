@@ -1,5 +1,6 @@
 add_executable(camcore_unit_test
     version_test.cpp
+    doctor_test.cpp
 )
 
 target_compile_options(camcore_unit_test

@@ -9,7 +9,17 @@ option(CAMCORE_ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 
 add_library(camcore STATIC
     src/version.cpp
+    src/doctor.cpp
 )
+
+include(FetchContent)
+
+FetchContent_Declare(
+    nlohmann_json
+    URL
+    https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+)
+FetchContent_MakeAvailable(nlohmann_json)
 
 add_library(CamCore::camcore ALIAS camcore)
 
@@ -29,10 +39,36 @@ if(CAMCORE_ENABLE_SANITIZERS)
     )
 endif()
 
+target_link_libraries(camcore
+    PUBLIC
+        nlohmann_json::nlohmann_json
+)
+
+add_executable(camcore_cli
+    src/main.cpp
+)
+
 target_include_directories(camcore
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+set_target_properties(camcore_cli
+    PROPERTIES
+        OUTPUT_NAME camcore
+)
+
+target_link_libraries(camcore_cli
+    PRIVATE
+        CamCore::camcore
+)
+
+if(CAMCORE_ENABLE_SANITIZERS)
+    target_link_options(camcore_cli
+        PRIVATE
+            -fsanitize=address,undefined
+    )
+endif()
 
 include(CTest)
 
