@@ -1,3 +1,4 @@
+#include "probe_result.hpp"
 #include "camcore/doctor.hpp"
 
 #include "camcore/version.hpp"
@@ -45,16 +46,19 @@ std::string_view probe_status_name(const ProbeStatus status) noexcept {
 
 } // namespace detail
 
+
 std::string doctor_report_json() {
-    const detail::ProbeStatus initial_status = detail::classify_probe_conclusion(
-        detail::ProbeConclusion::not_probed
-    );
-    const nlohmann::json unknown_probe = {
-        {"status", std::string(detail::probe_status_name(initial_status))},
-        {"summary", "probe not completed"},
-        {"evidence", nlohmann::json::array()},
-        {"reason", "not_implemented"}
+    const detail::ProbeResult initial_probe{
+        detail::classify_probe_conclusion(
+            detail::ProbeConclusion::not_probed
+        ),
+        "probe not completed",
+        {},
+        "not_implemented"
     };
+
+    const nlohmann::json unknown_probe =
+        detail::probe_result_to_json(initial_probe);
 
     const nlohmann::json report = {
         {"schema_version", 1},
@@ -69,7 +73,9 @@ std::string doctor_report_json() {
         }}
     };
 
-    return report.dump();//作用是把 JSON 对象转换成字符串
+    return report.dump();
 }
+
+
 
 } // namespace camcore

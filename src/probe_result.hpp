@@ -19,6 +19,6 @@ namespace camcore :: detail {
     [[nodiscard]] nlohmann::json probe_result_to_json(
         const ProbeResult& result
     );
-};
+}
 
 //不可变性：所有字段都是const,结果有自己的字符串和数组，不保存collector缓冲区的应用

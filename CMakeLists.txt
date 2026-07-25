@@ -10,6 +10,8 @@ option(CAMCORE_ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 add_library(camcore STATIC
     src/version.cpp
     src/doctor.cpp
+    src/probe_result.cpp
+    src/os_release.cpp
 )
 
 include(FetchContent)

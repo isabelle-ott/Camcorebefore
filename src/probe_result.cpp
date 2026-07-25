@@ -18,6 +18,6 @@ namespace camcore :: detail {
             {"summary", result.summary},
             {"evidence", result.evidence},
             {"reason", result.reason}
-        }
+        };
     }
 }

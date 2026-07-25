@@ -4,6 +4,7 @@
 #include <camcore/version.hpp>
 #include "../src/doctor_status.hpp"
 #include "../src/probe_result.hpp"
+#include "../src/os_release.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -197,4 +198,31 @@ TEST(ProbeResultTest, SerializesOptionalRecheckAfter) {
         actual.at("recheck_after").get<std::string>(),
         "2026-07-30T00:00:00+08:00"
     );
+}
+
+TEST(OsReleaseParserTest, ParsesRequiredFields) {
+    const auto result = camcore::detail::parse_os_release(
+        "NAME=\"Ubuntu\"\n"
+        "ID=ubuntu\n"
+        "VERSION_ID=\"24.04\"\n"
+    );
+
+    EXPECT_EQ(result.status, camcore::detail::ProbeStatus::verified);
+    EXPECT_EQ(result.summary, "os-release metadata verified");
+    ASSERT_EQ(result.evidence.size(), 2U);
+    EXPECT_EQ(result.evidence.at(0), "ID=ubuntu");
+    EXPECT_EQ(result.evidence.at(1), "VERSION_ID=24.04");
+    EXPECT_EQ(result.reason, "required_fields_present");
+}
+
+TEST(OsReleaseParserTest, ReturnsUnknownForMissingOrMalformedFields) {
+    const auto result = camcore::detail::parse_os_release(
+        "NAME=\"Ubuntu\"\n"
+        "ID=ubuntu\n"
+        "VERSION_ID\n"
+    );
+
+    EXPECT_EQ(result.status, camcore::detail::ProbeStatus::unknown);
+    EXPECT_EQ(result.summary, "os-release metadata incomplete");
+    EXPECT_EQ(result.reason, "missing_required_fields");
 }

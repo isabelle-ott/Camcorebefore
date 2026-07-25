@@ -1,0 +1,33 @@
+ninja: no work to do.
+Running main() from /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 7 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from VersionTest
+[ RUN      ] VersionTest.ReturnsProjectVersion
+[       OK ] VersionTest.ReturnsProjectVersion (0 ms)
+[----------] 1 test from VersionTest (0 ms total)
+
+[----------] 2 tests from DoctorContractTest
+[ RUN      ] DoctorContractTest.ProbeStatusValuesAreFrozen
+[       OK ] DoctorContractTest.ProbeStatusValuesAreFrozen (0 ms)
+[ RUN      ] DoctorContractTest.ProbeConclusionsMapToHonestStatuses
+[       OK ] DoctorContractTest.ProbeConclusionsMapToHonestStatuses (0 ms)
+[----------] 2 tests from DoctorContractTest (0 ms total)
+
+[----------] 1 test from DoctorTest
+[ RUN      ] DoctorTest.DoctorReportJson
+[       OK ] DoctorTest.DoctorReportJson (0 ms)
+[----------] 1 test from DoctorTest (0 ms total)
+
+[----------] 3 tests from ProbeResultTest
+[ RUN      ] ProbeResultTest.IsImmutableValue
+[       OK ] ProbeResultTest.IsImmutableValue (0 ms)
+[ RUN      ] ProbeResultTest.SerializesRequiredFieldsAndSpecialCharacters
+[       OK ] ProbeResultTest.SerializesRequiredFieldsAndSpecialCharacters (0 ms)
+[ RUN      ] ProbeResultTest.SerializesOptionalRecheckAfter
+[       OK ] ProbeResultTest.SerializesOptionalRecheckAfter (0 ms)
+[----------] 3 tests from ProbeResultTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 4 test suites ran. (0 ms total)
+[  PASSED  ] 7 tests.
