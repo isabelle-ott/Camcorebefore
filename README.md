@@ -20,3 +20,9 @@ The root `Makefile` provides shortcuts for the same workflow:
 - `make test` configures, builds, and runs the tests.
 - `make clean` removes compiled targets from `build-ninja`.
 - `make help` lists the available shortcuts.
+
+## Doctor Contract
+
+The versioned JSON fields and probe status semantics are documented in
+[`docs/doctor_contract.md`](docs/doctor_contract.md). Tests enforce the required
+field names, field types, and allowed probe status values.
