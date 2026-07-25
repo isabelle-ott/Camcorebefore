@@ -1,7 +1,93 @@
 #include <gtest/gtest.h>
+
 #include <camcore/doctor.hpp>
-#include <nlohmann/json.hpp>
 #include <camcore/version.hpp>
+#include "../src/doctor_status.hpp"
+#include "../src/probe_result.hpp"
+
+#include <nlohmann/json.hpp>
+
+#include <array>
+#include <string>
+#include <string_view>
+#include <optional>
+#include <type_traits>
+
+namespace {
+
+//constexpr:常量表达式,用于定义常量,编译时计算,不是在运行程序是计算，可以提高性能
+constexpr std::array<std::string_view, 3> kAllowedProbeStatuses = {
+    "verified",
+    "unsupported",
+    "unknown"
+};
+
+bool is_allowed_probe_status(const std::string_view status) {
+    for (const std::string_view allowed_status : kAllowedProbeStatuses) {
+        if (status == allowed_status) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+} // namespace
+
+TEST(DoctorContractTest, ProbeStatusValuesAreFrozen) {
+    EXPECT_EQ(
+        camcore::detail::probe_status_name(camcore::detail::ProbeStatus::verified),
+        "verified"
+    );
+    EXPECT_EQ(
+        camcore::detail::probe_status_name(camcore::detail::ProbeStatus::unsupported),
+        "unsupported"
+    );
+    EXPECT_EQ(
+        camcore::detail::probe_status_name(camcore::detail::ProbeStatus::unknown),
+        "unknown"
+    );
+
+    EXPECT_FALSE(is_allowed_probe_status("unknown-with-deadline"));
+    EXPECT_FALSE(is_allowed_probe_status("dependency_missing"));
+}
+
+TEST(DoctorContractTest, ProbeConclusionsMapToHonestStatuses) {
+    using camcore::detail::ProbeConclusion;
+    using camcore::detail::ProbeStatus;
+
+    EXPECT_EQ(
+        camcore::detail::classify_probe_conclusion(
+            ProbeConclusion::success_conditions_met
+        ),
+        ProbeStatus::verified
+    );
+    EXPECT_EQ(
+        camcore::detail::classify_probe_conclusion(
+            ProbeConclusion::current_environment_unsupported
+        ),
+        ProbeStatus::unsupported
+    );
+
+    constexpr std::array unknown_conclusions = {
+        ProbeConclusion::not_probed,
+        ProbeConclusion::insufficient_evidence,
+        ProbeConclusion::conflicting_evidence,
+        ProbeConclusion::probe_failed,
+        ProbeConclusion::dependency_missing,
+        ProbeConclusion::permission_denied,
+        ProbeConclusion::timed_out,
+        ProbeConclusion::historical_success_only,
+        ProbeConclusion::plausible_filename_only
+    };
+
+    for (const ProbeConclusion conclusion : unknown_conclusions) {
+        EXPECT_EQ(
+            camcore::detail::classify_probe_conclusion(conclusion),
+            ProbeStatus::unknown
+        );
+    }
+}
 
 TEST(DoctorTest, DoctorReportJson) {
     nlohmann::json report;
@@ -32,7 +118,83 @@ TEST(DoctorTest, DoctorReportJson) {
 
         const auto& probe = probes.at(name);
         ASSERT_TRUE(probe.is_object()) << name;
+
         ASSERT_TRUE(probe.contains("status")) << name;
-        EXPECT_EQ(probe.at("status").get<std::string>(), "unknown")<< name;
+        ASSERT_TRUE(probe.at("status").is_string()) << name;
+        const auto status = probe.at("status").get<std::string>();
+        EXPECT_TRUE(is_allowed_probe_status(status)) << name << ": " << status;
+
+        ASSERT_TRUE(probe.contains("summary")) << name;
+        ASSERT_TRUE(probe.at("summary").is_string()) << name;
+        EXPECT_FALSE(probe.at("summary").get<std::string>().empty()) << name;
+
+        ASSERT_TRUE(probe.contains("evidence")) << name;
+        ASSERT_TRUE(probe.at("evidence").is_array()) << name;
+
+        ASSERT_TRUE(probe.contains("reason")) << name;
+        ASSERT_TRUE(probe.at("reason").is_string()) << name;
+        EXPECT_FALSE(probe.at("reason").get<std::string>().empty()) << name;
+
+        if (probe.contains("recheck_after")) {
+            EXPECT_EQ(status, "unknown") << name;
+            EXPECT_TRUE(probe.at("recheck_after").is_string()) << name;
+            EXPECT_FALSE(probe.at("recheck_after").get<std::string>().empty())
+                << name;
+        }
     }
+}
+
+
+TEST(ProbeResultTest, IsImmutableValue) {
+    using camcore::detail::ProbeResult;
+
+    static_assert(std::is_copy_constructible_v<ProbeResult>);
+    static_assert(!std::is_copy_assignable_v<ProbeResult>);
+    static_assert(!std::is_move_assignable_v<ProbeResult>);
+
+    SUCCEED();
+}
+
+TEST(ProbeResultTest, SerializesRequiredFieldsAndSpecialCharacters) {
+    using camcore::detail::ProbeResult;
+    using camcore::detail::ProbeStatus;
+
+    const ProbeResult result{
+        ProbeStatus::unknown,
+        "camera \"A\"\nnot ready",
+        {"node=/dev/video0", "detail=\"missing\""},
+        "not_implemented"
+    };
+
+    const nlohmann::json expected = {
+        {"status", "unknown"},
+        {"summary", "camera \"A\"\nnot ready"},
+        {"evidence", nlohmann::json::array({
+            "node=/dev/video0",
+            "detail=\"missing\""
+        })},
+        {"reason", "not_implemented"}
+    };
+
+    const nlohmann::json actual =
+        camcore::detail::probe_result_to_json(result);
+
+    EXPECT_EQ(nlohmann::json::parse(actual.dump()), expected);
+}
+
+TEST(ProbeResultTest, SerializesOptionalRecheckAfter) {
+    const camcore::detail::ProbeResult result{
+        camcore::detail::ProbeStatus::unknown,
+        "probe deferred",
+        {},
+        "hardware_unavailable",
+        std::optional<std::string>{"2026-07-30T00:00:00+08:00"}
+    };
+
+    const auto actual = camcore::detail::probe_result_to_json(result);
+
+    EXPECT_EQ(
+        actual.at("recheck_after").get<std::string>(),
+        "2026-07-30T00:00:00+08:00"
+    );
 }
