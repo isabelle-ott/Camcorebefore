@@ -12,6 +12,8 @@ add_library(camcore STATIC
     src/doctor.cpp
     src/probe_result.cpp
     src/os_release.cpp
+    src/kernel_probe.cpp
+    src/cpu_probe.cpp
 )
 
 include(FetchContent)

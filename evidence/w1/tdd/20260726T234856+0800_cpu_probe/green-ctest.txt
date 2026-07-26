@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 17: CpuProbeTest.VerifiesArmCpuOnRk3588
+1/4 Test #17: CpuProbeTest.VerifiesArmCpuOnRk3588 .......................   Passed    0.00 sec
+    Start 18: CpuProbeTest.VerifiesX86CpuUsingModelName
+2/4 Test #18: CpuProbeTest.VerifiesX86CpuUsingModelName .................   Passed    0.00 sec
+    Start 19: CpuProbeTest.ReportsMissingModelWhenArchitectureExists
+3/4 Test #19: CpuProbeTest.ReportsMissingModelWhenArchitectureExists ....   Passed    0.00 sec
+    Start 20: CpuProbeTest.ReportsIncompleteMetadataForDamagedCpuInfo
+4/4 Test #20: CpuProbeTest.ReportsIncompleteMetadataForDamagedCpuInfo ...   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.01 sec

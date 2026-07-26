@@ -2,12 +2,12 @@
 
 #include "probe_result.hpp"
 #include <string_view>
-#include <string.h>
+//#include <string.h>
 
 
 namespace camcore::detail {
 
-    struct OsReleaseReadResult final {
+    struct OsReleaseReadResult final { //这里加上final说明不能够被继承
         const bool success;
         const std::string content;
         const std::string reason;

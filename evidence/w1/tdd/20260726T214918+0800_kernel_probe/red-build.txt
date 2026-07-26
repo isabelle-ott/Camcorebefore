@@ -1,0 +1,26 @@
+[0/1] Re-running CMake...
+-- Using the multi-header code from /home/luka/Documents/camcore/build-ninja/_deps/nlohmann_json-src/include/
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/luka/Documents/camcore/build-ninja
+[1/7] Building CXX object CMakeFiles/camcore.dir/src/kernel_probe.cpp.o
+[2/7] Building CXX object CMakeFiles/camcore.dir/src/os_release.cpp.o
+[3/7] Linking CXX static library libcamcore.a
+[4/7] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/os_release_test.cpp.o
+[5/7] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o
+[6/7] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/doctor_test.cpp.o
+[7/7] Linking CXX executable tests/camcore_unit_test
+FAILED: tests/camcore_unit_test tests/camcore_unit_test[1]_tests.cmake /home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test[1]_tests.cmake 
+: && /usr/bin/c++   tests/CMakeFiles/camcore_unit_test.dir/version_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/doctor_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/os_release_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o -o tests/camcore_unit_test  libcamcore.a  lib/libgtest_main.a  lib/libgtest.a && cd /home/luka/Documents/camcore/build-ninja/tests && /usr/bin/cmake -D TEST_TARGET=camcore_unit_test -D TEST_EXECUTABLE=/home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test -D TEST_EXECUTOR= -D TEST_WORKING_DIR=/home/luka/Documents/camcore/build-ninja/tests -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=camcore_unit_test_TESTS -D CTEST_FILE=/home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test[1]_tests.cmake -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_XML_OUTPUT_DIR= -P /usr/share/cmake-3.22/Modules/GoogleTestAddTests.cmake
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o: in function `KernelProbeTest_DecidesSuccessObservation_Test::TestBody()':
+kernel_probe_test.cpp:(.text+0x426): undefined reference to `camcore::detail::decide_kernel_probe(camcore::detail::KernelObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o: in function `KernelProbeTest_DecidesFailureObservation_Test::TestBody()':
+kernel_probe_test.cpp:(.text+0xc04): undefined reference to `camcore::detail::decide_kernel_probe(camcore::detail::KernelObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o: in function `KernelProbeDecisionTest_RejectsMissingRelease_Test::TestBody()':
+kernel_probe_test.cpp:(.text+0x138a): undefined reference to `camcore::detail::decide_kernel_probe(camcore::detail::KernelObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o: in function `KernelProbeDecisionTest_RejectsMissingMachine_Test::TestBody()':
+kernel_probe_test.cpp:(.text+0x1924): undefined reference to `camcore::detail::decide_kernel_probe(camcore::detail::KernelObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o: in function `KernelProbeCollectorTest_UsesInjectedReader_Test::TestBody()':
+kernel_probe_test.cpp:(.text+0x1eaf): undefined reference to `camcore::detail::collect_kernel_probe(camcore::detail::KernelObservation (*)())'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
