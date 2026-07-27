@@ -36,23 +36,17 @@ constexpr char k_sysfs_root[] = "/sys";
     const fs::directory_entry& entry,
     const fs::path& resolved_node_path
 ) {
-    std::string vendor_id;
-    std::string product_id;
-    std::string serial;
+    std::vector<camcore::detail::UsbIdentityObservation> usb_ancestors;
     std::string driver;
 
-    // USB 身份字段可能位于 sysfs 中 video 节点的父目录。
     for (fs::path directory{resolved_node_path}; !directory.empty();
          directory = directory.parent_path()) {
-        if (vendor_id.empty()) {
-            vendor_id = read_first_line(directory / "idVendor");
-        }
-        if (product_id.empty()) {
-            product_id = read_first_line(directory / "idProduct");
-        }
-        if (serial.empty()) {
-            serial = read_first_line(directory / "serial");
-        }
+        usb_ancestors.push_back({
+            read_first_line(directory / "idVendor"),
+            read_first_line(directory / "idProduct"),
+            read_first_line(directory / "serial")
+        });
+
         if (driver.empty()) {
             driver = read_driver_name(directory);
         }
@@ -63,15 +57,21 @@ constexpr char k_sysfs_root[] = "/sys";
         }
     }
 
+    const auto usb_identity =
+        camcore::detail::select_nearest_complete_usb_identity(
+            usb_ancestors
+        );
+
     return {
         std::string{"/dev/"} + entry.path().filename().string(),
         read_first_line(resolved_node_path / "name"),
         std::move(driver),
-        std::move(vendor_id),
-        std::move(product_id),
-        std::move(serial)
+        usb_identity.vendor_id,
+        usb_identity.product_id,
+        usb_identity.serial
     };
 }
+
 
 [[nodiscard]] camcore::detail::CameraInventoryObservation
 read_camera_inventory_from_system() {
@@ -137,7 +137,24 @@ read_camera_inventory_from_system() {
 } // namespace
 
 namespace camcore::detail {
+//===============================================================
+UsbIdentityObservation select_nearest_complete_usb_identity(
+    const std::vector<UsbIdentityObservation>& ancestors
+) {
+    for (const UsbIdentityObservation& ancestor : ancestors) {
+        if (!ancestor.vendor_id.empty() &&
+            !ancestor.product_id.empty()) {
+            return {
+                ancestor.vendor_id,
+                ancestor.product_id,
+                ancestor.serial
+            };
+        }
+    }
 
+    return {"", "", ""};
+}
+//=============================注意bug==============================
 ProbeResult decide_camera_probe(
     const CameraInventoryObservation& observation,
     const CameraTarget& target

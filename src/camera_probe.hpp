@@ -22,6 +22,12 @@ struct VideoNodeObservation final {
     const std::string serial;
 };
 
+struct UsbIdentityObservation final {
+    const std::string vendor_id;
+    const std::string product_id;
+    const std::string serial;
+};
+
 // 调用方根据真实设备 inventory 提供的待验证摄像头身份。
 // 此处不内置任何 VID/PID，避免把猜测的硬件信息当作事实。
 struct CameraTarget final {
@@ -42,6 +48,11 @@ struct CameraInventoryObservation final {
 
 // 可替换的枚举入口：测试传入 fake reader，生产代码使用真实 sysfs reader。
 using CameraInventoryReader = CameraInventoryObservation (*)();
+
+[[nodiscard]] UsbIdentityObservation
+  select_nearest_complete_usb_identity(
+      const std::vector<UsbIdentityObservation>& ancestors
+);
 
 // 纯 decision：只比较 observation 与 target，不读取 sysfs、/dev 或其他系统状态。
 [[nodiscard]] ProbeResult decide_camera_probe(

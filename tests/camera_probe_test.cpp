@@ -115,6 +115,24 @@ camcore::detail::CameraInventoryObservation failed_camera_inventory() {
 
 } // namespace
 
+TEST(
+    CameraUsbIdentitySelectionTest,
+    DoesNotBorrowSerialFromHigherUsbAncestor
+) {
+    const std::vector<camcore::detail::UsbIdentityObservation> ancestors{
+        {"", "", ""},
+        {"2bc5", "0501", ""},
+        {"1d6b", "0002", "fc800000.usb"}
+    };
+
+    const auto identity =
+        camcore::detail::select_nearest_complete_usb_identity(ancestors);
+
+    EXPECT_EQ(identity.vendor_id, "2bc5");
+    EXPECT_EQ(identity.product_id, "0501");
+    EXPECT_TRUE(identity.serial.empty());
+}
+
 TEST(CameraProbeDecisionTest, VerifiesMatchingUvcVideoNodeIdentity) {
     const auto result = camcore::detail::decide_camera_probe(
         matching_camera_inventory(),
