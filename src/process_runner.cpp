@@ -19,28 +19,35 @@ extern char** environ;
 
 namespace {
 
+// 仅在本实现文件中使用，避免将 POSIX 细节暴露到公共头文件。
 using camcore::detail::CommandResult;
 using camcore::detail::CommandSpec;
 using camcore::detail::ProcessOutcome;
 
+// 单次从管道读取的数据量，以及事件循环一次最多等待的时间。
 constexpr std::size_t k_read_buffer_size = 4096U;
 constexpr int k_poll_slice_milliseconds = 20;
+
+// 允许列表测试和运行时探测所使用的固定命令参数。
 constexpr char k_missing_helper[] = "/definitely/not/a/camcore-helper";
 constexpr char k_echo_test_argument[] = "camcore-runner-ok";
 constexpr char k_printf_test_argument[] = "0123456789";
 
 struct PipePair final {
+    // 管道的读、写两端；-1 表示该描述符已关闭或尚未创建。
     int read_end{-1};
     int write_end{-1};
 };
 
 struct ChildStreams final {
+    // stdout、stderr 用于捕获子进程输出；launch_pipe 专门回传 exec 前的错误号。
     PipePair stdout_pipe;
     PipePair stderr_pipe;
     PipePair launch_pipe;
 };
 
 struct DrainState final {
+    // 已读出的文本，以及管道是否已到达 EOF 或发生不可恢复的读取错误。
     std::string text;
     bool closed{false};
 };
@@ -52,12 +59,14 @@ void close_fd(int& descriptor) noexcept {
     }
 }
 
+// fork 后父进程不再写入任何管道，必须关闭写端，读端才能在子进程结束时收到 EOF。
 void close_parent_streams(ChildStreams& streams) noexcept {
     close_fd(streams.stdout_pipe.write_end);
     close_fd(streams.stderr_pipe.write_end);
     close_fd(streams.launch_pipe.write_end);
 }
 
+// 用于启动失败和收尾路径，关闭当前仍由本进程持有的全部描述符。
 void close_all_streams(ChildStreams& streams) noexcept {
     close_fd(streams.stdout_pipe.read_end);
     close_fd(streams.stdout_pipe.write_end);
@@ -67,6 +76,7 @@ void close_all_streams(ChildStreams& streams) noexcept {
     close_fd(streams.launch_pipe.write_end);
 }
 
+// exec 成功时自动关闭描述符。launch_pipe 因此会以 EOF 表示 exec 已成功进入新程序。
 bool set_close_on_exec(const int descriptor) noexcept {
     const int flags = ::fcntl(descriptor, F_GETFD);
     if (flags < 0) {
@@ -75,6 +85,7 @@ bool set_close_on_exec(const int descriptor) noexcept {
     return ::fcntl(descriptor, F_SETFD, flags | FD_CLOEXEC) == 0;
 }
 
+// 父进程依靠 poll 驱动多个管道；非阻塞读取可避免一个管道卡住整个循环。
 bool set_nonblocking(const int descriptor) noexcept {
     const int flags = ::fcntl(descriptor, F_GETFL);
     if (flags < 0) {
@@ -83,8 +94,9 @@ bool set_nonblocking(const int descriptor) noexcept {
     return ::fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0;
 }
 
+// 创建管道并给两端设置 close-on-exec；任一步失败都在这里清理已创建的描述符。
 bool make_pipe(PipePair& pipe) noexcept {
-    int descriptors[2]{};
+    int descriptors[2]{};//初始化0
     if (::pipe(descriptors) != 0) {
         return false;
     }
@@ -101,6 +113,8 @@ bool make_pipe(PipePair& pipe) noexcept {
     return true;
 }
 
+
+// 可执行文件允许带常见绝对路径，也允许只给出文件名。
 bool is_known_executable_path(
     const std::string& executable,
     const std::string& name
@@ -111,6 +125,7 @@ bool is_known_executable_path(
            executable == "/usr/local/bin/" + name;
 }
 
+// execve 的 argv 元素不能包含内嵌 NUL；先拒绝这类无法可靠表达的参数。
 bool contains_nul(const std::vector<std::string>& argv) {
     return std::any_of(
         argv.begin(),
@@ -119,6 +134,7 @@ bool contains_nul(const std::vector<std::string>& argv) {
     );
 }
 
+// 命令及其全部参数必须精确命中允许列表，避免此 runner 成为通用 shell 执行入口。
 bool is_allowed_command(const std::vector<std::string>& argv) {
     if (argv.empty() || contains_nul(argv)) {
         return false;
@@ -139,7 +155,7 @@ bool is_allowed_command(const std::vector<std::string>& argv) {
     }
 
     if (is_known_executable_path(executable, "kill")) {
-        // The child places itself in a private process group before exec.
+        // 子进程会在 exec 前创建私有进程组，向组号 0 发送 TERM 不会影响父进程。
         return argv == std::vector<std::string>{executable, "-TERM", "0"};
     }
 
@@ -180,6 +196,8 @@ bool is_allowed_command(const std::vector<std::string>& argv) {
     };
 }
 
+// 对只给出文件名的允许命令，在固定目录中选择第一个可执行文件。
+// 这里不依赖 PATH，避免环境变量改变命令解析结果。
 std::string resolve_executable(const std::string& executable) {
     if (executable.find('/') != std::string::npos) {
         return executable;
@@ -197,6 +215,10 @@ std::string resolve_executable(const std::string& executable) {
     return "/usr/bin/" + executable;
 }
 
+//======================================================================================
+
+// 子进程不能直接返回复杂错误对象，因此把 errno 的原始字节写入 launch_pipe。
+// 父进程随后将其转换为 CommandResult::stderr_text 中的诊断信息。
 void report_child_error(const int descriptor, const int error_number) noexcept {
     const unsigned char* bytes =
         reinterpret_cast<const unsigned char*>(&error_number);
@@ -215,15 +237,19 @@ void report_child_error(const int descriptor, const int error_number) noexcept {
     }
 }
 
+// fork 后仅在子进程中运行：重定向标准输出/错误，然后使用 execve 替换进程映像。
+// 任何失败都经 launch_pipe 通知父进程，并用 _exit 避免执行父进程的清理逻辑。
 [[noreturn]] void child_exec(
     const CommandSpec& spec,
     ChildStreams& streams,
     const std::string& executable
 ) {
+    // 子进程只需要各管道的写端；保留读端会妨碍父进程判断 EOF。
     close_fd(streams.stdout_pipe.read_end);
     close_fd(streams.stderr_pipe.read_end);
     close_fd(streams.launch_pipe.read_end);
 
+    // 之后被执行程序写入 stdout/stderr 的内容都会进入对应的管道。
     if (::dup2(streams.stdout_pipe.write_end, STDOUT_FILENO) < 0 ||
         ::dup2(streams.stderr_pipe.write_end, STDERR_FILENO) < 0) {
         report_child_error(streams.launch_pipe.write_end, errno);
@@ -233,6 +259,7 @@ void report_child_error(const int descriptor, const int error_number) noexcept {
     close_fd(streams.stdout_pipe.write_end);
     close_fd(streams.stderr_pipe.write_end);
 
+    // execve 使用以 nullptr 结尾的 C 风格 argv；字符串本身仍由 spec 在本进程内持有。
     std::vector<char*> argv;
     argv.reserve(spec.argv.size() + 1U);
     for (const std::string& argument : spec.argv) {
@@ -245,6 +272,7 @@ void report_child_error(const int descriptor, const int error_number) noexcept {
     _exit(127);
 }
 
+// 超时、输出超限或轮询失败时，终止子进程及其私有进程组，防止后代进程遗留。
 void terminate_child(const pid_t child, const bool process_group) noexcept {
     if (process_group) {
         (void)::kill(-child, SIGKILL);
@@ -252,6 +280,8 @@ void terminate_child(const pid_t child, const bool process_group) noexcept {
     (void)::kill(child, SIGKILL);
 }
 
+// 尽可能读取一个非阻塞管道的全部可用内容。
+// 返回 true 表示本次读取超过输出上限；调用方负责终止并回收子进程。
 bool append_output(
     const int descriptor,
     DrainState& state,
@@ -263,6 +293,7 @@ bool append_output(
         const ssize_t bytes_read = ::read(descriptor, buffer.data(), buffer.size());
         if (bytes_read > 0) {
             const std::size_t count = static_cast<std::size_t>(bytes_read);
+            // stdout 和 stderr 分别拥有各自的 output_limit，而不是共享一个总上限。
             const std::size_t remaining =
                 state.text.size() < output_limit ? output_limit - state.text.size() : 0U;
             const std::size_t accepted = std::min(count, remaining);
@@ -292,6 +323,7 @@ bool append_output(
     return false;
 }
 
+// launch_pipe 只传输 child_exec 中的 errno；EOF 则表示 exec 已成功或管道被关闭。
 bool read_launch_error(
     const int descriptor,
     std::vector<unsigned char>& bytes,
@@ -328,6 +360,7 @@ bool read_launch_error(
     return received_error;
 }
 
+// 以非阻塞方式检查子进程是否已结束，避免影响仍在排空的输出管道。
 bool reap_nonblocking(const pid_t child, int& status, bool& reaped) {
     if (reaped) {
         return true;
@@ -349,6 +382,7 @@ bool reap_nonblocking(const pid_t child, int& status, bool& reaped) {
     return true;
 }
 
+// 已决定终止子进程时，阻塞等待并回收它，防止产生僵尸进程。
 void reap_blocking(const pid_t child, int& status, bool& reaped) noexcept {
     while (!reaped) {
         const pid_t result = ::waitpid(child, &status, 0);
@@ -363,6 +397,7 @@ void reap_blocking(const pid_t child, int& status, bool& reaped) noexcept {
     }
 }
 
+// 把剩余时间限制在短轮询片段内，使循环可以及时处理输出和子进程状态。
 int poll_timeout_milliseconds(
     const std::chrono::steady_clock::time_point deadline
 ) {
@@ -378,6 +413,7 @@ int poll_timeout_milliseconds(
     ));
 }
 
+// 统一构造启动前验证或系统调用失败时的结果；错误文本放入 stderr_text。
 CommandResult failure_result(
     const ProcessOutcome outcome,
     const int exit_code,
@@ -391,6 +427,7 @@ CommandResult failure_result(
 namespace camcore::detail {
 
 CommandResult run_command(const CommandSpec& spec) {
+    // 在创建任何子进程前完成输入和允许列表校验。
     if (spec.argv.empty()) {
         return failure_result(
             ProcessOutcome::launch_failed,
@@ -413,6 +450,7 @@ CommandResult run_command(const CommandSpec& spec) {
         );
     }
 
+    // 建立三条单向管道：两条捕获输出，一条仅报告 exec 前的失败。
     ChildStreams streams;
     if (!make_pipe(streams.stdout_pipe) ||
         !make_pipe(streams.stderr_pipe) ||
@@ -438,10 +476,12 @@ CommandResult run_command(const CommandSpec& spec) {
     }
 
     if (child == 0) {
+        // 私有进程组让父进程能够一并终止该命令可能创建的后代进程。
         (void)::setpgid(0, 0);
         child_exec(spec, streams, executable);
     }
 
+    // 此后父进程只读取，子进程只写入 stdout、stderr 和启动错误管道。
     close_parent_streams(streams);
     (void)::setpgid(child, child);
 
@@ -451,6 +491,7 @@ CommandResult run_command(const CommandSpec& spec) {
         terminate_child(child, true);
     }
 
+    // 每轮先排空可读数据，再检查退出、超时和输出上限，最后才 poll 等待新事件。
     DrainState stdout_state;
     DrainState stderr_state;
     bool launch_closed = false;
@@ -463,6 +504,7 @@ CommandResult run_command(const CommandSpec& spec) {
     const auto deadline =
         std::chrono::steady_clock::now() + spec.timeout;
 
+    // 即使子进程已退出，仍需读到所有管道 EOF，避免丢失内核缓冲区中的末尾输出。
     while (!child_reaped || !stdout_state.closed || !stderr_state.closed ||
            !launch_closed) {
         if (streams.stdout_pipe.read_end >= 0) {
@@ -507,6 +549,7 @@ CommandResult run_command(const CommandSpec& spec) {
             streams.launch_pipe.read_end >= 0;
 
         if (output_limit_exceeded && (!child_reaped || streams_open)) {
+            // 保留已捕获的内容，同时立即停止继续产生输出的进程。
             terminate_child(child, true);
             if (!child_reaped) {
                 reap_blocking(child, child_status, child_reaped);
@@ -528,6 +571,7 @@ CommandResult run_command(const CommandSpec& spec) {
             break;
         }
 
+        // 只将仍未关闭的描述符交给 poll，等待可读数据或挂断事件。
         struct pollfd descriptors[3]{};
         nfds_t descriptor_count = 0;
         if (streams.stdout_pipe.read_end >= 0) {
@@ -555,6 +599,7 @@ CommandResult run_command(const CommandSpec& spec) {
 
     close_all_streams(streams);
 
+    // exec 失败优先于超时或输出限制，因为命令实际上从未成功启动。
     if (launch_error_received) {
         int error_number = ENOENT;
         if (launch_error_bytes.size() >= sizeof(error_number)) {
@@ -587,6 +632,7 @@ CommandResult run_command(const CommandSpec& spec) {
         };
     }
 
+    // 统一退出码：正常结束使用程序退出码；信号结束映射为 128 + 信号编号。
     int exit_code = -1;
     if (WIFEXITED(child_status)) {
         exit_code = WEXITSTATUS(child_status);
@@ -603,6 +649,7 @@ CommandResult run_command(const CommandSpec& spec) {
 }
 
 CommandResult execute_command(const CommandSpec& spec) {
+    // 该名称仅提供更贴近调用方语境的入口，实际执行路径保持唯一。
     return run_command(spec);
 }
 

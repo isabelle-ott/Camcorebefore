@@ -14,6 +14,29 @@ const camcore::detail::CameraTarget k_target{
     "Inventory camera"
 };
 
+const camcore::detail::CameraTarget k_astra_pro_target{
+    "2bc5",
+    "0501",
+    "Astra Pro HD Camera: Astra Pro "
+};
+
+camcore::detail::CameraInventoryObservation astra_pro_inventory_without_serial() {
+    return {
+        true,
+        {
+            {
+                "/dev/video7",
+                "Astra Pro HD Camera: Astra Pro ",
+                "uvcvideo",
+                "2bc5",
+                "0501",
+                ""//设备没有提供序列号，所以这里iSerial是0
+            }
+        },
+        0
+    };
+}
+
 camcore::detail::CameraInventoryObservation matching_camera_inventory() {
     return {
         true,
@@ -99,6 +122,21 @@ TEST(CameraProbeDecisionTest, VerifiesMatchingUvcVideoNodeIdentity) {
     );
 
     EXPECT_EQ(result.status, camcore::detail::ProbeStatus::verified);
+}
+
+TEST(CameraProbeDecisionTest, VerifiesAstraProWithoutSerial) {
+    const auto result = camcore::detail::decide_camera_probe(
+        astra_pro_inventory_without_serial(),
+        k_astra_pro_target
+    );
+
+    EXPECT_EQ(result.status, camcore::detail::ProbeStatus::verified);
+    EXPECT_EQ(result.reason, "camera_identity_verified");
+
+    ASSERT_EQ(result.evidence.size(), 3U);
+    EXPECT_EQ(result.evidence.at(0), "node=/dev/video7");
+    EXPECT_EQ(result.evidence.at(1), "driver=uvcvideo");
+    EXPECT_EQ(result.evidence.at(2), "usb_id=2bc5:0501");
 }
 
 TEST(CameraProbeDecisionTest, ReportsCameraNotFoundWhenNoVideoNodesExist) {

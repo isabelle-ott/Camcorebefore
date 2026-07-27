@@ -145,6 +145,21 @@ TEST(DoctorTest, DoctorReportJson) {
     }
 }
 
+TEST(DoctorIntegrationTest, UsesIndependentCollectorResults) {
+    const auto report =
+        nlohmann::json::parse(camcore::doctor_report_json());
+
+    const char* probe_names[] = {
+        "os", "kernel", "cpu", "camera", "gstreamer", "mpp"
+    };
+
+    for (const char* name : probe_names) {
+        EXPECT_NE(
+            report.at("probes").at(name).at("reason").get<std::string>(),
+            "not_implemented"
+        ) << name;
+    }
+}
 
 TEST(ProbeResultTest, IsImmutableValue) {
     using camcore::detail::ProbeResult;

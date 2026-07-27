@@ -6,6 +6,21 @@
 
 #include <nlohmann/json.hpp>
 
+#include "camera_probe.hpp"
+#include "cpu_probe.hpp"
+#include "gstreamer_probe.hpp"
+#include "kernel_probe.hpp"
+#include "mpp_probe.hpp"
+#include "os_release.hpp"
+
+namespace {
+    const camcore::detail::CameraTarget k_astra_pro_target{
+        "2bc5",
+        "0501",
+        "Astra Pro HD Camera: Astra Pro "
+    };
+}
+
 namespace camcore {
 
 namespace detail {
@@ -48,34 +63,26 @@ std::string_view probe_status_name(const ProbeStatus status) noexcept {
 
 
 std::string doctor_report_json() {
-    const detail::ProbeResult initial_probe{
-        detail::classify_probe_conclusion(
-            detail::ProbeConclusion::not_probed
-        ),
-        "probe not completed",
-        {},
-        "not_implemented"
-    };
-
-    const nlohmann::json unknown_probe =
-        detail::probe_result_to_json(initial_probe);
+    const auto os = detail::collect_os_probe();
+    const auto kernel = detail::collect_kernel_probe();
+    const auto cpu = detail::collect_cpu_information();
+    const auto camera = detail::collect_camera_probe(k_astra_pro_target);
+    const auto gstreamer = detail::collect_gstreamer_probe();
+    const auto mpp = detail::collect_mpp_probe();
 
     const nlohmann::json report = {
         {"schema_version", 1},
         {"camcore_version", std::string(version())},
         {"probes", {
-            {"os", unknown_probe},
-            {"kernel", unknown_probe},
-            {"cpu", unknown_probe},
-            {"camera", unknown_probe},
-            {"gstreamer", unknown_probe},
-            {"mpp", unknown_probe}
+            {"os", detail::probe_result_to_json(os)},
+            {"kernel", detail::probe_result_to_json(kernel)},
+            {"cpu", detail::probe_result_to_json(cpu)},
+            {"camera", detail::probe_result_to_json(camera)},
+            {"gstreamer", detail::probe_result_to_json(gstreamer)},
+            {"mpp", detail::probe_result_to_json(mpp)}
         }}
     };
 
     return report.dump();
-}
-
-
-
+    }
 } // namespace camcore
