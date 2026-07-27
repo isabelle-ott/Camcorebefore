@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 25: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity
+1/7 Test #25: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity ....................   Passed    0.01 sec
+    Start 26: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist
+2/7 Test #26: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist ..............   Passed    0.00 sec
+    Start 27: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity
+3/7 Test #27: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity ...............   Passed    0.01 sec
+    Start 28: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+4/7 Test #28: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch ........................   Passed    0.01 sec
+    Start 29: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity
+5/7 Test #29: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity ...   Passed    0.00 sec
+    Start 30: CameraProbeDecisionTest.ReportsEnumerationFailure
+6/7 Test #30: CameraProbeDecisionTest.ReportsEnumerationFailure ...............................   Passed    0.01 sec
+    Start 31: CameraProbeCollectorTest.UsesInjectedInventoryReader
+7/7 Test #31: CameraProbeCollectorTest.UsesInjectedInventoryReader ............................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.04 sec
+GREEN build exit code: 0
+GREEN test exit code: 0

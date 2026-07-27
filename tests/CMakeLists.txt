@@ -4,6 +4,10 @@ add_executable(camcore_unit_test
     os_release_test.cpp
     kernel_probe_test.cpp
     cpu_probe_test.cpp
+    camera_probe_test.cpp
+    process_runner_test.cpp
+    gstreamer_probe_test.cpp
+    mpp_probe_test.cpp
 )
 
 target_compile_options(camcore_unit_test

@@ -1,0 +1,58 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 42: GstreamerProbeDecisionTest.VerifiesVersionAndAllRequiredElements
+1/8 Test #42: GstreamerProbeDecisionTest.VerifiesVersionAndAllRequiredElements ..........   Passed    0.01 sec
+    Start 43: GstreamerProbeDecisionTest.ReportsMissingRequiredElement
+2/8 Test #43: GstreamerProbeDecisionTest.ReportsMissingRequiredElement ..................   Passed    0.01 sec
+    Start 44: GstreamerProbeDecisionTest.ReportsMissingDependency
+3/8 Test #44: GstreamerProbeDecisionTest.ReportsMissingDependency .......................   Passed    0.01 sec
+    Start 45: GstreamerProbeDecisionTest.ReportsTimeoutBeforeOtherEvidence
+4/8 Test #45: GstreamerProbeDecisionTest.ReportsTimeoutBeforeOtherEvidence ..............   Passed    0.00 sec
+    Start 46: GstreamerProbeDecisionTest.ReportsOutputLimitSeparately
+5/8 Test #46: GstreamerProbeDecisionTest.ReportsOutputLimitSeparately ...................   Passed    0.00 sec
+    Start 47: GstreamerProbeCollectorTest.UsesOnlyTheTwoFixedCommands
+6/8 Test #47: GstreamerProbeCollectorTest.UsesOnlyTheTwoFixedCommands ...................   Passed    0.01 sec
+    Start 48: GstreamerProbeCollectorTest.PreservesMissingElementFromNonZeroInventory
+7/8 Test #48: GstreamerProbeCollectorTest.PreservesMissingElementFromNonZeroInventory ...   Passed    0.01 sec
+    Start 49: GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats
+8/8 Test #49: GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats ..............***Failed    0.01 sec
+Running main() from /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GstreamerProbeCollectorTest
+[ RUN      ] GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats
+/home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp:154: Failure
+Expected equality of these values:
+  result.status
+    Which is: 4-byte object <02-00 00-00>
+  camcore::detail::ProbeStatus::verified
+    Which is: 4-byte object <00-00 00-00>
+
+/home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp:155: Failure
+Expected equality of these values:
+  result.reason
+    Which is: "gstreamer_elements_missing"
+  "gstreamer_verified"
+
+[  FAILED  ] GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats (0 ms)
+[----------] 1 test from GstreamerProbeCollectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats
+
+ 1 FAILED TEST
+
+
+88% tests passed, 1 tests failed out of 8
+
+Total Test time (real) =   0.06 sec
+
+The following tests FAILED:
+	 49 - GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats (Failed)
+Errors while running CTest
+RED build exit code: 0
+RED test exit code: 8

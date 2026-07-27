@@ -1,0 +1,48 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 25: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity
+1/7 Test #25: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity ....................   Passed    0.01 sec
+    Start 26: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist
+2/7 Test #26: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist ..............   Passed    0.01 sec
+    Start 27: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity
+3/7 Test #27: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity ...............   Passed    0.00 sec
+    Start 28: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+4/7 Test #28: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch ........................***Failed    0.01 sec
+Running main() from /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CameraProbeDecisionTest
+[ RUN      ] CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+/home/luka/Documents/camcore/tests/camera_probe_test.cpp:131: Failure
+Expected equality of these values:
+  result.reason
+    Which is: "camera_identity_incomplete"
+  "camera_identity_unverified"
+
+[  FAILED  ] CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch (0 ms)
+[----------] 1 test from CameraProbeDecisionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+
+ 1 FAILED TEST
+
+    Start 29: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity
+5/7 Test #29: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity ...   Passed    0.01 sec
+    Start 30: CameraProbeDecisionTest.ReportsEnumerationFailure
+6/7 Test #30: CameraProbeDecisionTest.ReportsEnumerationFailure ...............................   Passed    0.01 sec
+    Start 31: CameraProbeCollectorTest.UsesInjectedInventoryReader
+7/7 Test #31: CameraProbeCollectorTest.UsesInjectedInventoryReader ............................   Passed    0.01 sec
+
+86% tests passed, 1 tests failed out of 7
+
+Total Test time (real) =   0.05 sec
+
+The following tests FAILED:
+	 28 - CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch (Failed)
+Errors while running CTest
+RED test exit code: 8

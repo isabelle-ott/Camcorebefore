@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/camcore.dir/src/cpu_probe.cpp.o
+[2/4] Linking CXX static library libcamcore.a
+[3/4] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o
+[4/4] Linking CXX executable tests/camcore_unit_test

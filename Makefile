@@ -18,7 +18,7 @@ TDD_EVIDENCE_ROOT ?= evidence/w1/tdd
 TDD_STATE_FILE ?= $(BUILD_DIR)/.tdd-current
 
 # These targets represent actions, not files that should be considered up to date.
-.PHONY: all configure build test clean help runID tdd-red tdd-green
+.PHONY: all configure build test tdd clean help runID tdd-red tdd-green
 
 # Default target: configure the project and build it.
 all: build
@@ -36,6 +36,9 @@ build: configure
 # Build the project and run every registered CTest test.
 test: build
 	ctest --test-dir $(BUILD_DIR) --output-on-failure
+
+# Convenience target for a complete TDD regression run.
+tdd: test
 
 # Remove compiled targets while keeping the CMake directory and dependencies.
 clean:
@@ -82,6 +85,7 @@ runID:
 help:
 	@echo "make              - configure and build the project"
 	@echo "make test         - build and run all tests"
+	@echo "make tdd          - run the complete TDD regression"
 	@echo "make clean        - remove compiled targets"
 	@echo "make runID        - create gate evidence and Git metadata"
 	@echo "make tdd-red CASE=os_collector"

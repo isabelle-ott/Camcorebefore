@@ -14,6 +14,10 @@ add_library(camcore STATIC
     src/os_release.cpp
     src/kernel_probe.cpp
     src/cpu_probe.cpp
+    src/camera_probe.cpp
+    src/process_runner.cpp
+    src/gstreamer_probe.cpp
+    src/mpp_probe.cpp
 )
 
 include(FetchContent)

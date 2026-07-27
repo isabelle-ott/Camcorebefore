@@ -1,0 +1,45 @@
+[1/2] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o
+[2/2] Linking CXX executable tests/camcore_unit_test
+FAILED: tests/camcore_unit_test tests/camcore_unit_test[1]_tests.cmake /home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test[1]_tests.cmake 
+: && /usr/bin/c++   tests/CMakeFiles/camcore_unit_test.dir/version_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/doctor_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/os_release_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o -o tests/camcore_unit_test  libcamcore.a  lib/libgtest_main.a  lib/libgtest.a && cd /home/luka/Documents/camcore/build-ninja/tests && /usr/bin/cmake -D TEST_TARGET=camcore_unit_test -D TEST_EXECUTABLE=/home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test -D TEST_EXECUTOR= -D TEST_WORKING_DIR=/home/luka/Documents/camcore/build-ninja/tests -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=camcore_unit_test_TESTS -D CTEST_FILE=/home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test[1]_tests.cmake -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_XML_OUTPUT_DIR= -P /usr/share/cmake-3.22/Modules/GoogleTestAddTests.cmake
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o: in function `ProcessRunnerTest_ExecutesFixedEchoArgv_Test::TestBody()':
+process_runner_test.cpp:(.text+0x1f9): undefined reference to `camcore::detail::run_command(camcore::detail::CommandSpec const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o: in function `ProcessRunnerTest_ReportsNonZeroExitCode_Test::TestBody()':
+process_runner_test.cpp:(.text+0x86b): undefined reference to `camcore::detail::run_command(camcore::detail::CommandSpec const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o: in function `ProcessRunnerTest_ReportsLaunchFailure_Test::TestBody()':
+process_runner_test.cpp:(.text+0xcbb): undefined reference to `camcore::detail::run_command(camcore::detail::CommandSpec const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o: in function `ProcessRunnerTest_RejectsShellInvocation_Test::TestBody()':
+process_runner_test.cpp:(.text+0x11aa): undefined reference to `camcore::detail::run_command(camcore::detail::CommandSpec const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o: in function `ProcessRunnerTest_KillsTimedOutChildAndReapsIt_Test::TestBody()':
+process_runner_test.cpp:(.text+0x1559): undefined reference to `camcore::detail::run_command(camcore::detail::CommandSpec const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o:process_runner_test.cpp:(.text+0x18e1): more undefined references to `camcore::detail::run_command(camcore::detail::CommandSpec const&)' follow
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o: in function `(anonymous namespace)::successful_gstreamer_runner(camcore::detail::CommandSpec const&)':
+gstreamer_probe_test.cpp:(.text+0x3a6): undefined reference to `camcore::detail::gstreamer_version_command()'
+/usr/bin/ld: gstreamer_probe_test.cpp:(.text+0x43a): undefined reference to `camcore::detail::gstreamer_elements_command()'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o: in function `GstreamerProbeDecisionTest_VerifiesVersionAndAllRequiredElements_Test::TestBody()':
+gstreamer_probe_test.cpp:(.text+0x628): undefined reference to `camcore::detail::decide_gstreamer_probe(camcore::detail::GstreamerObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o: in function `GstreamerProbeDecisionTest_ReportsMissingRequiredElement_Test::TestBody()':
+gstreamer_probe_test.cpp:(.text+0xb60): undefined reference to `camcore::detail::decide_gstreamer_probe(camcore::detail::GstreamerObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o: in function `GstreamerProbeDecisionTest_ReportsMissingDependency_Test::TestBody()':
+gstreamer_probe_test.cpp:(.text+0xfea): undefined reference to `camcore::detail::decide_gstreamer_probe(camcore::detail::GstreamerObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o: in function `GstreamerProbeDecisionTest_ReportsTimeoutBeforeOtherEvidence_Test::TestBody()':
+gstreamer_probe_test.cpp:(.text+0x156c): undefined reference to `camcore::detail::decide_gstreamer_probe(camcore::detail::GstreamerObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o: in function `GstreamerProbeCollectorTest_UsesOnlyTheTwoFixedCommands_Test::TestBody()':
+gstreamer_probe_test.cpp:(.text+0x195f): undefined reference to `camcore::detail::collect_gstreamer_probe(camcore::detail::CommandResult (*)(camcore::detail::CommandSpec const&))'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `(anonymous namespace)::successful_mpp_runner(camcore::detail::CommandSpec const&)':
+mpp_probe_test.cpp:(.text+0x12f): undefined reference to `camcore::detail::mpp_sample_command()'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `MppProbeDecisionTest_VerifiesCurrentSuccessfulFixtureRun_Test::TestBody()':
+mpp_probe_test.cpp:(.text+0x2de): undefined reference to `camcore::detail::decide_mpp_probe(camcore::detail::MppObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `MppProbeDecisionTest_KeepsMissingFixturePending_Test::TestBody()':
+mpp_probe_test.cpp:(.text+0x63a): undefined reference to `camcore::detail::decide_mpp_probe(camcore::detail::MppObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `MppProbeDecisionTest_ReportsMissingDependency_Test::TestBody()':
+mpp_probe_test.cpp:(.text+0x98e): undefined reference to `camcore::detail::decide_mpp_probe(camcore::detail::MppObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `MppProbeDecisionTest_ReportsFailedSample_Test::TestBody()':
+mpp_probe_test.cpp:(.text+0xcf0): undefined reference to `camcore::detail::decide_mpp_probe(camcore::detail::MppObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `MppProbeDecisionTest_DoesNotTrustADeviceNameAlone_Test::TestBody()':
+mpp_probe_test.cpp:(.text+0x104b): undefined reference to `camcore::detail::decide_mpp_probe(camcore::detail::MppObservation const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o:mpp_probe_test.cpp:(.text+0x13b3): more undefined references to `camcore::detail::decide_mpp_probe(camcore::detail::MppObservation const&)' follow
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o: in function `MppProbeCollectorTest_RequiresTheFixedSampleCommandToSucceed_Test::TestBody()':
+mpp_probe_test.cpp:(.text+0x16aa): undefined reference to `camcore::detail::collect_mpp_probe(camcore::detail::CommandResult (*)(camcore::detail::CommandSpec const&), camcore::detail::MppAvailabilityObservation (*)())'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.

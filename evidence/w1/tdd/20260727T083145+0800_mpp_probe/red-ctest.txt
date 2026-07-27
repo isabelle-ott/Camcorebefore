@@ -1,0 +1,55 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+      Start 50: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun
+ 1/10 Test #50: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun ....................   Passed    0.00 sec
+      Start 51: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess
+ 2/10 Test #51: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess ............   Passed    0.00 sec
+      Start 52: MppProbeDecisionTest.KeepsMissingFixturePending
+ 3/10 Test #52: MppProbeDecisionTest.KeepsMissingFixturePending .............................   Passed    0.00 sec
+      Start 53: MppProbeDecisionTest.ReportsMissingDependency
+ 4/10 Test #53: MppProbeDecisionTest.ReportsMissingDependency ...............................   Passed    0.00 sec
+      Start 54: MppProbeDecisionTest.ReportsFailedSample
+ 5/10 Test #54: MppProbeDecisionTest.ReportsFailedSample ....................................   Passed    0.00 sec
+      Start 55: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone
+ 6/10 Test #55: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone ...........................   Passed    0.00 sec
+      Start 56: MppProbeDecisionTest.DistinguishesSampleTimeout
+ 7/10 Test #56: MppProbeDecisionTest.DistinguishesSampleTimeout .............................   Passed    0.00 sec
+      Start 57: MppProbeDecisionTest.ReportsOutputLimitSeparately
+ 8/10 Test #57: MppProbeDecisionTest.ReportsOutputLimitSeparately ...........................   Passed    0.00 sec
+      Start 58: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed
+ 9/10 Test #58: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed ................   Passed    0.00 sec
+      Start 59: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+10/10 Test #59: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing ...***Failed    0.00 sec
+Running main() from /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MppProbeCollectorTest
+[ RUN      ] MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+/home/luka/Documents/camcore/tests/mpp_probe_test.cpp:117: Failure
+Expected equality of these values:
+  result.reason
+    Which is: "pending_e2_fixture"
+  "mpp_dependency_missing"
+
+[  FAILED  ] MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing (0 ms)
+[----------] 1 test from MppProbeCollectorTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+
+ 1 FAILED TEST
+
+
+90% tests passed, 1 tests failed out of 10
+
+Total Test time (real) =   0.04 sec
+
+The following tests FAILED:
+	 59 - MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing (Failed)
+Errors while running CTest
+RED build exit code: 0
+RED test exit code: 8

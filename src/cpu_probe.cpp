@@ -1,10 +1,101 @@
 #include "cpu_probe.hpp"
+#include <array>
+#include <cerrno>
 #include <cstddef>
+#include <fstream>
+#include <ios>
 #include <string>
 #include <string_view>
+#include <sys/utsname.h>
+#include <utility>
 #include <vector>
 
 namespace {
+
+constexpr std::string_view k_cpuinfo_path = "/proc/cpuinfo";
+constexpr std::string_view k_device_tree_model_path = "/proc/device-tree/model";
+constexpr std::size_t k_cpuinfo_limit = 1024U * 1024U;
+constexpr std::size_t k_device_tree_model_limit = 4096U;
+
+struct BoundedFileRead final {
+    const bool success;
+    const std::string content;
+    const int error_number;
+};
+
+[[nodiscard]] BoundedFileRead read_bounded_file(
+    const std::string_view path,
+    const std::size_t limit
+) {
+    std::ifstream input{
+        std::string{path},
+        std::ios::in | std::ios::binary
+    };
+
+    if (!input.is_open()) {
+        const int error_number = errno == 0 ? EIO : errno;
+        return {false, {}, error_number};
+    }
+
+    std::string content;
+    std::array<char, 4096> buffer{};
+
+    while (input) {
+        input.read(
+            buffer.data(),
+            static_cast<std::streamsize>(buffer.size())
+        );
+        const std::streamsize bytes_read = input.gcount();
+
+        if (bytes_read <= 0) {
+            continue;
+        }
+
+        const std::size_t count = static_cast<std::size_t>(bytes_read);
+        if (content.size() > limit || count > limit - content.size()) {
+            return {false, {}, EFBIG};
+        }
+
+        content.append(buffer.data(), count);
+    }
+
+    if (!input.eof()) {
+        const int error_number = errno == 0 ? EIO : errno;
+        return {false, {}, error_number};
+    }
+
+    return {true, std::move(content), 0};
+}
+
+[[nodiscard]] camcore::detail::CpuObservation
+read_cpu_information_from_system() {
+    const BoundedFileRead cpuinfo =
+        read_bounded_file(k_cpuinfo_path, k_cpuinfo_limit);
+    if (!cpuinfo.success) {
+        return {false, {}, {}, {}, cpuinfo.error_number};
+    }
+
+    struct utsname system_info{};
+    if (::uname(&system_info) != 0) {
+        const int error_number = errno == 0 ? EIO : errno;
+        return {false, {}, {}, {}, error_number};
+    }
+
+    // device-tree/model is optional; x86 and other non-DT systems can still
+    // be identified from cpuinfo and uname.
+    const BoundedFileRead device_tree_model = read_bounded_file(
+        k_device_tree_model_path,
+        k_device_tree_model_limit
+    );
+
+    return {
+        true,
+        cpuinfo.content,
+        std::string{system_info.machine},
+        device_tree_model.success ? device_tree_model.content : std::string{},
+        0
+    };
+}
 
 //用于判断是否要去除两端没有意义的字符
 [[nodiscard]] bool is_trim_character(const char character)
@@ -138,6 +229,40 @@ namespace camcore::detail {
             },
             "cpu_identity_present"
         };
+    }
+
+    ProbeResult collect_cpu_information(const CpuInfoReader reader) {
+        if (reader == nullptr) {
+            return {
+                ProbeStatus::unknown,
+                "unable to read CPU metadata",
+                {},
+                "cpu_reader_missing"
+            };
+        }
+
+        const CpuObservation observation = reader();
+        if (!observation.success) {
+            return {
+                ProbeStatus::unknown,
+                "unable to read CPU metadata",
+                {
+                    std::string{"errno="} +
+                    std::to_string(observation.error_number)
+                },
+                "cpu_metadata_read_failed"
+            };
+        }
+
+        return parse_cpu_information(
+            observation.cpuinfo,
+            observation.architecture,
+            observation.device_tree_model
+        );
+    }
+
+    ProbeResult collect_cpu_information() {
+        return collect_cpu_information(read_cpu_information_from_system);
     }
   
     } // namespace camcore::detail

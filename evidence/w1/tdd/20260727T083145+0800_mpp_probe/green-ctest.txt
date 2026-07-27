@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+      Start 50: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun
+ 1/10 Test #50: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun ....................   Passed    0.01 sec
+      Start 51: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess
+ 2/10 Test #51: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess ............   Passed    0.00 sec
+      Start 52: MppProbeDecisionTest.KeepsMissingFixturePending
+ 3/10 Test #52: MppProbeDecisionTest.KeepsMissingFixturePending .............................   Passed    0.01 sec
+      Start 53: MppProbeDecisionTest.ReportsMissingDependency
+ 4/10 Test #53: MppProbeDecisionTest.ReportsMissingDependency ...............................   Passed    0.00 sec
+      Start 54: MppProbeDecisionTest.ReportsFailedSample
+ 5/10 Test #54: MppProbeDecisionTest.ReportsFailedSample ....................................   Passed    0.00 sec
+      Start 55: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone
+ 6/10 Test #55: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone ...........................   Passed    0.01 sec
+      Start 56: MppProbeDecisionTest.DistinguishesSampleTimeout
+ 7/10 Test #56: MppProbeDecisionTest.DistinguishesSampleTimeout .............................   Passed    0.00 sec
+      Start 57: MppProbeDecisionTest.ReportsOutputLimitSeparately
+ 8/10 Test #57: MppProbeDecisionTest.ReportsOutputLimitSeparately ...........................   Passed    0.00 sec
+      Start 58: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed
+ 9/10 Test #58: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed ................   Passed    0.01 sec
+      Start 59: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+10/10 Test #59: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing ...   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   0.06 sec
+GREEN build exit code: 0
+GREEN test exit code: 0

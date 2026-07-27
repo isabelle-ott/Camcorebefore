@@ -1,0 +1,18 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 26: ProcessRunnerTest.ExecutesFixedEchoArgv
+1/6 Test #26: ProcessRunnerTest.ExecutesFixedEchoArgv ............   Passed    0.03 sec
+    Start 27: ProcessRunnerTest.ReportsNonZeroExitCode
+2/6 Test #27: ProcessRunnerTest.ReportsNonZeroExitCode ...........   Passed    0.01 sec
+    Start 28: ProcessRunnerTest.ReportsLaunchFailure
+3/6 Test #28: ProcessRunnerTest.ReportsLaunchFailure .............   Passed    0.01 sec
+    Start 29: ProcessRunnerTest.RejectsShellInvocation
+4/6 Test #29: ProcessRunnerTest.RejectsShellInvocation ...........   Passed    0.01 sec
+    Start 30: ProcessRunnerTest.KillsTimedOutChildAndReapsIt
+5/6 Test #30: ProcessRunnerTest.KillsTimedOutChildAndReapsIt .....   Passed    0.03 sec
+    Start 31: ProcessRunnerTest.StopsWhenOutputLimitIsExceeded
+6/6 Test #31: ProcessRunnerTest.StopsWhenOutputLimitIsExceeded ...   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.10 sec

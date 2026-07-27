@@ -1,0 +1,33 @@
+[0/1] Re-running CMake...
+-- Using the multi-header code from /home/luka/Documents/camcore/build-ninja/_deps/nlohmann_json-src/include/
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/luka/Documents/camcore/build-ninja
+[1/9] Building CXX object CMakeFiles/camcore.dir/src/process_runner.cpp.o
+[2/9] Building CXX object CMakeFiles/camcore.dir/src/gstreamer_probe.cpp.o
+[3/9] Building CXX object CMakeFiles/camcore.dir/src/mpp_probe.cpp.o
+[4/9] Building CXX object CMakeFiles/camcore.dir/src/camera_probe.cpp.o
+[5/9] Linking CXX static library libcamcore.a
+[6/9] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o
+[7/9] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o
+FAILED: tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o 
+/usr/bin/c++  -I/home/luka/Documents/camcore/include -I/home/luka/Documents/camcore/build-ninja/_deps/nlohmann_json-src/include -isystem /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/include -isystem /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest -Wall -Wextra -Werror -Wpedantic -std=c++17 -MD -MT tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o -MF tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o.d -o tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o -c /home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp
+/home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp: In function ‘camcore::detail::CommandResult {anonymous}::successful_gstreamer_runner(const camcore::detail::CommandSpec&)’:
+/home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp:26:22: error: ‘gstreamer_version_command’ was not declared in this scope; did you mean ‘camcore::detail::gstreamer_version_command’?
+   26 |     if (spec.argv == gstreamer_version_command().argv) {
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      camcore::detail::gstreamer_version_command
+In file included from /home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp:3:
+/home/luka/Documents/camcore/tests/../src/gstreamer_probe.hpp:32:27: note: ‘camcore::detail::gstreamer_version_command’ declared here
+   32 | [[nodiscard]] CommandSpec gstreamer_version_command();
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp:30:22: error: ‘gstreamer_elements_command’ was not declared in this scope; did you mean ‘camcore::detail::gstreamer_elements_command’?
+   30 |     if (spec.argv == gstreamer_elements_command().argv) {
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      camcore::detail::gstreamer_elements_command
+In file included from /home/luka/Documents/camcore/tests/gstreamer_probe_test.cpp:3:
+/home/luka/Documents/camcore/tests/../src/gstreamer_probe.hpp:33:27: note: ‘camcore::detail::gstreamer_elements_command’ declared here
+   33 | [[nodiscard]] CommandSpec gstreamer_elements_command();
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+[8/9] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o
+ninja: build stopped: subcommand failed.

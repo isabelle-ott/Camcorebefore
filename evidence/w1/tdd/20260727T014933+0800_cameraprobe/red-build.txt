@@ -1,0 +1,21 @@
+[0/1] Re-running CMake...
+-- Using the multi-header code from /home/luka/Documents/camcore/build-ninja/_deps/nlohmann_json-src/include/
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/luka/Documents/camcore/build-ninja
+[1/2] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o
+[2/2] Linking CXX executable tests/camcore_unit_test
+FAILED: tests/camcore_unit_test tests/camcore_unit_test[1]_tests.cmake /home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test[1]_tests.cmake 
+: && /usr/bin/c++   tests/CMakeFiles/camcore_unit_test.dir/version_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/doctor_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/os_release_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o -o tests/camcore_unit_test  libcamcore.a  lib/libgtest_main.a  lib/libgtest.a && cd /home/luka/Documents/camcore/build-ninja/tests && /usr/bin/cmake -D TEST_TARGET=camcore_unit_test -D TEST_EXECUTABLE=/home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test -D TEST_EXECUTOR= -D TEST_WORKING_DIR=/home/luka/Documents/camcore/build-ninja/tests -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=camcore_unit_test_TESTS -D CTEST_FILE=/home/luka/Documents/camcore/build-ninja/tests/camcore_unit_test[1]_tests.cmake -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_XML_OUTPUT_DIR= -P /usr/share/cmake-3.22/Modules/GoogleTestAddTests.cmake
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o: in function `CameraProbeDecisionTest_VerifiesMatchingUvcVideoNodeIdentity_Test::TestBody()':
+camera_probe_test.cpp:(.text+0xb6b): undefined reference to `camcore::detail::decide_camera_probe(camcore::detail::CameraInventoryObservation const&, camcore::detail::CameraTarget const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o: in function `CameraProbeDecisionTest_ReportsCameraNotFoundWhenNoVideoNodesExist_Test::TestBody()':
+camera_probe_test.cpp:(.text+0xd63): undefined reference to `camcore::detail::decide_camera_probe(camcore::detail::CameraInventoryObservation const&, camcore::detail::CameraTarget const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o: in function `CameraProbeDecisionTest_RejectsVideoNodeWithIncompleteUsbIdentity_Test::TestBody()':
+camera_probe_test.cpp:(.text+0x1073): undefined reference to `camcore::detail::decide_camera_probe(camcore::detail::CameraInventoryObservation const&, camcore::detail::CameraTarget const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o: in function `CameraProbeDecisionTest_DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity_Test::TestBody()':
+camera_probe_test.cpp:(.text+0x1383): undefined reference to `camcore::detail::decide_camera_probe(camcore::detail::CameraInventoryObservation const&, camcore::detail::CameraTarget const&)'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o: in function `CameraProbeDecisionTest_ReportsEnumerationFailure_Test::TestBody()':
+camera_probe_test.cpp:(.text+0x1693): undefined reference to `camcore::detail::decide_camera_probe(camcore::detail::CameraInventoryObservation const&, camcore::detail::CameraTarget const&)'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.

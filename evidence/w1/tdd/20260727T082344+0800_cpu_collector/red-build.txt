@@ -1,0 +1,25 @@
+[1/2] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o
+FAILED: tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o 
+/usr/bin/c++  -I/home/luka/Documents/camcore/include -I/home/luka/Documents/camcore/build-ninja/_deps/nlohmann_json-src/include -isystem /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/include -isystem /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest -Wall -Wextra -Werror -Wpedantic -std=c++17 -MD -MT tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o -MF tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o.d -o tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o -c /home/luka/Documents/camcore/tests/cpu_probe_test.cpp
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp:16:18: error: ‘CpuObservation’ in namespace ‘camcore::detail’ does not name a type
+   16 | camcore::detail::CpuObservation read_arm_cpu() {
+      |                  ^~~~~~~~~~~~~~
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp:31:18: error: ‘CpuObservation’ in namespace ‘camcore::detail’ does not name a type
+   31 | camcore::detail::CpuObservation read_x86_cpu_without_device_tree() {
+      |                  ^~~~~~~~~~~~~~
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp:42:18: error: ‘CpuObservation’ in namespace ‘camcore::detail’ does not name a type
+   42 | camcore::detail::CpuObservation fail_to_read_cpu() {
+      |                  ^~~~~~~~~~~~~~
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp: In member function ‘virtual void CpuCollectorTest_UsesInjectedReaderAndDelegatesToParser_Test::TestBody()’:
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp:112:66: error: ‘read_arm_cpu’ was not declared in this scope
+  112 |     const auto result = camcore::detail::collect_cpu_information(read_arm_cpu);
+      |                                                                  ^~~~~~~~~~~~
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp: In member function ‘virtual void CpuCollectorTest_TreatsMissingDeviceTreeModelAsOptional_Test::TestBody()’:
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp:123:50: error: ‘read_x86_cpu_without_device_tree’ was not declared in this scope
+  123 |         camcore::detail::collect_cpu_information(read_x86_cpu_without_device_tree);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp: In member function ‘virtual void CpuCollectorTest_ConvertsCpuInfoReadFailureToUnknown_Test::TestBody()’:
+/home/luka/Documents/camcore/tests/cpu_probe_test.cpp:130:66: error: ‘fail_to_read_cpu’ was not declared in this scope
+  130 |     const auto result = camcore::detail::collect_cpu_information(fail_to_read_cpu);
+      |                                                                  ^~~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

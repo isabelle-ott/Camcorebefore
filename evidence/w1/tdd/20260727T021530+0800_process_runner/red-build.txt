@@ -1,0 +1,17 @@
+[0/1] Re-running CMake...
+-- Using the multi-header code from /home/luka/Documents/camcore/build-ninja/_deps/nlohmann_json-src/include/
+-- Configuring done
+CMake Error at CMakeLists.txt:10 (add_library):
+  Cannot find source file:
+
+    src/gstreamer_probe.cpp
+
+
+CMake Error at CMakeLists.txt:10 (add_library):
+  No SOURCES given to target: camcore
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+FAILED: build.ninja 
+/usr/bin/cmake --regenerate-during-build -S/home/luka/Documents/camcore -B/home/luka/Documents/camcore/build-ninja
+ninja: error: rebuilding 'build.ninja': subcommand failed
