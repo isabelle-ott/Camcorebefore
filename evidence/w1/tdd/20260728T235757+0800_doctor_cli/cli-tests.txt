@@ -1,0 +1,12 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-ninja
+Test project /home/luka/Documents/camcore/build-ninja
+    Start 63: DoctorCliTest.ValidJsonUsesStdoutAndReturnsZero
+1/2 Test #63: DoctorCliTest.ValidJsonUsesStdoutAndReturnsZero .......   Passed    0.08 sec
+    Start 64: DoctorCliTest.InvalidArgumentsUseStderrAndReturnTwo
+2/2 Test #64: DoctorCliTest.InvalidArgumentsUseStderrAndReturnTwo ...   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.09 sec
+
+command_exit_code=0

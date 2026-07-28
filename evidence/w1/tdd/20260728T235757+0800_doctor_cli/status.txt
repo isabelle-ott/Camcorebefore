@@ -1,0 +1,5 @@
+test_id=doctor_cli
+status=green_on_first_valid_execution
+red=not_captured
+reason=CLI behavior existed before tests were added; no historical RED was fabricated
+build_dir=build-ninja

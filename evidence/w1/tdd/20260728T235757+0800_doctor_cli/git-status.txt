@@ -1,0 +1,7 @@
+ M "docs/learn_log/\345\220\216\347\273\255\351\234\200\350\246\201\344\272\206\350\247\243\347\232\204\347\237\245\350\257\206\347\202\271.md"
+ M tests/CMakeLists.txt
+?? docs/learn_log/W1_8.4_step5_cli_tdd.md
+?? evidence/w1/tdd/20260728T235757+0800_doctor_cli/git-commit.txt
+?? evidence/w1/tdd/20260728T235757+0800_doctor_cli/git-status.txt
+?? evidence/w1/tdd/20260728T235757+0800_doctor_cli/status.txt
+?? tests/cli/doctor_cli_test.cpp
