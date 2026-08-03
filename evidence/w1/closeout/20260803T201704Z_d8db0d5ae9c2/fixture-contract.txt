@@ -1,0 +1,9 @@
+ffmpeg version 6.1.1-3ubuntu5+git20240717.8164ff7d~noble Copyright (c) 2000-2023 the FFmpeg developers
+format=NV12 8-bit 4:2:0, Y plus interleaved UV, tightly packed
+width=1280 height=720 fps=30 frames=150
+stride_y=1280 stride_uv=1280 bytes_per_frame=1382400
+artifacts/w1/fixtures/source_1280x720_30fps.mjpeg size=9008854
+artifacts/w1/fixtures/decoded_1280x720_30fps.nv12 size=207360000
+width=1280
+height=720
+nb_read_frames=150

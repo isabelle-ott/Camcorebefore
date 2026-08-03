@@ -1,0 +1,2 @@
+doctor_exit_code=0
+doctor_json=valid probes=6

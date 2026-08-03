@@ -1,0 +1,156 @@
+ninja: no work to do.
+Internal ctest changing into directory: <BOARD_REPO>/build-board
+Test project <BOARD_REPO>/build-board
+      Start  1: VersionTest.ReturnsProjectVersion
+ 1/64 Test  #1: VersionTest.ReturnsProjectVersion ...............................................   Passed    0.01 sec
+      Start  2: DoctorContractTest.ProbeStatusValuesAreFrozen
+ 2/64 Test  #2: DoctorContractTest.ProbeStatusValuesAreFrozen ...................................   Passed    0.01 sec
+      Start  3: DoctorContractTest.ProbeConclusionsMapToHonestStatuses
+ 3/64 Test  #3: DoctorContractTest.ProbeConclusionsMapToHonestStatuses ..........................   Passed    0.00 sec
+      Start  4: DoctorTest.DoctorReportJson
+ 4/64 Test  #4: DoctorTest.DoctorReportJson .....................................................   Passed    0.05 sec
+      Start  5: DoctorIntegrationTest.UsesIndependentCollectorResults
+ 5/64 Test  #5: DoctorIntegrationTest.UsesIndependentCollectorResults ...........................   Passed    0.08 sec
+      Start  6: ProbeResultTest.IsImmutableValue
+ 6/64 Test  #6: ProbeResultTest.IsImmutableValue ................................................   Passed    0.01 sec
+      Start  7: ProbeResultTest.SerializesRequiredFieldsAndSpecialCharacters
+ 7/64 Test  #7: ProbeResultTest.SerializesRequiredFieldsAndSpecialCharacters ....................   Passed    0.00 sec
+      Start  8: ProbeResultTest.SerializesOptionalRecheckAfter
+ 8/64 Test  #8: ProbeResultTest.SerializesOptionalRecheckAfter ..................................   Passed    0.01 sec
+      Start  9: OsReleaseParserTest.ParsesRequiredFields
+ 9/64 Test  #9: OsReleaseParserTest.ParsesRequiredFields ........................................   Passed    0.01 sec
+      Start 10: OsReleaseParserTest.ReturnsUnknownForMissingOrMalformedFields
+10/64 Test #10: OsReleaseParserTest.ReturnsUnknownForMissingOrMalformedFields ...................   Passed    0.00 sec
+      Start 11: OsReleaseCollectorTest.ParsesSuccessfulRead
+11/64 Test #11: OsReleaseCollectorTest.ParsesSuccessfulRead .....................................   Passed    0.01 sec
+      Start 12: OsReleaseCollectorTest.ConvertsReadFailureToUnknown
+12/64 Test #12: OsReleaseCollectorTest.ConvertsReadFailureToUnknown .............................   Passed    0.01 sec
+      Start 13: KernelProbeTest.DecidesSuccessObservation
+13/64 Test #13: KernelProbeTest.DecidesSuccessObservation .......................................   Passed    0.01 sec
+      Start 14: KernelProbeTest.DecidesFailureObservation
+14/64 Test #14: KernelProbeTest.DecidesFailureObservation .......................................   Passed    0.01 sec
+      Start 15: KernelProbeDecisionTest.RejectsMissingRelease
+15/64 Test #15: KernelProbeDecisionTest.RejectsMissingRelease ...................................   Passed    0.00 sec
+      Start 16: KernelProbeDecisionTest.RejectsMissingMachine
+16/64 Test #16: KernelProbeDecisionTest.RejectsMissingMachine ...................................   Passed    0.01 sec
+      Start 17: KernelProbeCollectorTest.UsesInjectedReader
+17/64 Test #17: KernelProbeCollectorTest.UsesInjectedReader .....................................   Passed    0.01 sec
+      Start 18: CpuProbeTest.VerifiesArmCpuOnRk3588
+18/64 Test #18: CpuProbeTest.VerifiesArmCpuOnRk3588 .............................................   Passed    0.01 sec
+      Start 19: CpuProbeTest.VerifiesX86CpuUsingModelName
+19/64 Test #19: CpuProbeTest.VerifiesX86CpuUsingModelName .......................................   Passed    0.01 sec
+      Start 20: CpuProbeTest.ReportsMissingModelWhenArchitectureExists
+20/64 Test #20: CpuProbeTest.ReportsMissingModelWhenArchitectureExists ..........................   Passed    0.01 sec
+      Start 21: CpuProbeTest.ReportsIncompleteMetadataForDamagedCpuInfo
+21/64 Test #21: CpuProbeTest.ReportsIncompleteMetadataForDamagedCpuInfo .........................   Passed    0.01 sec
+      Start 22: CpuCollectorTest.UsesInjectedReaderAndDelegatesToParser
+22/64 Test #22: CpuCollectorTest.UsesInjectedReaderAndDelegatesToParser .........................   Passed    0.01 sec
+      Start 23: CpuCollectorTest.TreatsMissingDeviceTreeModelAsOptional
+23/64 Test #23: CpuCollectorTest.TreatsMissingDeviceTreeModelAsOptional .........................   Passed    0.01 sec
+      Start 24: CpuCollectorTest.ConvertsCpuInfoReadFailureToUnknown
+24/64 Test #24: CpuCollectorTest.ConvertsCpuInfoReadFailureToUnknown ............................   Passed    0.00 sec
+      Start 25: CpuCollectorTest.RejectsMissingReader
+25/64 Test #25: CpuCollectorTest.RejectsMissingReader ...........................................   Passed    0.01 sec
+      Start 26: CameraUsbIdentitySelectionTest.DoesNotBorrowSerialFromHigherUsbAncestor
+26/64 Test #26: CameraUsbIdentitySelectionTest.DoesNotBorrowSerialFromHigherUsbAncestor .........   Passed    0.01 sec
+      Start 27: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity
+27/64 Test #27: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity ....................   Passed    0.00 sec
+      Start 28: CameraProbeDecisionTest.VerifiesAstraProWithoutSerial
+28/64 Test #28: CameraProbeDecisionTest.VerifiesAstraProWithoutSerial ...........................   Passed    0.01 sec
+      Start 29: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist
+29/64 Test #29: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist ..............   Passed    0.01 sec
+      Start 30: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity
+30/64 Test #30: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity ...............   Passed    0.01 sec
+      Start 31: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+31/64 Test #31: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch ........................   Passed    0.01 sec
+      Start 32: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity
+32/64 Test #32: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity ...   Passed    0.01 sec
+      Start 33: CameraProbeDecisionTest.ReportsEnumerationFailure
+33/64 Test #33: CameraProbeDecisionTest.ReportsEnumerationFailure ...............................   Passed    0.01 sec
+      Start 34: CameraProbeCollectorTest.UsesInjectedInventoryReader
+34/64 Test #34: CameraProbeCollectorTest.UsesInjectedInventoryReader ............................   Passed    0.01 sec
+      Start 35: ProcessRunnerTest.RejectsAnEmptyArgv
+35/64 Test #35: ProcessRunnerTest.RejectsAnEmptyArgv ............................................   Passed    0.01 sec
+      Start 36: ProcessRunnerTest.ExecutesFixedEchoArgv
+36/64 Test #36: ProcessRunnerTest.ExecutesFixedEchoArgv .........................................   Passed    0.03 sec
+      Start 37: ProcessRunnerTest.ReportsNonZeroExitCode
+37/64 Test #37: ProcessRunnerTest.ReportsNonZeroExitCode ........................................   Passed    0.01 sec
+      Start 38: ProcessRunnerTest.ReportsAChildTerminatedBySignal
+38/64 Test #38: ProcessRunnerTest.ReportsAChildTerminatedBySignal ...............................   Passed    0.01 sec
+      Start 39: ProcessRunnerTest.ReportsLaunchFailure
+39/64 Test #39: ProcessRunnerTest.ReportsLaunchFailure ..........................................   Passed    0.01 sec
+      Start 40: ProcessRunnerTest.RejectsShellInvocation
+40/64 Test #40: ProcessRunnerTest.RejectsShellInvocation ........................................   Passed    0.01 sec
+      Start 41: ProcessRunnerTest.RejectsAnUnlistedArgumentVector
+41/64 Test #41: ProcessRunnerTest.RejectsAnUnlistedArgumentVector ...............................   Passed    0.01 sec
+      Start 42: ProcessRunnerTest.KillsTimedOutChildAndReapsIt
+42/64 Test #42: ProcessRunnerTest.KillsTimedOutChildAndReapsIt ..................................   Passed    0.03 sec
+      Start 43: ProcessRunnerTest.StopsWhenOutputLimitIsExceeded
+43/64 Test #43: ProcessRunnerTest.StopsWhenOutputLimitIsExceeded ................................   Passed    0.01 sec
+      Start 44: ProcessRunnerTest.AppliesTheSameLimitToStderr
+44/64 Test #44: ProcessRunnerTest.AppliesTheSameLimitToStderr ...................................   Passed    0.01 sec
+      Start 45: GstreamerProbeDecisionTest.VerifiesVersionAndAllRequiredElements
+45/64 Test #45: GstreamerProbeDecisionTest.VerifiesVersionAndAllRequiredElements ................   Passed    0.01 sec
+      Start 46: GstreamerProbeDecisionTest.ReportsMissingRequiredElement
+46/64 Test #46: GstreamerProbeDecisionTest.ReportsMissingRequiredElement ........................   Passed    0.01 sec
+      Start 47: GstreamerProbeDecisionTest.ReportsMissingDependency
+47/64 Test #47: GstreamerProbeDecisionTest.ReportsMissingDependency .............................   Passed    0.01 sec
+      Start 48: GstreamerProbeDecisionTest.ReportsTimeoutBeforeOtherEvidence
+48/64 Test #48: GstreamerProbeDecisionTest.ReportsTimeoutBeforeOtherEvidence ....................   Passed    0.01 sec
+      Start 49: GstreamerProbeDecisionTest.ReportsOutputLimitSeparately
+49/64 Test #49: GstreamerProbeDecisionTest.ReportsOutputLimitSeparately .........................   Passed    0.01 sec
+      Start 50: GstreamerProbeCollectorTest.UsesOnlyTheTwoFixedCommands
+50/64 Test #50: GstreamerProbeCollectorTest.UsesOnlyTheTwoFixedCommands .........................   Passed    0.00 sec
+      Start 51: GstreamerProbeCollectorTest.PreservesMissingElementFromNonZeroInventory
+51/64 Test #51: GstreamerProbeCollectorTest.PreservesMissingElementFromNonZeroInventory .........   Passed    0.01 sec
+      Start 52: GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats
+52/64 Test #52: GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats ....................   Passed    0.01 sec
+      Start 53: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun
+53/64 Test #53: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun ........................   Passed    0.01 sec
+      Start 54: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess
+54/64 Test #54: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess ................   Passed    0.01 sec
+      Start 55: MppProbeDecisionTest.KeepsMissingFixturePending
+55/64 Test #55: MppProbeDecisionTest.KeepsMissingFixturePending .................................   Passed    0.01 sec
+      Start 56: MppProbeDecisionTest.ReportsMissingDependency
+56/64 Test #56: MppProbeDecisionTest.ReportsMissingDependency ...................................   Passed    0.00 sec
+      Start 57: MppProbeDecisionTest.ReportsFailedSample
+57/64 Test #57: MppProbeDecisionTest.ReportsFailedSample ........................................   Passed    0.01 sec
+      Start 58: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone
+58/64 Test #58: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone ...............................   Passed    0.01 sec
+      Start 59: MppProbeDecisionTest.DistinguishesSampleTimeout
+59/64 Test #59: MppProbeDecisionTest.DistinguishesSampleTimeout .................................   Passed    0.01 sec
+      Start 60: MppProbeDecisionTest.ReportsOutputLimitSeparately
+60/64 Test #60: MppProbeDecisionTest.ReportsOutputLimitSeparately ...............................   Passed    0.00 sec
+      Start 61: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed
+61/64 Test #61: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed ....................   Passed    0.01 sec
+      Start 62: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+62/64 Test #62: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing .......   Passed    0.01 sec
+      Start 63: DoctorCliTest.ValidJsonUsesStdoutAndReturnsZero
+63/64 Test #63: DoctorCliTest.ValidJsonUsesStdoutAndReturnsZero .................................   Passed    0.05 sec
+      Start 64: DoctorCliTest.InvalidArgumentsUseStderrAndReturnTwo
+64/64 Test #64: DoctorCliTest.InvalidArgumentsUseStderrAndReturnTwo .............................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 64
+
+Total Test time (real) =   0.78 sec
+test_closing_run_is_achieved_with_ready_fixture (tests.tools.collect_w1_e1_test.CollectorTest.test_closing_run_is_achieved_with_ready_fixture) ... ok
+test_closing_without_inventory_parent_is_rejected (tests.tools.collect_w1_e1_test.CollectorTest.test_closing_without_inventory_parent_is_rejected) ... ok
+test_dirty_source_cannot_achieve_gate (tests.tools.collect_w1_e1_test.CollectorTest.test_dirty_source_cannot_achieve_gate) ... ok
+test_example_placeholder_is_rejected (tests.tools.collect_w1_e1_test.CollectorTest.test_example_placeholder_is_rejected) ... ok
+test_execute_success_and_file_hash (tests.tools.collect_w1_e1_test.CollectorTest.test_execute_success_and_file_hash) ... ok
+test_failed_mpp_inventory_blocks_closing (tests.tools.collect_w1_e1_test.CollectorTest.test_failed_mpp_inventory_blocks_closing) ... ok
+test_ffmpeg_commands_use_the_hashed_binary (tests.tools.collect_w1_e1_test.CollectorTest.test_ffmpeg_commands_use_the_hashed_binary) ... ok
+test_inventory_run_is_private_and_waits_for_fixture (tests.tools.collect_w1_e1_test.CollectorTest.test_inventory_run_is_private_and_waits_for_fixture) ... ok
+test_missing_command_does_not_start_a_shell (tests.tools.collect_w1_e1_test.CollectorTest.test_missing_command_does_not_start_a_shell) ... ok
+test_mpp_kernel_log_command_is_required (tests.tools.collect_w1_e1_test.CollectorTest.test_mpp_kernel_log_command_is_required) ... ok
+test_same_second_can_create_distinct_runs (tests.tools.collect_w1_e1_test.CollectorTest.test_same_second_can_create_distinct_runs) ... ok
+test_truncated_output_is_reported (tests.tools.collect_w1_e1_test.CollectorTest.test_truncated_output_is_reported) ... ok
+test_unresolved_camera_alias_is_rejected (tests.tools.collect_w1_e1_test.CollectorTest.test_unresolved_camera_alias_is_rejected) ... ok
+test_unresolved_placeholder_is_rejected (tests.tools.collect_w1_e1_test.CollectorTest.test_unresolved_placeholder_is_rejected) ... ok
+test_verified_mpp_needs_sample_and_output_hash (tests.tools.collect_w1_e1_test.CollectorTest.test_verified_mpp_needs_sample_and_output_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.146s
+
+OK
+exit_code=0
