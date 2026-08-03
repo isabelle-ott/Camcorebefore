@@ -19,3 +19,11 @@ bin/
 .idea/
 .cursor/
 .cursorrules
+
+
+__pycache__/
+*.py[cod]
+configs/w1/*.local.json
+artifacts/
+
+.coverage

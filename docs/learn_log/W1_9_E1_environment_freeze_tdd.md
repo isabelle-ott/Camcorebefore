@@ -5,7 +5,7 @@
 
 做完后，你会得到：
 
-~~~text
+```text
 configs/w1/e1.example.json          # 可提交的配置模板
 configs/w1/e1.local.json            # 板端真实配置，不提交
 tools/collect_w1_e1.py              # 单文件采集工具
@@ -13,7 +13,7 @@ tests/tools/collect_w1_e1_test.py   # 工具测试
 
 artifacts/w1/e1/<run-id>/            # 私有原始输出，不提交
 evidence/w1/manifests/<run-id>/      # 脱敏 manifest，可以提交
-~~~
+```
 
 本节不修改 CMake，也不新增 C++ manifest validator。原因很直接：
 
@@ -32,10 +32,10 @@ Doctor 与 manifest 不是同一个东西：
 
 摄像头路径也要分层理解：
 
-~~~text
+```text
 USB 摄像头 -> USB interface -> uvcvideo -> /dev/videoN
            -> open() -> 当前进程 fd -> ioctl/mmap/read
-~~~
+```
 
 fd 只是某个进程里的整数索引，不是摄像头本身。`/dev/video0` 也可能在重插后变化，
 所以本地配置使用已确认的 `/dev/v4l/by-id/...`，公开 manifest 只保存当前
@@ -43,7 +43,7 @@ fd 只是某个进程里的整数索引，不是摄像头本身。`/dev/video0` 
 
 第 9 点实际要跑两次：
 
-~~~text
+```text
 inventory run
   fixture = pending
   gate = in_progress
@@ -53,7 +53,7 @@ inventory run
 closing run
   fixture = ready
   gate = achieved
-~~~
+```
 
 第一次返回 `3` 是诚实地表示“等待 E2”，不是程序坏了。第二次必须创建新的 run，
 不能修改旧 manifest。
@@ -62,13 +62,13 @@ closing run
 
 在 Orange Pi 的仓库根目录执行：
 
-~~~bash
+```bash
 pwd
 git status --short
 cmake --build build-ninja
 ctest --test-dir build-ninja --output-on-failure
 build-ninja/camcore doctor --json
-~~~
+```
 
 要求：
 
@@ -85,17 +85,17 @@ build-ninja/camcore doctor --json
 
 执行：
 
-~~~bash
+```bash
 mkdir -p configs/w1 tests/tools tools
-~~~
+```
 
 在 `.gitignore` 末尾增加：
 
-~~~gitignore
+```gitignore
 # W1/E1 本地配置和可能含身份信息的原始输出
 configs/w1/*.local.json
 artifacts/
-~~~
+```
 
 为什么这样分：
 
@@ -107,7 +107,7 @@ artifacts/
 
 新建 `tests/tools/collect_w1_e1_test.py`，写入：
 
-~~~python
+```python
 from __future__ import annotations
 
 from copy import deepcopy
@@ -418,13 +418,13 @@ class CollectorTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-~~~
+```
 
 先运行：
 
-~~~bash
+```bash
 python3 -m unittest -v tests/tools/collect_w1_e1_test.py
-~~~
+```
 
 此时 `tools/collect_w1_e1.py` 还不存在，预期 RED 是导入失败。这个 RED 有意义，
 因为测试要求的工具确实尚未实现；不要故意写错断言制造假 RED。
@@ -446,7 +446,7 @@ python3 -m unittest -v tests/tools/collect_w1_e1_test.py
 
 新建 `tools/collect_w1_e1.py`，写入：
 
-~~~python
+```python
 #!/usr/bin/env python3
 """Collect one W1/E1 run and publish a redacted manifest."""
 
@@ -957,7 +957,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-~~~
+```
 
 这份代码看起来比普通脚本多一些检查，但每部分只有一个职责：
 
@@ -977,22 +977,22 @@ if __name__ == "__main__":
 
 再次执行：
 
-~~~bash
+```bash
 python3 -m unittest -v tests/tools/collect_w1_e1_test.py
 python3 -m coverage erase
 python3 -m coverage run \
   --include='*/tools/collect_w1_e1.py' \
   -m unittest tests/tools/collect_w1_e1_test.py
 python3 -m coverage report --show-missing --fail-under=80
-~~~
+```
 
 预期：
 
-~~~text
+```text
 Ran 15 tests
 OK
 TOTAL ... 80%
-~~~
+```
 
 如果没有 `coverage` 模块，先确认当前 Python 环境；不要因此跳过项目要求的 80%。
 工具只使用 Python 标准库，`coverage` 仅用于测量测试覆盖率。
@@ -1001,7 +1001,7 @@ TOTAL ... 80%
 
 新建 `configs/w1/e1.example.json`，写入：
 
-~~~json
+```json
 {
   "public": {
     "parent_run_id": null,
@@ -1126,30 +1126,30 @@ TOTAL ... 80%
     {"name": "clock", "argv": ["timedatectl", "show", "-p", "NTPSynchronized", "-p", "Timezone"]}
   ]
 }
-~~~
+```
 
 提交的是这个 example。然后在 Orange Pi 上复制本地版本：
 
-~~~bash
+```bash
 cp configs/w1/e1.example.json configs/w1/e1.local.json
-~~~
+```
 
 不要立刻运行 collector。先把所有 `REPLACE_*` 换成板端真实值：
 
-~~~bash
+```bash
 rg -n 'REPLACE_' configs/w1/e1.local.json
 python3 -m json.tool configs/w1/e1.local.json >/dev/null
-~~~
+```
 
 第一条最终必须没有输出，第二条必须返回 `0`。
 
 ### 7.1 确认摄像头
 
-~~~bash
+```bash
 ls -l /dev/v4l/by-id/
 readlink -f /dev/v4l/by-id/你的摄像头链接
 udevadm info --query=property --name /dev/v4l/by-id/你的摄像头链接
-~~~
+```
 
 填写：
 
@@ -1162,7 +1162,7 @@ udevadm info --query=property --name /dev/v4l/by-id/你的摄像头链接
 
 ### 7.2 确认软件版本和插件文件
 
-~~~bash
+```bash
 gst-inspect-1.0 --version
 gst-inspect-1.0 v4l2src
 gst-inspect-1.0 jpegparse
@@ -1174,7 +1174,7 @@ gst-inspect-1.0 h264parse
 gst-inspect-1.0 x264enc
 gst-inspect-1.0 openh264enc
 ffmpeg -hide_banner -version
-~~~
+```
 
 选择一个真实存在的软件 H.264 encoder，写入
 `public.gstreamer.software_encoder`。同时把它替换到
@@ -1185,14 +1185,14 @@ ffmpeg -hide_banner -version
 
 ### 7.3 确认网络、存储、系统镜像
 
-~~~bash
+```bash
 ip -br link
 ip -json route show
 findmnt --json -T .
 df -B1 .
 uname -r
 cat /etc/os-release
-~~~
+```
 
 把实际接口、driver、MTU、文件系统、挂载选项和剩余字节填入 public 字段。
 `storage.free_bytes` 不能继续是 `0`。再用 `command -v ffmpeg` 确认并填写
@@ -1201,9 +1201,9 @@ cat /etc/os-release
 `image_reference` 和 `image_sha256` 指安装 Orange Pi 系统时使用的镜像文件及其
 SHA-256：
 
-~~~bash
+```bash
 sha256sum /实际保存位置/OrangePi镜像.img.xz
-~~~
+```
 
 如果镜像文件已经找不到，不要填一串假哈希。此时 E1 仍不能关闭，应先找回同一镜像
 或把环境重新建立在一个可校验的镜像上。
@@ -1212,62 +1212,62 @@ sha256sum /实际保存位置/OrangePi镜像.img.xz
 
 先确认本地私密文件不会被提交：
 
-~~~bash
+```bash
 git status --short --ignored
 git check-ignore -v configs/w1/e1.local.json artifacts/
-~~~
+```
 
 然后提交 collector、测试、example 和教程。正式 run 必须基于这个干净 commit；
 否则 Gate 会返回 `source_tree_dirty`。
 
 在板端以隐藏输入设置 salt：
 
-~~~bash
+```bash
 read -rsp "CAMCORE_E1_SALT: " CAMCORE_E1_SALT
 echo
 export CAMCORE_E1_SALT
-~~~
+```
 
 salt 至少 16 个字符。后续 closing run 必须使用同一个 salt，否则同一摄像头会得到
 不同的稳定 ID。不要把 salt 写进配置、命令行、Git 或聊天记录。
 
 执行 inventory：
 
-~~~bash
+```bash
 python3 tools/collect_w1_e1.py --config configs/w1/e1.local.json
 echo "exit=$?"
-~~~
+```
 
 理想输出：
 
-~~~text
+```text
 manifest: evidence/w1/manifests/<run-id>/manifest.json
 E1 gate: in_progress
 exit=3
-~~~
+```
 
 此时应有：
 
-~~~text
+```text
 artifacts/w1/e1/<run-id>/commands/...       私有完整证据
 evidence/w1/manifests/<run-id>/manifest.json
 evidence/w1/manifests/<run-id>/manifest.sha256
-~~~
+```
 
 检查 manifest 和哈希：
 
-~~~bash
+```bash
 python3 -m json.tool evidence/w1/manifests/<run-id>/manifest.json
 cd evidence/w1/manifests/<run-id>
 sha256sum -c manifest.sha256
-~~~
+```
 
 再回到仓库根目录做泄露检查：
 
-~~~bash
+```bash
 rg -n '/home/|/dev/v4l/by-id/|ID_SERIAL_SHORT=|ID_PATH=' \
   evidence/w1/manifests/<run-id>
-~~~
+```
 
 这条命令应无输出。`serial_hash` 这个字段名可以存在，原始 serial 值不能存在。
 
@@ -1278,19 +1278,19 @@ rg -n '/home/|/dev/v4l/by-id/|ID_SERIAL_SHORT=|ID_PATH=' \
 
 第 10.4 点生成固定 fixture 后，不要编辑 inventory manifest。修改本地配置：
 
-~~~json
+```json
 "parent_run_id": "上一次 inventory 的 run-id"
-~~~
+```
 
 把 `private.fixture` 从 `null` 改成：
 
-~~~json
+```json
 "fixture": {
   "manifest": "fixtures/w1/w1-fixture-manifest.json",
   "file": "fixtures/w1/canonical-1280x720-nv12.yuv",
   "seed": 20260729
 }
-~~~
+```
 
 collector 会验证 `parent_run_id` 指向同一 public root 下一个带正确 sidecar 哈希的
 inventory manifest；随便填写字符串不能通过。
@@ -1298,13 +1298,13 @@ inventory manifest；随便填写字符串不能通过。
 MPP 的 `ldconfig -p` 和 sample inventory 必须真实执行成功。若当前镜像确实找不到可运行 native sample，
 保持 `unknown`，但必须换掉旧原因并保留复查日期：
 
-~~~json
+```json
 "mpp": {
   "status": "unknown",
   "reason": "native_sample_not_available_after_inventory",
   "recheck_after": "2026-08-05"
 }
-~~~
+```
 
 “命令没找到”不能写成 `unsupported`。只有权威证据证明不支持时才可以使用
 `unsupported`，并把权威材料路径填入 `private.mpp_authority`，由 collector 计算哈希。
@@ -1316,17 +1316,17 @@ MPP 的 `ldconfig -p` 和 sample inventory 必须真实执行成功。若当前�
 
 确认工作区再次干净，重新输入同一个 salt，再运行：
 
-~~~bash
+```bash
 python3 tools/collect_w1_e1.py --config configs/w1/e1.local.json
 echo "exit=$?"
-~~~
+```
 
 这次会用“UTC 秒级时间戳 + 8 位随机十六进制后缀”创建新的 closing run；即使同一秒重试也不会复用目录。理想结果是：
 
-~~~text
+```text
 E1 gate: achieved
 exit=0
-~~~
+```
 
 如果仍返回 `1`，不要改 manifest 掩盖失败；修复 `gate.blockers` 后创建另一个新 run。
 

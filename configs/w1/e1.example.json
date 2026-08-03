@@ -1,0 +1,124 @@
+{
+    "public": {
+      "parent_run_id": null,
+      "build": {
+        "type": "Debug",
+        "flags": ["-Wall", "-Wextra", "-Werror", "-Wpedantic"]
+      },
+      "os": {
+        "id": "ubuntu",
+        "version": "REPLACE_OS_VERSION",
+        "image_reference": "REPLACE_IMAGE_FILENAME",
+        "image_sha256": "REPLACE_IMAGE_SHA256"
+      },
+      "kernel": {
+        "release": "REPLACE_UNAME_RELEASE",
+        "machine": "aarch64",
+        "config_reference": "/boot/config-REPLACE_UNAME_RELEASE"
+      },
+      "cpu": {
+        "arch": "aarch64",
+        "model": "Orange Pi 5 Plus",
+        "governor": "REPLACE_GOVERNOR_OR_UNKNOWN",
+        "temperature_context": "idle before smoke; see temperature artifact"
+      },
+      "camera": {
+        "vid": "2bc5",
+        "pid": "0501",
+        "driver": "uvcvideo",
+        "target": {"width": 1280, "height": 720, "fps": 30, "format": "MJPG"}
+      },
+      "gstreamer": {
+        "version": "REPLACE_GSTREAMER_VERSION",
+        "software_encoder": "REPLACE_ENCODER",
+        "required_plugins": [
+          "v4l2src", "jpegparse", "jpegdec", "videoconvert",
+          "appsrc", "appsink", "h264parse", "REPLACE_ENCODER"
+        ]
+      },
+      "ffmpeg": {"version": "REPLACE_FFMPEG_VERSION"},
+      "mpp": {
+        "status": "unknown",
+        "reason": "pending_e2_fixture",
+        "recheck_after": "2026-08-05"
+      },
+      "network": {
+        "interface": "REPLACE_INTERFACE",
+        "driver": "REPLACE_DRIVER",
+        "link": "REPLACE_LINK_STATE",
+        "mtu": 1500,
+        "offload": "see command artifact",
+        "qdisc": "see command artifact"
+      },
+      "storage": {
+        "device": "REPLACE_BLOCK_DEVICE",
+        "filesystem": "REPLACE_FILESYSTEM",
+        "mount_options": "REPLACE_MOUNT_OPTIONS",
+        "free_bytes": 0
+      },
+      "clock": {
+        "source": "CLOCK_MONOTONIC",
+        "sync_state": "REPLACE_NTP_SYNC_STATE"
+      },
+      "limitations": ["MPP native sample waits for the E2 fixture"]
+    },
+    "private": {
+      "project_root": "/home/ubuntu/camcore",
+      "binary": "build-ninja/camcore",
+      "ffmpeg_binary": "/usr/bin/ffmpeg",
+      "camera_device": "/dev/v4l/by-id/REPLACE_CONFIRMED_CAMERA",
+      "identity": "REPLACE_SERIAL_OR_ID_PATH",
+      "identity_kind": "serial",
+      "storage_target": "/home/ubuntu/camcore",
+      "plugin_files": {
+        "v4l2src": "REPLACE_PLUGIN_FILE",
+        "jpegparse": "REPLACE_PLUGIN_FILE",
+        "jpegdec": "REPLACE_PLUGIN_FILE",
+        "videoconvert": "REPLACE_PLUGIN_FILE",
+        "appsrc": "REPLACE_PLUGIN_FILE",
+        "appsink": "REPLACE_PLUGIN_FILE",
+        "h264parse": "REPLACE_PLUGIN_FILE",
+        "REPLACE_ENCODER": "REPLACE_PLUGIN_FILE"
+      },
+      "fixture": null,
+      "mpp_output": null,
+      "mpp_authority": null
+    },
+    "commands": [
+      {"name": "doctor", "argv": ["{binary}", "doctor", "--json"]},
+      {"name": "git_commit", "argv": ["git", "-C", "{root}", "rev-parse", "HEAD"]},
+      {"name": "git_status", "argv": ["git", "-C", "{root}", "status", "--porcelain=v1"]},
+      {"name": "git_diff", "argv": ["git", "-C", "{root}", "diff", "--binary", "HEAD"]},
+      {"name": "compiler", "argv": ["c++", "--version"]},
+      {"name": "os_release", "argv": ["cat", "/etc/os-release"]},
+      {"name": "uname", "argv": ["uname", "-srmo"]},
+      {"name": "lscpu", "argv": ["lscpu"]},
+      {"name": "cpu_governor", "argv": ["cat", "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"]},
+      {"name": "temperature", "argv": ["cat", "/sys/class/thermal/thermal_zone0/temp"]},
+      {"name": "camera_udev", "argv": ["udevadm", "info", "--query=property", "--name", "{camera}"]},
+      {"name": "v4l2_all", "argv": ["v4l2-ctl", "--device", "{camera}", "--all"]},
+      {"name": "v4l2_formats", "argv": ["v4l2-ctl", "--device", "{camera}", "--list-formats-ext"]},
+      {"name": "uvc_smoke", "timeout": 20, "argv": ["v4l2-ctl", "--device", "{camera}", "--set-fmt-video=width={width},height={height},pixelformat=MJPG", "--set-parm={fps}", "--stream-mmap=4", "--stream-count=150", "--stream-to=/dev/null"]},
+      {"name": "ffmpeg_version", "argv": ["{ffmpeg_binary}", "-hide_banner", "-version"]},
+      {"name": "ffmpeg_smoke", "timeout": 25, "argv": ["{ffmpeg_binary}", "-hide_banner", "-loglevel", "info", "-f", "v4l2", "-input_format", "mjpeg", "-video_size", "{width}x{height}", "-framerate", "{fps}", "-i", "{camera}", "-t", "5", "-map", "0:v:0", "-c:v", "copy", "-f", "null", "-"]},
+      {"name": "gst_version", "argv": ["gst-inspect-1.0", "--version"]},
+      {"name": "gst_plugins", "argv": ["gst-inspect-1.0"]},
+      {"name": "gst_capture_smoke", "timeout": 25, "argv": ["gst-launch-1.0", "-e", "v4l2src", "device={camera}", "num-buffers=150", "!", "image/jpeg,width={width},height={height},framerate={fps}/1", "!", "jpegparse", "!", "fakesink", "sync=false"]},
+      {"name": "gst_h264_smoke", "timeout": 30, "argv": ["gst-launch-1.0", "-e", "v4l2src", "device={camera}", "num-buffers=150", "!", "image/jpeg,width={width},height={height},framerate={fps}/1", "!", "jpegparse", "!", "jpegdec", "!", "videoconvert", "!", "{encoder}", "!", "h264parse", "!", "fakesink", "sync=false"]},
+      {"name": "mpp_device", "argv": ["stat", "/dev/mpp_service"]},
+      {"name": "mpp_libraries", "argv": ["ldconfig", "-p"]},
+      {"name": "mpp_sample_inventory", "timeout": 20, "argv": ["find", "/usr", "/opt", "-maxdepth", "5", "-type", "f", "-iname", "*mpp*"]},
+      {"name": "mpp_kernel_log", "argv": ["journalctl", "-k", "--since=-2 min", "--no-pager"]},
+      {"name": "ip_link", "argv": ["ip", "-details", "-json", "link", "show", "dev", "{interface}"]},
+      {"name": "ip_address", "argv": ["ip", "-json", "address", "show", "dev", "{interface}"]},
+      {"name": "ip_route", "argv": ["ip", "-json", "route", "show"]},
+      {"name": "ethtool_driver", "argv": ["ethtool", "-i", "{interface}"]},
+      {"name": "ethtool_link", "argv": ["ethtool", "{interface}"]},
+      {"name": "ethtool_offload", "argv": ["ethtool", "-k", "{interface}"]},
+      {"name": "qdisc", "argv": ["tc", "-s", "-j", "qdisc", "show", "dev", "{interface}"]},
+      {"name": "findmnt", "argv": ["findmnt", "--json", "-T", "{storage}"]},
+      {"name": "lsblk", "argv": ["lsblk", "--json", "-o", "NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS,MODEL"]},
+      {"name": "df", "argv": ["df", "-B1", "{storage}"]},
+      {"name": "clock", "argv": ["timedatectl", "show", "-p", "NTPSynchronized", "-p", "Timezone"]}
+    ]
+  }
