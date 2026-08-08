@@ -64,3 +64,38 @@ TEST(UniqueFdTest, MoveConstructionTransfersOwnership) {
     EXPECT_EQ(fcntl_result, -1);
     EXPECT_EQ(saved_errno, EBADF);
 }
+
+TEST(UniqueFdTest, MoveAssignmentReleasesOldOwnerAndTransfersNewFd) {
+    int source_pipe[2]{-1, -1};
+    int destination_pipe[2]{-1, -1};
+
+    ASSERT_EQ(::pipe(source_pipe), 0);
+    ASSERT_EQ(::pipe(destination_pipe), 0);
+
+    const int source_fd = source_pipe[0];
+    const int old_destination_fd = destination_pipe[0];
+
+    {
+        camcore::detail::UniqueFd source{source_fd};
+        camcore::detail::UniqueFd destination{old_destination_fd};
+
+        destination = std::move(source);
+        EXPECT_EQ(destination.get(), source_fd);
+
+        errno = 0;
+        const int old_fd_result = ::fcntl(old_destination_fd, F_GETFD);
+        const int old_fd_errno = errno;
+        EXPECT_EQ(old_fd_result, -1);
+        EXPECT_EQ(old_fd_errno, EBADF);
+    }
+
+    errno = 0;
+    const int source_result = ::fcntl(source_fd, F_GETFD);
+    const int source_errno = errno;
+
+    (void)::close(source_pipe[1]);
+    (void)::close(destination_pipe[1]);
+
+    EXPECT_EQ(source_result, -1);
+    EXPECT_EQ(source_errno, EBADF);
+}
