@@ -18,6 +18,7 @@ add_library(camcore STATIC
     src/process_runner.cpp
     src/gstreamer_probe.cpp
     src/mpp_probe.cpp
+    src/unique_fd.cpp
 )
 
 include(FetchContent)

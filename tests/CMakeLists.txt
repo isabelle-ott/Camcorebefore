@@ -8,6 +8,7 @@ add_executable(camcore_unit_test
     process_runner_test.cpp
     gstreamer_probe_test.cpp
     mpp_probe_test.cpp
+    unique_fd_test.cpp
 )
 
 target_compile_options(camcore_unit_test
