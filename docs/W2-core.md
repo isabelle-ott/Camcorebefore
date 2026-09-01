@@ -516,11 +516,19 @@ G0 冻结合同
 
 ### G1：UniqueFd
 
-- [ ] 先写失败测试，再实现 move-only owner。
-- [ ] 加入 warning-clean 编译和基础 API 文档。
-- [ ] 验证 invalid fd、close once、move transfer、copy disabled、reset/release 和 unwind。
+- [x] 先写失败测试，再实现 move-only owner。
+- [x] 加入 warning-clean 编译和基础 API 文档。
+- [x] 验证 invalid fd、close once、move transfer、copy disabled、reset/release 和 unwind。
 
 **G1 通过标准**：单元测试证明每个 fd 只有一个 owner，失败路径不泄漏。
+
+实现与 API 合同见 [`src/unique_fd.hpp`](../src/unique_fd.hpp) 和
+[`docs/w2/unique-fd.md`](w2/unique-fd.md)；主机单元测试见
+[`tests/unique_fd_test.cpp`](../tests/unique_fd_test.cpp)。warning-clean 全量 CTest
+以及关闭 LeakSanitizer 后的 ASan/UBSan `UniqueFdTest` 均通过；fd cleanup 由真实
+fd 断言和注入 close/sink 计数证明，不以 LeakSanitizer 代替。
+`UniqueFd` 的 gcov/lcov 结果为 96.0% 行覆盖率（48/50）和 92.3% 函数覆盖率
+（12/13）。
 
 ### G2：MappedRegion
 
