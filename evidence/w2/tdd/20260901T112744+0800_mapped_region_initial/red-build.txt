@@ -1,0 +1,46 @@
+[1/28] Building CXX object CMakeFiles/camcore.dir/src/version.cpp.o
+[2/28] Building CXX object CMakeFiles/camcore.dir/src/unique_fd.cpp.o
+[3/28] Building CXX object CMakeFiles/camcore.dir/src/kernel_probe.cpp.o
+[4/28] Building CXX object CMakeFiles/camcore.dir/src/mpp_probe.cpp.o
+[5/28] Building CXX object CMakeFiles/camcore.dir/src/os_release.cpp.o
+[6/28] Building CXX object CMakeFiles/camcore.dir/src/cpu_probe.cpp.o
+[7/28] Building CXX object CMakeFiles/camcore.dir/src/gstreamer_probe.cpp.o
+[8/28] Building CXX object CMakeFiles/camcore.dir/src/process_runner.cpp.o
+[9/28] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[10/28] Building CXX object CMakeFiles/camcore.dir/src/camera_probe.cpp.o
+[11/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/version_test.cpp.o
+[12/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o
+[13/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o
+[14/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o
+[15/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/os_release_test.cpp.o
+[16/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o
+[17/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o
+[18/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/mapped_region_test.cpp.o
+[19/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/unique_fd_test.cpp.o
+[20/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o
+[21/28] Building CXX object CMakeFiles/camcore.dir/src/probe_result.cpp.o
+[22/28] Building CXX object CMakeFiles/camcore.dir/src/doctor.cpp.o
+[23/28] Linking CXX static library libcamcore.a
+[24/28] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/doctor_test.cpp.o
+[25/28] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[26/28] Linking CXX static library lib/libgtest.a
+[27/28] Linking CXX static library lib/libgtest_main.a
+[28/28] Linking CXX executable tests/camcore_unit_test
+FAILED: [code=1] tests/camcore_unit_test tests/camcore_unit_test[1]_tests.cmake /home/luka/Documents/camcore/build-w2-g2/tests/camcore_unit_test[1]_tests.cmake 
+: && /usr/bin/c++   tests/CMakeFiles/camcore_unit_test.dir/version_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/doctor_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/os_release_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/kernel_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/cpu_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/camera_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/process_runner_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/gstreamer_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/mpp_probe_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/unique_fd_test.cpp.o tests/CMakeFiles/camcore_unit_test.dir/mapped_region_test.cpp.o -o tests/camcore_unit_test  libcamcore.a  lib/libgtest_main.a  lib/libgtest.a && cd /home/luka/Documents/camcore/build-w2-g2/tests && /usr/bin/cmake -D TEST_TARGET=camcore_unit_test -D TEST_EXECUTABLE=/home/luka/Documents/camcore/build-w2-g2/tests/camcore_unit_test -D TEST_EXECUTOR= -D TEST_WORKING_DIR=/home/luka/Documents/camcore/build-w2-g2/tests -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=camcore_unit_test_TESTS -D CTEST_FILE=/home/luka/Documents/camcore/build-w2-g2/tests/camcore_unit_test[1]_tests.cmake -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_XML_OUTPUT_DIR= -P /usr/share/cmake-3.22/Modules/GoogleTestAddTests.cmake
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mapped_region_test.cpp.o: in function `MappedRegionTest_DefaultRegionIsInvalid_Test::TestBody()':
+mapped_region_test.cpp:(.text+0x28): undefined reference to `camcore::detail::MappedRegion::MappedRegion()'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x34): undefined reference to `camcore::detail::MappedRegion::valid() const'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x120): undefined reference to `camcore::detail::MappedRegion::data() const'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x1e1): undefined reference to `camcore::detail::MappedRegion::size() const'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x29b): undefined reference to `camcore::detail::MappedRegion::~MappedRegion()'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x39b): undefined reference to `camcore::detail::MappedRegion::~MappedRegion()'
+/usr/bin/ld: tests/CMakeFiles/camcore_unit_test.dir/mapped_region_test.cpp.o: in function `MappedRegionTest_RejectsZeroLengthRegion_Test::TestBody()':
+mapped_region_test.cpp:(.text+0x3f7): undefined reference to `camcore::detail::MappedRegion::MappedRegion(void*, unsigned long)'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x403): undefined reference to `camcore::detail::MappedRegion::valid() const'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x4ef): undefined reference to `camcore::detail::MappedRegion::data() const'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x5b0): undefined reference to `camcore::detail::MappedRegion::size() const'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x66a): undefined reference to `camcore::detail::MappedRegion::~MappedRegion()'
+/usr/bin/ld: mapped_region_test.cpp:(.text+0x76a): undefined reference to `camcore::detail::MappedRegion::~MappedRegion()'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.

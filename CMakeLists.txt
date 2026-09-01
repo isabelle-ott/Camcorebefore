@@ -19,6 +19,7 @@ add_library(camcore STATIC
     src/gstreamer_probe.cpp
     src/mpp_probe.cpp
     src/unique_fd.cpp
+    src/mapped_region.cpp
 )
 
 include(FetchContent)

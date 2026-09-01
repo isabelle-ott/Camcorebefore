@@ -9,6 +9,7 @@ add_executable(camcore_unit_test
     gstreamer_probe_test.cpp
     mpp_probe_test.cpp
     unique_fd_test.cpp
+    mapped_region_test.cpp
 )
 
 target_compile_options(camcore_unit_test

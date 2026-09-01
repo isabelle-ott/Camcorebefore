@@ -1,0 +1,8 @@
+[0/1] Re-running CMake...
+-- Using the multi-header code from /home/luka/Documents/camcore/build-w2-g2/_deps/nlohmann_json-src/include/
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/luka/Documents/camcore/build-w2-g2
+[1/4] Building CXX object CMakeFiles/camcore.dir/src/mapped_region.cpp.o
+[2/4] Linking CXX static library libcamcore.a
+[3/4] Linking CXX executable tests/camcore_unit_test
