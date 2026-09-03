@@ -20,6 +20,8 @@ add_library(camcore STATIC
     src/mpp_probe.cpp
     src/unique_fd.cpp
     src/mapped_region.cpp
+    src/v4l2_probe.cpp
+    src/v4l2_syscalls.cpp
 )
 
 include(FetchContent)

@@ -11,6 +11,7 @@ void print_usage() {
 
 } // namespace
 
+//这里argv[0]永远是你的程序名，所以这里要输入camcore doctor --json
 int main(int argc, char* argv[]) {
     if (argc == 3 &&
         std::string_view(argv[1]) == "doctor" &&

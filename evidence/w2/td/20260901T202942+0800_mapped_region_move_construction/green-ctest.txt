@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-w2-g2
+Test project /home/luka/Documents/camcore/build-w2-g2
+    Start 84: MappedRegionTest.MoveConstructionTransfersOwnership
+1/1 Test #84: MappedRegionTest.MoveConstructionTransfersOwnership ...   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec

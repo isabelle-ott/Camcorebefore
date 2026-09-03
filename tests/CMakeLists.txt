@@ -10,6 +10,7 @@ add_executable(camcore_unit_test
     mpp_probe_test.cpp
     unique_fd_test.cpp
     mapped_region_test.cpp
+    v4l2_probe_test.cpp
 )
 
 target_compile_options(camcore_unit_test

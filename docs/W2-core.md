@@ -532,9 +532,19 @@ fd 断言和注入 close/sink 计数证明，不以 LeakSanitizer 代替。
 
 ### G2：MappedRegion
 
-- [ ] 先写 `MAP_FAILED`、zero length、move 和 unmap 测试。
-- [ ] 决定是否通过 syscall seam 注入 `mmap/munmap` 失败。
-- [ ] 不接入 `REQBUFS`；只证明 region owner 合同。
+- [x] 先写 `MAP_FAILED`、zero length、move 和 unmap 测试。
+- [x] 决定是否通过 syscall seam 注入 `mmap/munmap` 失败。
+- [x] 不接入 `REQBUFS`；只证明 region owner 合同。
+
+G2 边界决策（2026-09-02）：
+
+- `MappedRegion` 只拥有 `address + length`，不负责调用 `mmap`。
+- `MAP_FAILED` 输入已覆盖；实际 `mmap` syscall seam 延后到 G3 的
+  `v4l2_syscalls`。
+- G2 未接入 `REQBUFS`；真实 V4L2 buffer mapping 和 queue lease 属于 W3。
+
+**G2 结论**：主机上的 region owner 合同已通过；G3 可以开始实现
+`v4l2_syscalls` seam 和只读 V4L2 observation。
 
 **G2 通过标准**：mapping address/length 始终成对，move 后只释放一次。
 

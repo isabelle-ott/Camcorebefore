@@ -1,55 +1,89 @@
 #include "mapped_region.hpp"
 
-  #include <sys/mman.h>
+#include <cerrno>
+#include <cstddef>
+#include <sys/mman.h>
+#include <utility>
 
-  #include <utility>
+namespace {
 
-  namespace camcore::detail {
+int default_unmap(void *const address, const std::size_t length) noexcept {
+  return ::munmap(address, length);
+}
 
-  MappedRegion::MappedRegion() noexcept =
-  default;
+void ignore_cleanup_failure(void *, std::size_t, int) noexcept {}
 
-  MappedRegion::MappedRegion(
-      void* const address,
-      const std::size_t length
-  ) noexcept {
-      if (address != nullptr &&
-          address != MAP_FAILED &&
-          length != 0U) {
-          address_ = address;
-          length_ = length;
-      }
+} // namespace
+
+namespace camcore::detail {
+
+MappedRegion::MappedRegion() noexcept = default;
+
+MappedRegion::MappedRegion(void *const address,
+                           const std::size_t length) noexcept
+    : MappedRegion{address, length, &default_unmap, nullptr} {}
+
+MappedRegion::MappedRegion(void *const address, const std::size_t length,
+                           const UnmapFunction unmap_function,
+                           const CleanupFailureSink failure_sink) noexcept {
+  if (address != nullptr && address != MAP_FAILED && length != 0U) {
+    address_ = address;
+    length_ = length;
+    unmap_function_ =
+        unmap_function != nullptr ? unmap_function : &default_unmap;
+    failure_sink_ =
+        failure_sink != nullptr ? failure_sink : &ignore_cleanup_failure;
+  }
+}
+
+MappedRegion::~MappedRegion() noexcept { reset(); }
+
+void *MappedRegion::data() const noexcept { return address_; }
+
+std::size_t MappedRegion::size() const noexcept { return length_; }
+
+bool MappedRegion::valid() const noexcept {
+  return address_ != nullptr && length_ != 0U;
+}
+
+void MappedRegion::reset() noexcept {
+  if (!valid()) {
+    return;
   }
 
-  MappedRegion::~MappedRegion() noexcept {
-      reset();
+  void *const old_address = std::exchange(address_, nullptr);
+  const std::size_t old_length = std::exchange(length_, 0U);
+  const UnmapFunction old_unmap_function =
+      std::exchange(unmap_function_, nullptr);
+  const CleanupFailureSink old_failure_sink =
+      std::exchange(failure_sink_, nullptr);
+
+  const int result = old_unmap_function(old_address, old_length);
+
+  if (result != 0) {
+    const int error_number = errno;
+
+    old_failure_sink(old_address, old_length, error_number);
+  }
+}
+
+MappedRegion::MappedRegion(MappedRegion &&other) noexcept
+    : address_{std::exchange(other.address_, nullptr)},
+      length_{std::exchange(other.length_, 0U)},
+      unmap_function_{std::exchange(other.unmap_function_, nullptr)},
+      failure_sink_{std::exchange(other.failure_sink_, nullptr)} {}
+
+MappedRegion &MappedRegion::operator=(MappedRegion &&other) noexcept {
+  if (this != &other) {
+    reset();
+
+    address_ = std::exchange(other.address_, nullptr);
+    length_ = std::exchange(other.length_, 0U);
+    unmap_function_ = std::exchange(other.unmap_function_, nullptr);
+    failure_sink_ = std::exchange(other.failure_sink_, nullptr);
   }
 
-  void* MappedRegion::data() const noexcept {
-      return address_;
-  }
+  return *this;
+}
 
-  std::size_t MappedRegion::size() const
-  noexcept {
-      return length_;
-  }
-
-  bool MappedRegion::valid() const noexcept {
-      return address_ != nullptr && length_ !=
-      0U;
-  }
-
-  void MappedRegion::reset() noexcept {
-      if (!valid()) {
-          return;
-      }
-
-      void* const old_address =
-          std::exchange(address_, nullptr);
-      const std::size_t old_length =
-          std::exchange(length_, 0U);
-
-      (void)::munmap(old_address, old_length);
-  }
-
-  } // namespace camcore::detail
+} // namespace camcore::detail

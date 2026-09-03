@@ -1,0 +1,133 @@
+        -:    0:Source:/home/luka/Documents/camcore/src/unique_fd.cpp
+        -:    0:Graph:build-cov-g1/CMakeFiles/camcore.dir/src/unique_fd.cpp.gcno
+        -:    0:Data:build-cov-g1/CMakeFiles/camcore.dir/src/unique_fd.cpp.gcda
+        -:    0:Runs:32
+        -:    1:#include "unique_fd.hpp"
+        -:    2:
+        -:    3:#include <cerrno>
+        -:    4:#include <unistd.h>
+        -:    5:#include <utility>
+        -:    6:
+        -:    7:namespace {
+        -:    8:
+function _ZN12_GLOBAL__N_113default_closeEi called 27 returned 100% blocks executed 100%
+       27:    9:int default_close(const int fd) noexcept {
+       27:   10:    return ::close(fd);
+call    0 returned 27
+        -:   11:}
+        -:   12:
+function _ZN12_GLOBAL__N_122ignore_cleanup_failureEii called 0 returned 0% blocks executed 0%
+    #####:   13:void ignore_cleanup_failure(const int, const int) noexcept {}
+        -:   14:
+        -:   15:} // namespace
+        -:   16:
+        -:   17:namespace camcore::detail {
+        -:   18:
+function _ZN7camcore6detail8UniqueFdC2Ev called 3 returned 100% blocks executed 100%
+        3:   19:UniqueFd::UniqueFd() noexcept
+        3:   20:    : close_function_{&default_close},
+        3:   21:      failure_sink_{&ignore_cleanup_failure} {}
+        -:   22:
+function _ZN7camcore6detail8UniqueFdC2Ei called 30 returned 100% blocks executed 100%
+       30:   23:UniqueFd::UniqueFd(const int fd) noexcept
+       30:   24:    : fd_{fd},
+       30:   25:      close_function_{&default_close},
+       30:   26:      failure_sink_{&ignore_cleanup_failure} {}
+        -:   27:
+function _ZN7camcore6detail8UniqueFdC2EiPDoFiiEPDoFviiE called 18 returned 100% blocks executed 86%
+       18:   28:UniqueFd::UniqueFd(
+        -:   29:    const int fd,
+        -:   30:    const CloseFunction close_function,
+        -:   31:    const CleanupFailureSink failure_sink
+       18:   32:) noexcept
+       18:   33:    : fd_{fd},
+       18:   34:      close_function_{
+      18*:   35:          close_function != nullptr ? close_function : &default_close
+branch  0 taken 18 (fallthrough)
+branch  1 taken 0
+        -:   36:      },
+       18:   37:      failure_sink_{
+       18:   38:          failure_sink != nullptr ? failure_sink : &ignore_cleanup_failure
+branch  0 taken 9 (fallthrough)
+branch  1 taken 9
+       18:   39:      } {}
+        -:   40:
+function _ZN7camcore6detail8UniqueFdD2Ev called 60 returned 100% blocks executed 100%
+       60:   41:UniqueFd::~UniqueFd() noexcept {
+       60:   42:    close_owned_fd();
+call    0 returned 60
+       60:   43:}
+        -:   44:
+function _ZN7camcore6detail8UniqueFdC2EOS1_ called 9 returned 100% blocks executed 100%
+        9:   45:UniqueFd::UniqueFd(UniqueFd&& other) noexcept
+        9:   46:    : fd_{std::exchange(other.fd_, -1)},
+call    0 returned 9
+        9:   47:      close_function_{other.close_function_},
+        9:   48:      failure_sink_{other.failure_sink_} {}
+        -:   49:
+function _ZNK7camcore6detail8UniqueFd3getEv called 27 returned 100% blocks executed 100%
+       27:   50:int UniqueFd::get() const noexcept {
+       27:   51:    return fd_;
+        -:   52:}
+        -:   53:
+function _ZNK7camcore6detail8UniqueFd5validEv called 33 returned 100% blocks executed 100%
+       33:   54:bool UniqueFd::valid() const noexcept {
+       33:   55:    return fd_ >= 0;
+        -:   56:}
+        -:   57:
+function _ZN7camcore6detail8UniqueFdaSEOS1_ called 6 returned 100% blocks executed 100%
+        6:   58:UniqueFd& UniqueFd::operator=(UniqueFd&& other) noexcept {
+        6:   59:    if (this != &other) {
+branch  0 taken 6 (fallthrough)
+branch  1 taken 0
+        6:   60:        close_owned_fd();
+call    0 returned 6
+        6:   61:        fd_ = std::exchange(other.fd_, -1);
+call    0 returned 6
+        6:   62:        close_function_ = other.close_function_;
+        6:   63:        failure_sink_ = other.failure_sink_;
+        -:   64:    }
+        -:   65:
+        6:   66:    return *this;
+        -:   67:}
+        -:   68:
+function _ZN7camcore6detail8UniqueFd7releaseEv called 3 returned 100% blocks executed 100%
+        3:   69:int UniqueFd::release() noexcept {
+        3:   70:    return std::exchange(fd_, -1);
+call    0 returned 3
+        -:   71:}
+        -:   72:
+function _ZN7camcore6detail8UniqueFd5resetEi called 9 returned 100% blocks executed 80%
+        9:   73:void UniqueFd::reset(const int new_fd) noexcept {
+        9:   74:    if (fd_ == new_fd) {
+branch  0 taken 0 (fallthrough)
+branch  1 taken 9
+    #####:   75:        return;
+        -:   76:    }
+        -:   77:
+        9:   78:    close_owned_fd();
+call    0 returned 9
+        9:   79:    fd_ = new_fd;
+        -:   80:}
+        -:   81:
+function _ZN7camcore6detail8UniqueFd14close_owned_fdEv called 75 returned 100% blocks executed 100%
+       75:   82:void UniqueFd::close_owned_fd() noexcept {
+       75:   83:    if (fd_ < 0) {
+branch  0 taken 27 (fallthrough)
+branch  1 taken 48
+       27:   84:        return;
+        -:   85:    }
+        -:   86:
+       48:   87:    const int owned_fd = std::exchange(fd_, -1);
+call    0 returned 48
+       48:   88:    if (close_function_(owned_fd) != 0) {
+call    0 returned 48
+branch  1 taken 12 (fallthrough)
+branch  2 taken 36
+       12:   89:        const int error_number = errno;
+       12:   90:        failure_sink_(owned_fd, error_number);
+call    0 returned 12
+        -:   91:    }
+        -:   92:}
+        -:   93:
+        -:   94:} // namespace camcore::detail

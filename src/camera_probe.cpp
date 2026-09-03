@@ -245,4 +245,6 @@ ProbeResult collect_camera_probe(const CameraTarget& target) {
     return collect_camera_probe(target, read_camera_inventory_from_system);
 }
 
+//这里两个参数的是用于测试时候的，reader是可替换的数据
+
 } // namespace camcore::detail

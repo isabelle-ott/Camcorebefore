@@ -13,7 +13,11 @@ namespace camcore::detail {
         const std::string reason;
     };
 
-    using OsReleaseReader = OsReleaseReadResult (*)();
+    using OsReleaseReader = OsReleaseReadResult (*)();//运行的时候依赖注入的函数指针
+    //绝对的内存安全
+    //极致的性能
+    //与C语言底层库的完美结合
+    //纯粹只读的类型，不修改，不添加，不删除
 
     [[nodiscard]] ProbeResult parse_os_release(std::string_view content);
 
