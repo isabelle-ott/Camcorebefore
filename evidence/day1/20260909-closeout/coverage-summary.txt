@@ -1,0 +1,10 @@
+Reading tracefile /tmp/camcore-day1-project.info
+Summary coverage rate:
+  lines......: 89.3% (1206 of 1350 lines)
+  functions..: 94.0% (126 of 134 functions)
+  branches...: no data found
+Reading tracefile /tmp/camcore-day1-core.info
+Summary coverage rate:
+  lines......: 94.4% (440 of 466 lines)
+  functions..: 91.8% (45 of 49 functions)
+  branches...: no data found

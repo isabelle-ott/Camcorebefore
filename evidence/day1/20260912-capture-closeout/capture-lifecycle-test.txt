@@ -1,0 +1,44 @@
+Running main() from /home/luka/Documents/camcore/build-ninja/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = V4l2CaptureLifecycleTest.*
+[==========] Running 17 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 17 tests from V4l2CaptureLifecycleTest
+[ RUN      ] V4l2CaptureLifecycleTest.InitializesTwoBuffersAndShutsDownInReverseResourceOrder
+[       OK ] V4l2CaptureLifecycleTest.InitializesTwoBuffersAndShutsDownInReverseResourceOrder (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.StreamOnFailureUnmapsAndClosesWithoutCallingStreamOff
+[       OK ] V4l2CaptureLifecycleTest.StreamOnFailureUnmapsAndClosesWithoutCallingStreamOff (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.ZeroDriverBuffersStopsBeforeQueryMapOrStreamOn
+[       OK ] V4l2CaptureLifecycleTest.ZeroDriverBuffersStopsBeforeQueryMapOrStreamOn (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.QueryBufferFailureReleasesDeviceWithoutMappingOrStreamOff
+[       OK ] V4l2CaptureLifecycleTest.QueryBufferFailureReleasesDeviceWithoutMappingOrStreamOff (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.LaterMappingFailureReleasesEarlierMappingsWithoutStreamOff
+[       OK ] V4l2CaptureLifecycleTest.LaterMappingFailureReleasesEarlierMappingsWithoutStreamOff (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.LaterQueueFailureReleasesMappingsWithoutStreamOff
+[       OK ] V4l2CaptureLifecycleTest.LaterQueueFailureReleasesMappingsWithoutStreamOff (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.StreamOffFailureStillReleasesMappingsAndDevice
+[       OK ] V4l2CaptureLifecycleTest.StreamOffFailureStillReleasesMappingsAndDevice (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.UnmapFailureIsReportedWhileShutdownStillClosesDevice
+[       OK ] V4l2CaptureLifecycleTest.UnmapFailureIsReportedWhileShutdownStillClosesDevice (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.CloseFailureIsReportedAfterStreamAndMappingsAreReleased
+[       OK ] V4l2CaptureLifecycleTest.CloseFailureIsReportedAfterStreamAndMappingsAreReleased (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.CapturesOwnedFrameThenRequeuesDriverBuffer
+[       OK ] V4l2CaptureLifecycleTest.CapturesOwnedFrameThenRequeuesDriverBuffer (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.StopSignalWakesWaitAndReturnsStopped
+[       OK ] V4l2CaptureLifecycleTest.StopSignalWakesWaitAndReturnsStopped (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.InterruptedWaitRetriesAndObservesPendingStopSignal
+[       OK ] V4l2CaptureLifecycleTest.InterruptedWaitRetriesAndObservesPendingStopSignal (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.InvalidDequeuedIndexStopsSessionInsteadOfLeavingLeaseActive
+[       OK ] V4l2CaptureLifecycleTest.InvalidDequeuedIndexStopsSessionInsteadOfLeavingLeaseActive (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.EmptyFrameIsRequeuedAndLeavesSessionAvailableForRetry
+[       OK ] V4l2CaptureLifecycleTest.EmptyFrameIsRequeuedAndLeavesSessionAvailableForRetry (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.DriverErrorFrameIsRequeuedWithoutReturningPossiblyCorruptData
+[       OK ] V4l2CaptureLifecycleTest.DriverErrorFrameIsRequeuedWithoutReturningPossiblyCorruptData (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.RequeueFailureStopsSessionBecauseBufferOwnershipIsUncertain
+[       OK ] V4l2CaptureLifecycleTest.RequeueFailureStopsSessionBecauseBufferOwnershipIsUncertain (0 ms)
+[ RUN      ] V4l2CaptureLifecycleTest.OutputFailureReportsErrorAfterFrameAndSessionCleanup
+[       OK ] V4l2CaptureLifecycleTest.OutputFailureReportsErrorAfterFrameAndSessionCleanup (0 ms)
+[----------] 17 tests from V4l2CaptureLifecycleTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 17 tests.

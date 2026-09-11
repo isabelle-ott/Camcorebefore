@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 namespace camcore::detail {
 
 // Move-only owner for one POSIX file descriptor. Construction takes ownership;
@@ -35,9 +37,11 @@ public:
     [[nodiscard]] int release() noexcept;
     // Closes the current descriptor once, then takes ownership of new_fd.
     void reset(int new_fd = -1) noexcept;
+    // Explicit cleanup path that reports close errno while still dropping ownership.
+    [[nodiscard]] std::optional<int> close_with_error() noexcept;
 
 private:
-    void close_owned_fd() noexcept;
+    [[nodiscard]] std::optional<int> close_owned_fd() noexcept;
 
     int fd_{-1};
     CloseFunction close_function_{nullptr};

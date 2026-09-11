@@ -1,9 +1,11 @@
 #include "mapped_region.hpp"
 
-#include <cerrno>
 #include <cstddef>
 #include <sys/mman.h>
+
 #include <utility>
+
+#include <cerrno>
 
 namespace {
 
@@ -47,8 +49,12 @@ bool MappedRegion::valid() const noexcept {
 }
 
 void MappedRegion::reset() noexcept {
+  (void)unmap_with_error();
+}
+
+std::optional<int> MappedRegion::unmap_with_error() noexcept {
   if (!valid()) {
-    return;
+    return std::nullopt;
   }
 
   void *const old_address = std::exchange(address_, nullptr);
@@ -62,14 +68,15 @@ void MappedRegion::reset() noexcept {
 
   if (result != 0) {
     const int error_number = errno;
-
     old_failure_sink(old_address, old_length, error_number);
+    return error_number;
   }
+  return std::nullopt;
 }
 
 MappedRegion::MappedRegion(MappedRegion &&other) noexcept
-    : address_{std::exchange(other.address_, nullptr)},
-      length_{std::exchange(other.length_, 0U)},
+    : address_{std::exchange(other.address_, nullptr)}, length_{std::exchange(
+                                                            other.length_, 0U)},
       unmap_function_{std::exchange(other.unmap_function_, nullptr)},
       failure_sink_{std::exchange(other.failure_sink_, nullptr)} {}
 

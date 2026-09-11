@@ -21,6 +21,10 @@ add_library(camcore STATIC
     src/unique_fd.cpp
     src/mapped_region.cpp
     src/v4l2_probe.cpp
+    src/v4l2_capture.cpp
+    src/v4l2_capture_command.cpp
+    src/v4l2_probe_report.cpp
+    src/v4l2_target_mode.cpp
     src/v4l2_syscalls.cpp
 )
 

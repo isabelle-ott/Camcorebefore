@@ -1,0 +1,9 @@
+EINTR stop path
+- RED: V4l2CaptureLifecycleTest.InterruptedWaitRetriesAndObservesPendingStopSignal failed 1/1; status was Error and poll_calls was 1.
+- GREEN: the same target passed 1/1 after retrying poll only for EINTR.
+
+Cleanup diagnostics and corrupt-frame rejection
+- RED: 0/3 passed; shutdown returned no munmap/close diagnostic and a V4L2_BUF_FLAG_ERROR frame returned Captured.
+- GREEN: 3/3 passed after explicit cleanup-result propagation and reject-before-copy handling.
+
+Only these new behavior targets were run for RED/GREEN. The grouped lifecycle and full suites were deferred to final closeout.

@@ -1,0 +1,21 @@
+[1/21] Building CXX object CMakeFiles/camcore.dir/src/unique_fd.cpp.o
+[2/21] Building CXX object CMakeFiles/camcore.dir/src/mapped_region.cpp.o
+[3/21] Building CXX object CMakeFiles/camcore.dir/src/v4l2_probe.cpp.o
+[4/21] Building CXX object CMakeFiles/camcore.dir/src/v4l2_capture.cpp.o
+[5/21] Building CXX object CMakeFiles/camcore.dir/src/v4l2_capture_command.cpp.o
+[6/21] Building CXX object CMakeFiles/camcore.dir/src/v4l2_target_mode.cpp.o
+[7/21] Building CXX object CMakeFiles/camcore.dir/src/v4l2_probe_report.cpp.o
+[8/21] Building CXX object CMakeFiles/camcore.dir/src/v4l2_syscalls.cpp.o
+[9/21] Linking CXX static library libcamcore.a
+[10/21] Building CXX object CMakeFiles/camcore_cli.dir/src/main.cpp.o
+[11/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/unique_fd_test.cpp.o
+[12/21] Linking CXX executable camcore
+[13/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_syscalls_test.cpp.o
+[14/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/mapped_region_test.cpp.o
+[15/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_device_test.cpp.o
+[16/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_enumeration_test.cpp.o
+[17/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_target_mode_test.cpp.o
+[18/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_capture_test.cpp.o
+[19/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_probe_report_test.cpp.o
+[20/21] Building CXX object tests/CMakeFiles/camcore_unit_test.dir/v4l2_capture_lifecycle_test.cpp.o
+[21/21] Linking CXX executable tests/camcore_unit_test

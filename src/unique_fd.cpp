@@ -39,7 +39,7 @@ UniqueFd::UniqueFd(
       } {}
 
 UniqueFd::~UniqueFd() noexcept {
-    close_owned_fd();
+    (void)close_owned_fd();
 }
 
 UniqueFd::UniqueFd(UniqueFd&& other) noexcept
@@ -57,7 +57,7 @@ bool UniqueFd::valid() const noexcept {
 
 UniqueFd& UniqueFd::operator=(UniqueFd&& other) noexcept {
     if (this != &other) {
-        close_owned_fd();
+        (void)close_owned_fd();
         fd_ = std::exchange(other.fd_, -1);
         close_function_ = other.close_function_;
         failure_sink_ = other.failure_sink_;
@@ -75,20 +75,26 @@ void UniqueFd::reset(const int new_fd) noexcept {
         return;
     }
 
-    close_owned_fd();
+    (void)close_owned_fd();
     fd_ = new_fd;
 }
 
-void UniqueFd::close_owned_fd() noexcept {
+std::optional<int> UniqueFd::close_with_error() noexcept {
+    return close_owned_fd();
+}
+
+std::optional<int> UniqueFd::close_owned_fd() noexcept {
     if (fd_ < 0) {
-        return;
+        return std::nullopt;
     }
 
     const int owned_fd = std::exchange(fd_, -1);
     if (close_function_(owned_fd) != 0) {
         const int error_number = errno;
         failure_sink_(owned_fd, error_number);
+        return error_number;
     }
+    return std::nullopt;
 }
 
 } // namespace camcore::detail

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <optional>
 
 namespace camcore::detail {
 
@@ -22,6 +23,8 @@ public:
   [[nodiscard]] std::size_t size() const noexcept;
   [[nodiscard]] bool valid() const noexcept;
   void reset() noexcept;
+  // Explicit cleanup path that reports munmap errno while still dropping ownership.
+  [[nodiscard]] std::optional<int> unmap_with_error() noexcept;
 
   MappedRegion(void *address, std::size_t length, UnmapFunction unmap_function,
                CleanupFailureSink failure_sink = nullptr) noexcept;

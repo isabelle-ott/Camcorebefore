@@ -1,0 +1,414 @@
+Internal ctest changing into directory: /home/luka/Documents/camcore/build-coverage-day1
+Test project /home/luka/Documents/camcore/build-coverage-day1
+        Start   1: VersionTest.ReturnsProjectVersion
+  1/204 Test   #1: VersionTest.ReturnsProjectVersion .........................................................................................................   Passed    0.01 sec
+        Start   2: DoctorContractTest.ProbeStatusValuesAreFrozen
+  2/204 Test   #2: DoctorContractTest.ProbeStatusValuesAreFrozen .............................................................................................   Passed    0.01 sec
+        Start   3: DoctorContractTest.ProbeConclusionsMapToHonestStatuses
+  3/204 Test   #3: DoctorContractTest.ProbeConclusionsMapToHonestStatuses ....................................................................................   Passed    0.01 sec
+        Start   4: DoctorTest.DoctorReportJson
+  4/204 Test   #4: DoctorTest.DoctorReportJson ...............................................................................................................   Passed    0.11 sec
+        Start   5: DoctorIntegrationTest.UsesIndependentCollectorResults
+  5/204 Test   #5: DoctorIntegrationTest.UsesIndependentCollectorResults .....................................................................................   Passed    0.11 sec
+        Start   6: ProbeResultTest.IsImmutableValue
+  6/204 Test   #6: ProbeResultTest.IsImmutableValue ..........................................................................................................   Passed    0.01 sec
+        Start   7: ProbeResultTest.SerializesRequiredFieldsAndSpecialCharacters
+  7/204 Test   #7: ProbeResultTest.SerializesRequiredFieldsAndSpecialCharacters ..............................................................................   Passed    0.01 sec
+        Start   8: ProbeResultTest.SerializesOptionalRecheckAfter
+  8/204 Test   #8: ProbeResultTest.SerializesOptionalRecheckAfter ............................................................................................   Passed    0.01 sec
+        Start   9: OsReleaseParserTest.ParsesRequiredFields
+  9/204 Test   #9: OsReleaseParserTest.ParsesRequiredFields ..................................................................................................   Passed    0.01 sec
+        Start  10: OsReleaseParserTest.ReturnsUnknownForMissingOrMalformedFields
+ 10/204 Test  #10: OsReleaseParserTest.ReturnsUnknownForMissingOrMalformedFields .............................................................................   Passed    0.01 sec
+        Start  11: OsReleaseCollectorTest.ParsesSuccessfulRead
+ 11/204 Test  #11: OsReleaseCollectorTest.ParsesSuccessfulRead ...............................................................................................   Passed    0.01 sec
+        Start  12: OsReleaseCollectorTest.ConvertsReadFailureToUnknown
+ 12/204 Test  #12: OsReleaseCollectorTest.ConvertsReadFailureToUnknown .......................................................................................   Passed    0.01 sec
+        Start  13: KernelProbeTest.DecidesSuccessObservation
+ 13/204 Test  #13: KernelProbeTest.DecidesSuccessObservation .................................................................................................   Passed    0.01 sec
+        Start  14: KernelProbeTest.DecidesFailureObservation
+ 14/204 Test  #14: KernelProbeTest.DecidesFailureObservation .................................................................................................   Passed    0.01 sec
+        Start  15: KernelProbeDecisionTest.RejectsMissingRelease
+ 15/204 Test  #15: KernelProbeDecisionTest.RejectsMissingRelease .............................................................................................   Passed    0.01 sec
+        Start  16: KernelProbeDecisionTest.RejectsMissingMachine
+ 16/204 Test  #16: KernelProbeDecisionTest.RejectsMissingMachine .............................................................................................   Passed    0.01 sec
+        Start  17: KernelProbeCollectorTest.UsesInjectedReader
+ 17/204 Test  #17: KernelProbeCollectorTest.UsesInjectedReader ...............................................................................................   Passed    0.01 sec
+        Start  18: CpuProbeTest.VerifiesArmCpuOnRk3588
+ 18/204 Test  #18: CpuProbeTest.VerifiesArmCpuOnRk3588 .......................................................................................................   Passed    0.01 sec
+        Start  19: CpuProbeTest.VerifiesX86CpuUsingModelName
+ 19/204 Test  #19: CpuProbeTest.VerifiesX86CpuUsingModelName .................................................................................................   Passed    0.01 sec
+        Start  20: CpuProbeTest.ReportsMissingModelWhenArchitectureExists
+ 20/204 Test  #20: CpuProbeTest.ReportsMissingModelWhenArchitectureExists ....................................................................................   Passed    0.01 sec
+        Start  21: CpuProbeTest.ReportsIncompleteMetadataForDamagedCpuInfo
+ 21/204 Test  #21: CpuProbeTest.ReportsIncompleteMetadataForDamagedCpuInfo ...................................................................................   Passed    0.01 sec
+        Start  22: CpuCollectorTest.UsesInjectedReaderAndDelegatesToParser
+ 22/204 Test  #22: CpuCollectorTest.UsesInjectedReaderAndDelegatesToParser ...................................................................................   Passed    0.01 sec
+        Start  23: CpuCollectorTest.TreatsMissingDeviceTreeModelAsOptional
+ 23/204 Test  #23: CpuCollectorTest.TreatsMissingDeviceTreeModelAsOptional ...................................................................................   Passed    0.01 sec
+        Start  24: CpuCollectorTest.ConvertsCpuInfoReadFailureToUnknown
+ 24/204 Test  #24: CpuCollectorTest.ConvertsCpuInfoReadFailureToUnknown ......................................................................................   Passed    0.01 sec
+        Start  25: CpuCollectorTest.RejectsMissingReader
+ 25/204 Test  #25: CpuCollectorTest.RejectsMissingReader .....................................................................................................   Passed    0.01 sec
+        Start  26: CameraUsbIdentitySelectionTest.DoesNotBorrowSerialFromHigherUsbAncestor
+ 26/204 Test  #26: CameraUsbIdentitySelectionTest.DoesNotBorrowSerialFromHigherUsbAncestor ...................................................................   Passed    0.01 sec
+        Start  27: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity
+ 27/204 Test  #27: CameraProbeDecisionTest.VerifiesMatchingUvcVideoNodeIdentity ..............................................................................   Passed    0.01 sec
+        Start  28: CameraProbeDecisionTest.VerifiesAstraProWithoutSerial
+ 28/204 Test  #28: CameraProbeDecisionTest.VerifiesAstraProWithoutSerial .....................................................................................   Passed    0.01 sec
+        Start  29: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist
+ 29/204 Test  #29: CameraProbeDecisionTest.ReportsCameraNotFoundWhenNoVideoNodesExist ........................................................................   Passed    0.01 sec
+        Start  30: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity
+ 30/204 Test  #30: CameraProbeDecisionTest.RejectsVideoNodeWithIncompleteUsbIdentity .........................................................................   Passed    0.01 sec
+        Start  31: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch
+ 31/204 Test  #31: CameraProbeDecisionTest.DoesNotVerifyNameOnlyTargetMatch ..................................................................................   Passed    0.01 sec
+        Start  32: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity
+ 32/204 Test  #32: CameraProbeDecisionTest.DoesNotTrustMatchingDeviceNameWithoutMatchingIdentity .............................................................   Passed    0.01 sec
+        Start  33: CameraProbeDecisionTest.ReportsEnumerationFailure
+ 33/204 Test  #33: CameraProbeDecisionTest.ReportsEnumerationFailure .........................................................................................   Passed    0.01 sec
+        Start  34: CameraProbeCollectorTest.UsesInjectedInventoryReader
+ 34/204 Test  #34: CameraProbeCollectorTest.UsesInjectedInventoryReader ......................................................................................   Passed    0.01 sec
+        Start  35: ProcessRunnerTest.RejectsAnEmptyArgv
+ 35/204 Test  #35: ProcessRunnerTest.RejectsAnEmptyArgv ......................................................................................................   Passed    0.01 sec
+        Start  36: ProcessRunnerTest.ExecutesFixedEchoArgv
+ 36/204 Test  #36: ProcessRunnerTest.ExecutesFixedEchoArgv ...................................................................................................   Passed    0.02 sec
+        Start  37: ProcessRunnerTest.ReportsNonZeroExitCode
+ 37/204 Test  #37: ProcessRunnerTest.ReportsNonZeroExitCode ..................................................................................................   Passed    0.02 sec
+        Start  38: ProcessRunnerTest.ReportsAChildTerminatedBySignal
+ 38/204 Test  #38: ProcessRunnerTest.ReportsAChildTerminatedBySignal .........................................................................................   Passed    0.02 sec
+        Start  39: ProcessRunnerTest.ReportsLaunchFailure
+ 39/204 Test  #39: ProcessRunnerTest.ReportsLaunchFailure ....................................................................................................   Passed    0.01 sec
+        Start  40: ProcessRunnerTest.RejectsShellInvocation
+ 40/204 Test  #40: ProcessRunnerTest.RejectsShellInvocation ..................................................................................................   Passed    0.01 sec
+        Start  41: ProcessRunnerTest.RejectsAnUnlistedArgumentVector
+ 41/204 Test  #41: ProcessRunnerTest.RejectsAnUnlistedArgumentVector .........................................................................................   Passed    0.01 sec
+        Start  42: ProcessRunnerTest.KillsTimedOutChildAndReapsIt
+ 42/204 Test  #42: ProcessRunnerTest.KillsTimedOutChildAndReapsIt ............................................................................................   Passed    0.04 sec
+        Start  43: ProcessRunnerTest.StopsWhenOutputLimitIsExceeded
+ 43/204 Test  #43: ProcessRunnerTest.StopsWhenOutputLimitIsExceeded ..........................................................................................   Passed    0.02 sec
+        Start  44: ProcessRunnerTest.AppliesTheSameLimitToStderr
+ 44/204 Test  #44: ProcessRunnerTest.AppliesTheSameLimitToStderr .............................................................................................   Passed    0.02 sec
+        Start  45: GstreamerProbeDecisionTest.VerifiesVersionAndAllRequiredElements
+ 45/204 Test  #45: GstreamerProbeDecisionTest.VerifiesVersionAndAllRequiredElements ..........................................................................   Passed    0.01 sec
+        Start  46: GstreamerProbeDecisionTest.ReportsMissingRequiredElement
+ 46/204 Test  #46: GstreamerProbeDecisionTest.ReportsMissingRequiredElement ..................................................................................   Passed    0.01 sec
+        Start  47: GstreamerProbeDecisionTest.ReportsMissingDependency
+ 47/204 Test  #47: GstreamerProbeDecisionTest.ReportsMissingDependency .......................................................................................   Passed    0.01 sec
+        Start  48: GstreamerProbeDecisionTest.ReportsTimeoutBeforeOtherEvidence
+ 48/204 Test  #48: GstreamerProbeDecisionTest.ReportsTimeoutBeforeOtherEvidence ..............................................................................   Passed    0.01 sec
+        Start  49: GstreamerProbeDecisionTest.ReportsOutputLimitSeparately
+ 49/204 Test  #49: GstreamerProbeDecisionTest.ReportsOutputLimitSeparately ...................................................................................   Passed    0.01 sec
+        Start  50: GstreamerProbeCollectorTest.UsesOnlyTheTwoFixedCommands
+ 50/204 Test  #50: GstreamerProbeCollectorTest.UsesOnlyTheTwoFixedCommands ...................................................................................   Passed    0.01 sec
+        Start  51: GstreamerProbeCollectorTest.PreservesMissingElementFromNonZeroInventory
+ 51/204 Test  #51: GstreamerProbeCollectorTest.PreservesMissingElementFromNonZeroInventory ...................................................................   Passed    0.01 sec
+        Start  52: GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats
+ 52/204 Test  #52: GstreamerProbeCollectorTest.AcceptsMixedInventoryLineFormats ..............................................................................   Passed    0.01 sec
+        Start  53: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun
+ 53/204 Test  #53: MppProbeDecisionTest.VerifiesCurrentSuccessfulFixtureRun ..................................................................................   Passed    0.01 sec
+        Start  54: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess
+ 54/204 Test  #54: MppProbeDecisionTest.DoesNotRequireAHashToProveSampleExitSuccess ..........................................................................   Passed    0.01 sec
+        Start  55: MppProbeDecisionTest.KeepsMissingFixturePending
+ 55/204 Test  #55: MppProbeDecisionTest.KeepsMissingFixturePending ...........................................................................................   Passed    0.01 sec
+        Start  56: MppProbeDecisionTest.ReportsMissingDependency
+ 56/204 Test  #56: MppProbeDecisionTest.ReportsMissingDependency .............................................................................................   Passed    0.01 sec
+        Start  57: MppProbeDecisionTest.ReportsFailedSample
+ 57/204 Test  #57: MppProbeDecisionTest.ReportsFailedSample ..................................................................................................   Passed    0.01 sec
+        Start  58: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone
+ 58/204 Test  #58: MppProbeDecisionTest.DoesNotTrustADeviceNameAlone .........................................................................................   Passed    0.01 sec
+        Start  59: MppProbeDecisionTest.DistinguishesSampleTimeout
+ 59/204 Test  #59: MppProbeDecisionTest.DistinguishesSampleTimeout ...........................................................................................   Passed    0.01 sec
+        Start  60: MppProbeDecisionTest.ReportsOutputLimitSeparately
+ 60/204 Test  #60: MppProbeDecisionTest.ReportsOutputLimitSeparately .........................................................................................   Passed    0.01 sec
+        Start  61: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed
+ 61/204 Test  #61: MppProbeCollectorTest.RequiresTheFixedSampleCommandToSucceed ..............................................................................   Passed    0.01 sec
+        Start  62: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing
+ 62/204 Test  #62: MppProbeCollectorTest.ReportsMissingAvailabilityReaderAsDependencyMissing .................................................................   Passed    0.01 sec
+        Start  63: UniqueFdTest.ClosesOwnedFdWhenDestroyed
+ 63/204 Test  #63: UniqueFdTest.ClosesOwnedFdWhenDestroyed ...................................................................................................   Passed    0.02 sec
+        Start  64: UniqueFdTest.MoveConstructionTransfersOwnership
+ 64/204 Test  #64: UniqueFdTest.MoveConstructionTransfersOwnership ...........................................................................................   Passed    0.01 sec
+        Start  65: UniqueFdTest.MoveAssignmentReleasesOldOwnerAndTransfersNewFd
+ 65/204 Test  #65: UniqueFdTest.MoveAssignmentReleasesOldOwnerAndTransfersNewFd ..............................................................................   Passed    0.01 sec
+        Start  66: UniqueFdTest.DefaultObjectIsInvalid
+ 66/204 Test  #66: UniqueFdTest.DefaultObjectIsInvalid .......................................................................................................   Passed    0.01 sec
+        Start  67: UniqueFdTest.ReleaseTransfersRawFdWithoutClosingIt
+ 67/204 Test  #67: UniqueFdTest.ReleaseTransfersRawFdWithoutClosingIt ........................................................................................   Passed    0.01 sec
+        Start  68: UniqueFdTest.ResetClosesOldFdAndTakesNewFd
+ 68/204 Test  #68: UniqueFdTest.ResetClosesOldFdAndTakesNewFd ................................................................................................   Passed    0.01 sec
+        Start  69: UniqueFdTest.ResetWithoutArgumentMakesOwnerInvalid
+ 69/204 Test  #69: UniqueFdTest.ResetWithoutArgumentMakesOwnerInvalid ........................................................................................   Passed    0.01 sec
+        Start  70: UniqueFdTest.ExplicitInvalidFdIsNotOwned
+ 70/204 Test  #70: UniqueFdTest.ExplicitInvalidFdIsNotOwned ..................................................................................................   Passed    0.01 sec
+        Start  71: UniqueFdTest.MoveConstructionClosesFdOnlyOnce
+ 71/204 Test  #71: UniqueFdTest.MoveConstructionClosesFdOnlyOnce .............................................................................................   Passed    0.01 sec
+        Start  72: UniqueFdTest.UnwindClosesOwnedFd
+ 72/204 Test  #72: UniqueFdTest.UnwindClosesOwnedFd ..........................................................................................................   Passed    0.01 sec
+        Start  73: UniqueFdTest.DestructorCallsCloseExactlyOnce
+ 73/204 Test  #73: UniqueFdTest.DestructorCallsCloseExactlyOnce ..............................................................................................   Passed    0.01 sec
+        Start  74: UniqueFdTest.MoveTransfersCleanupPolicyAndClosesExactlyOnce
+ 74/204 Test  #74: UniqueFdTest.MoveTransfersCleanupPolicyAndClosesExactlyOnce ...............................................................................   Passed    0.01 sec
+        Start  75: UniqueFdTest.CloseFailureIsReportedOnceWithoutLeaking
+ 75/204 Test  #75: UniqueFdTest.CloseFailureIsReportedOnceWithoutLeaking .....................................................................................   Passed    0.01 sec
+        Start  76: UniqueFdTest.MoveAssignmentReportsOldFdCloseFailureAndTakesNewFd
+ 76/204 Test  #76: UniqueFdTest.MoveAssignmentReportsOldFdCloseFailureAndTakesNewFd ..........................................................................   Passed    0.01 sec
+        Start  77: UniqueFdTest.ResetReportsCloseFailureAndTakesNewFd
+ 77/204 Test  #77: UniqueFdTest.ResetReportsCloseFailureAndTakesNewFd ........................................................................................   Passed    0.01 sec
+        Start  78: UniqueFdTest.ResetToSameFdIsNoOp
+ 78/204 Test  #78: UniqueFdTest.ResetToSameFdIsNoOp ..........................................................................................................   Passed    0.01 sec
+        Start  79: UniqueFdTest.SelfMoveAssignmentPreservesOwnership
+ 79/204 Test  #79: UniqueFdTest.SelfMoveAssignmentPreservesOwnership .........................................................................................   Passed    0.01 sec
+        Start  80: MappedRegionTest.DefaultRegionIsInvalid
+ 80/204 Test  #80: MappedRegionTest.DefaultRegionIsInvalid ...................................................................................................   Passed    0.01 sec
+        Start  81: MappedRegionTest.RejectsZeroLengthRegion
+ 81/204 Test  #81: MappedRegionTest.RejectsZeroLengthRegion ..................................................................................................   Passed    0.01 sec
+        Start  82: MappedRegionTest.RejectsNullAddress
+ 82/204 Test  #82: MappedRegionTest.RejectsNullAddress .......................................................................................................   Passed    0.01 sec
+        Start  83: MappedRegionTest.RejectsMapFailed
+ 83/204 Test  #83: MappedRegionTest.RejectsMapFailed .........................................................................................................   Passed    0.01 sec
+        Start  84: MappedRegionTest.MoveConstructionTransfersOwnership
+ 84/204 Test  #84: MappedRegionTest.MoveConstructionTransfersOwnership .......................................................................................   Passed    0.01 sec
+        Start  85: MappedRegionTest.DestructorCallsUnmapExactlyOnce
+ 85/204 Test  #85: MappedRegionTest.DestructorCallsUnmapExactlyOnce ..........................................................................................   Passed    0.01 sec
+        Start  86: MappedRegionTest.MoveAssignmentReleasesDestinationFirst
+ 86/204 Test  #86: MappedRegionTest.MoveAssignmentReleasesDestinationFirst ...................................................................................   Passed    0.01 sec
+        Start  87: MappedRegionTest.ResetUnmapsOnlyOnce
+ 87/204 Test  #87: MappedRegionTest.ResetUnmapsOnlyOnce ......................................................................................................   Passed    0.01 sec
+        Start  88: MappedRegionTest.UnmapFailureIsReportedOnceWithoutRetry
+ 88/204 Test  #88: MappedRegionTest.UnmapFailureIsReportedOnceWithoutRetry ...................................................................................   Passed    0.01 sec
+        Start  89: MappedRegionTest.MoveAssignmentTransfersCleanupFailureSink
+ 89/204 Test  #89: MappedRegionTest.MoveAssignmentTransfersCleanupFailureSink ................................................................................   Passed    0.01 sec
+        Start  90: V4l2SystemCallsTest.ExposesWorkingLinuxOperations
+ 90/204 Test  #90: V4l2SystemCallsTest.ExposesWorkingLinuxOperations .........................................................................................   Passed    0.01 sec
+        Start  91: V4l2DevicePathTest.RejectsRelativePathBeforeAnySyscall
+ 91/204 Test  #91: V4l2DevicePathTest.RejectsRelativePathBeforeAnySyscall ....................................................................................   Passed    0.01 sec
+        Start  92: V4l2DevicePathTest.RejectsOtherRootBeforeAnySyscall
+ 92/204 Test  #92: V4l2DevicePathTest.RejectsOtherRootBeforeAnySyscall .......................................................................................   Passed    0.01 sec
+        Start  93: V4l2DevicePathTest.RejectsUnknownDevPathBeforeAnySyscall
+ 93/204 Test  #93: V4l2DevicePathTest.RejectsUnknownDevPathBeforeAnySyscall ..................................................................................   Passed    0.01 sec
+        Start  94: V4l2DevicePathTest.RejectsVideoPathWithoutNumberBeforeAnySyscall
+ 94/204 Test  #94: V4l2DevicePathTest.RejectsVideoPathWithoutNumberBeforeAnySyscall ..........................................................................   Passed    0.02 sec
+        Start  95: V4l2DevicePathTest.RejectsNonNumericSuffixBeforeAnySyscall
+ 95/204 Test  #95: V4l2DevicePathTest.RejectsNonNumericSuffixBeforeAnySyscall ................................................................................   Passed    0.01 sec
+        Start  96: V4l2DevicePathTest.ReportsLstatFailureBeforeOpen
+ 96/204 Test  #96: V4l2DevicePathTest.ReportsLstatFailureBeforeOpen ..........................................................................................   Passed    0.01 sec
+        Start  97: V4l2DevicePathTest.RejectsRegularFileBeforeOpen
+ 97/204 Test  #97: V4l2DevicePathTest.RejectsRegularFileBeforeOpen ...........................................................................................   Passed    0.01 sec
+        Start  98: V4l2DeviceOpenTest.OpensCharacterDeviceWithRequiredFlags
+ 98/204 Test  #98: V4l2DeviceOpenTest.OpensCharacterDeviceWithRequiredFlags ..................................................................................   Passed    0.01 sec
+        Start  99: V4l2DeviceOpenTest.ReportsOpenFailureWithoutClosingFd
+ 99/204 Test  #99: V4l2DeviceOpenTest.ReportsOpenFailureWithoutClosingFd .....................................................................................   Passed    0.01 sec
+        Start 100: V4l2DeviceOpenTest.ClosesOwnedFdWhenFstatFails
+100/204 Test #100: V4l2DeviceOpenTest.ClosesOwnedFdWhenFstatFails ............................................................................................   Passed    0.01 sec
+        Start 101: V4l2DeviceOpenTest.ForwardsCloseFailureToCallerProvidedSink
+101/204 Test #101: V4l2DeviceOpenTest.ForwardsCloseFailureToCallerProvidedSink ...............................................................................   Passed    0.01 sec
+        Start 102: V4l2QueryCapTest.UsesDeviceCapsWhenFlagIsSet
+102/204 Test #102: V4l2QueryCapTest.UsesDeviceCapsWhenFlagIsSet ..............................................................................................   Passed    0.01 sec
+        Start 103: V4l2QueryCapTest.UsesCapabilitiesWithoutDeviceCapsFlag
+103/204 Test #103: V4l2QueryCapTest.UsesCapabilitiesWithoutDeviceCapsFlag ....................................................................................   Passed    0.01 sec
+        Start 104: V4l2QueryCapTest.CopiesDriverCardAndBusInfoBoundedly
+104/204 Test #104: V4l2QueryCapTest.CopiesDriverCardAndBusInfoBoundedly ......................................................................................   Passed    0.01 sec
+        Start 105: V4l2QueryCapTest.PreservesErrnoOnFailure
+105/204 Test #105: V4l2QueryCapTest.PreservesErrnoOnFailure ..................................................................................................   Passed    0.01 sec
+        Start 106: V4l2QueryCapTest.RetriesEintrOnlyWithinTheConfiguredLimit
+106/204 Test #106: V4l2QueryCapTest.RetriesEintrOnlyWithinTheConfiguredLimit .................................................................................   Passed    0.01 sec
+        Start 107: V4l2FormatEnumerationTest.TreatsEinvalAtFirstIndexAsEmptyEnumeration
+107/204 Test #107: V4l2FormatEnumerationTest.TreatsEinvalAtFirstIndexAsEmptyEnumeration ......................................................................   Passed    0.02 sec
+        Start 108: V4l2FormatEnumerationTest.ReturnsOneFormatThenStopsAtEinval
+108/204 Test #108: V4l2FormatEnumerationTest.ReturnsOneFormatThenStopsAtEinval ...............................................................................   Passed    0.01 sec
+        Start 109: V4l2FormatEnumerationTest.ReturnsStructuredErrorForNonEinvalFailure
+109/204 Test #109: V4l2FormatEnumerationTest.ReturnsStructuredErrorForNonEinvalFailure .......................................................................   Passed    0.01 sec
+        Start 110: V4l2FormatEnumerationTest.StopsAtMaximumFormatEntryLimit
+110/204 Test #110: V4l2FormatEnumerationTest.StopsAtMaximumFormatEntryLimit ..................................................................................   Passed    0.01 sec
+        Start 111: V4l2FormatEnumerationTest.RetriesEintrThenReturnsFormat
+111/204 Test #111: V4l2FormatEnumerationTest.RetriesEintrThenReturnsFormat ...................................................................................   Passed    0.01 sec
+        Start 112: V4l2FormatEnumerationTest.StopsAfterMaximumEintrRetries
+112/204 Test #112: V4l2FormatEnumerationTest.StopsAfterMaximumEintrRetries ...................................................................................   Passed    0.01 sec
+        Start 113: V4l2FrameSizeEnumerationTest.ReturnsOneDiscreteSizeThenStopsAtEinval
+113/204 Test #113: V4l2FrameSizeEnumerationTest.ReturnsOneDiscreteSizeThenStopsAtEinval ......................................................................   Passed    0.01 sec
+        Start 114: V4l2FrameSizeEnumerationTest.ReturnsOneStepwiseSizeRangeThenStopsAtEinval
+114/204 Test #114: V4l2FrameSizeEnumerationTest.ReturnsOneStepwiseSizeRangeThenStopsAtEinval .................................................................   Passed    0.01 sec
+        Start 115: V4l2FrameSizeEnumerationTest.ReturnsOneContinuousSizeRangeThenStopsAtEinval
+115/204 Test #115: V4l2FrameSizeEnumerationTest.ReturnsOneContinuousSizeRangeThenStopsAtEinval ...............................................................   Passed    0.01 sec
+        Start 116: V4l2FrameSizeEnumerationTest.RetriesEintrThenReturnsSize
+116/204 Test #116: V4l2FrameSizeEnumerationTest.RetriesEintrThenReturnsSize ..................................................................................   Passed    0.01 sec
+        Start 117: V4l2FrameSizeEnumerationTest.PreservesNonEinvalFailureAndSizeIndex
+117/204 Test #117: V4l2FrameSizeEnumerationTest.PreservesNonEinvalFailureAndSizeIndex ........................................................................   Passed    0.01 sec
+        Start 118: V4l2FrameSizeEnumerationTest.StopsAtMaximumFrameSizeEntryLimit
+118/204 Test #118: V4l2FrameSizeEnumerationTest.StopsAtMaximumFrameSizeEntryLimit ............................................................................   Passed    0.01 sec
+        Start 119: V4l2FrameSizeEnumerationTest.StopsAfterMaximumEintrRetries
+119/204 Test #119: V4l2FrameSizeEnumerationTest.StopsAfterMaximumEintrRetries ................................................................................   Passed    0.01 sec
+        Start 120: V4l2FrameSizeEnumerationTest.RejectsUnknownFrameSizeType
+120/204 Test #120: V4l2FrameSizeEnumerationTest.RejectsUnknownFrameSizeType ..................................................................................   Passed    0.01 sec
+        Start 121: V4l2FrameIntervalEnumerationTest.ReturnsOneDiscreteIntervalThenStopsAtEinval
+121/204 Test #121: V4l2FrameIntervalEnumerationTest.ReturnsOneDiscreteIntervalThenStopsAtEinval ..............................................................   Passed    0.01 sec
+        Start 122: V4l2FrameIntervalEnumerationTest.RejectsDiscreteIntervalWithZeroDenominator
+122/204 Test #122: V4l2FrameIntervalEnumerationTest.RejectsDiscreteIntervalWithZeroDenominator ...............................................................   Passed    0.01 sec
+        Start 123: V4l2FrameIntervalEnumerationTest.ReturnsStepwiseIntervalRange
+123/204 Test #123: V4l2FrameIntervalEnumerationTest.ReturnsStepwiseIntervalRange .............................................................................   Passed    0.01 sec
+        Start 124: V4l2FrameIntervalEnumerationTest.ReturnsContinuousIntervalRange
+124/204 Test #124: V4l2FrameIntervalEnumerationTest.ReturnsContinuousIntervalRange ...........................................................................   Passed    0.01 sec
+        Start 125: V4l2FrameIntervalEnumerationTest.RejectsRangeContainingZeroDenominator
+125/204 Test #125: V4l2FrameIntervalEnumerationTest.RejectsRangeContainingZeroDenominator ....................................................................   Passed    0.01 sec
+        Start 126: V4l2FrameIntervalEnumerationTest.RetriesEintrThenReturnsInterval
+126/204 Test #126: V4l2FrameIntervalEnumerationTest.RetriesEintrThenReturnsInterval ..........................................................................   Passed    0.01 sec
+        Start 127: V4l2FrameIntervalEnumerationTest.StopsAtMaximumFrameIntervalEntryLimit
+127/204 Test #127: V4l2FrameIntervalEnumerationTest.StopsAtMaximumFrameIntervalEntryLimit ....................................................................   Passed    0.01 sec
+        Start 128: V4l2FrameIntervalEnumerationTest.PreservesPartialResultAndIndexForNonEinvalFailure
+128/204 Test #128: V4l2FrameIntervalEnumerationTest.PreservesPartialResultAndIndexForNonEinvalFailure ........................................................   Passed    0.02 sec
+        Start 129: V4l2FrameIntervalEnumerationTest.StopsAfterMaximumEintrRetries
+129/204 Test #129: V4l2FrameIntervalEnumerationTest.StopsAfterMaximumEintrRetries ............................................................................   Passed    0.01 sec
+        Start 130: V4l2FrameIntervalEnumerationTest.RejectsUnknownFrameIntervalType
+130/204 Test #130: V4l2FrameIntervalEnumerationTest.RejectsUnknownFrameIntervalType ..........................................................................   Passed    0.01 sec
+        Start 131: V4l2ProbeReportTest.OpenFailureProducesStructuredReport
+131/204 Test #131: V4l2ProbeReportTest.OpenFailureProducesStructuredReport ...................................................................................   Passed    0.01 sec
+        Start 132: V4l2ProbeReportTest.QuerycapFailureProducesStructuredReport
+132/204 Test #132: V4l2ProbeReportTest.QuerycapFailureProducesStructuredReport ...............................................................................   Passed    0.01 sec
+        Start 133: V4l2ProbeReportTest.QuerycapSuccessPopulatesSchemaFields
+133/204 Test #133: V4l2ProbeReportTest.QuerycapSuccessPopulatesSchemaFields ..................................................................................   Passed    0.01 sec
+        Start 134: V4l2ProbeReportTest.FormatEnumerationFailureProducesStructuredReport
+134/204 Test #134: V4l2ProbeReportTest.FormatEnumerationFailureProducesStructuredReport ......................................................................   Passed    0.01 sec
+        Start 135: V4l2ProbeReportTest.FormatEnumerationSuccessPopulatesOneFormat
+135/204 Test #135: V4l2ProbeReportTest.FormatEnumerationSuccessPopulatesOneFormat ............................................................................   Passed    0.01 sec
+        Start 136: V4l2ProbeReportTest.FrameSizeEnumerationFailureProducesStructuredReport
+136/204 Test #136: V4l2ProbeReportTest.FrameSizeEnumerationFailureProducesStructuredReport ...................................................................   Passed    0.01 sec
+        Start 137: V4l2ProbeReportTest.FrameSizeEnumerationSuccessPopulatesOneDiscreteSize
+137/204 Test #137: V4l2ProbeReportTest.FrameSizeEnumerationSuccessPopulatesOneDiscreteSize ...................................................................   Passed    0.01 sec
+        Start 138: V4l2ProbeReportTest.FrameIntervalEnumerationSuccessPopulatesOneDiscreteInterval
+138/204 Test #138: V4l2ProbeReportTest.FrameIntervalEnumerationSuccessPopulatesOneDiscreteInterval ...........................................................   Passed    0.02 sec
+        Start 139: V4l2ProbeReportTest.FrameSizeEnumerationSuccessPopulatesOneStepwiseSize
+139/204 Test #139: V4l2ProbeReportTest.FrameSizeEnumerationSuccessPopulatesOneStepwiseSize ...................................................................   Passed    0.01 sec
+        Start 140: V4l2ProbeReportTest.FrameSizeEnumerationSuccessPopulatesOneContinuousSize
+140/204 Test #140: V4l2ProbeReportTest.FrameSizeEnumerationSuccessPopulatesOneContinuousSize .................................................................   Passed    0.02 sec
+        Start 141: V4l2TargetModeTest.MatchesExactDiscreteMjpeg1280x720At30Fps
+141/204 Test #141: V4l2TargetModeTest.MatchesExactDiscreteMjpeg1280x720At30Fps ...............................................................................   Passed    0.01 sec
+        Start 142: V4l2TargetModeTest.RejectsWrongPixelFormat
+142/204 Test #142: V4l2TargetModeTest.RejectsWrongPixelFormat ................................................................................................   Passed    0.01 sec
+        Start 143: V4l2TargetModeTest.RejectsWrongFrameSize
+143/204 Test #143: V4l2TargetModeTest.RejectsWrongFrameSize ..................................................................................................   Passed    0.01 sec
+        Start 144: V4l2TargetModeTest.RejectsWrongFrameInterval
+144/204 Test #144: V4l2TargetModeTest.RejectsWrongFrameInterval ..............................................................................................   Passed    0.01 sec
+        Start 145: V4l2TargetModeTest.MatchesReachableStepwiseFrameSize
+145/204 Test #145: V4l2TargetModeTest.MatchesReachableStepwiseFrameSize ......................................................................................   Passed    0.01 sec
+        Start 146: V4l2TargetModeTest.RejectsUnreachableStepwiseFrameSize
+146/204 Test #146: V4l2TargetModeTest.RejectsUnreachableStepwiseFrameSize ....................................................................................   Passed    0.01 sec
+        Start 147: V4l2TargetModeTest.MatchesReachableStepwiseFrameInterval
+147/204 Test #147: V4l2TargetModeTest.MatchesReachableStepwiseFrameInterval ..................................................................................   Passed    0.01 sec
+        Start 148: V4l2TargetModeTest.RejectsEquivalentButNonExactDiscreteInterval
+148/204 Test #148: V4l2TargetModeTest.RejectsEquivalentButNonExactDiscreteInterval ...........................................................................   Passed    0.01 sec
+        Start 149: V4l2TargetModeTest.RejectsUnreachableStepwiseFrameInterval
+149/204 Test #149: V4l2TargetModeTest.RejectsUnreachableStepwiseFrameInterval ................................................................................   Passed    0.01 sec
+        Start 150: V4l2TargetModeTest.RejectsUnreachableStepwiseIntervalAtUint32Limits
+150/204 Test #150: V4l2TargetModeTest.RejectsUnreachableStepwiseIntervalAtUint32Limits .......................................................................   Passed    0.01 sec
+        Start 151: V4l2TargetModeTest.MatchesContinuousFrameSizeRange
+151/204 Test #151: V4l2TargetModeTest.MatchesContinuousFrameSizeRange ........................................................................................   Passed    0.01 sec
+        Start 152: V4l2TargetModeTest.MatchesContinuousFrameIntervalRange
+152/204 Test #152: V4l2TargetModeTest.MatchesContinuousFrameIntervalRange ....................................................................................   Passed    0.01 sec
+        Start 153: V4l2TargetModeProbeTest.ReportsPresentForCompleteTargetMode
+153/204 Test #153: V4l2TargetModeProbeTest.ReportsPresentForCompleteTargetMode ...............................................................................   Passed    0.01 sec
+        Start 154: V4l2TargetModeProbeTest.ReportsMissingAfterCompleteEnumeration
+154/204 Test #154: V4l2TargetModeProbeTest.ReportsMissingAfterCompleteEnumeration ............................................................................   Passed    0.01 sec
+        Start 155: V4l2TargetModeProbeTest.ReportsUnknownWhenEnumerationFails
+155/204 Test #155: V4l2TargetModeProbeTest.ReportsUnknownWhenEnumerationFails ................................................................................   Passed    0.01 sec
+        Start 156: V4l2TargetModeProbeTest.ReportsUnknownWhenSizeEnumerationFails
+156/204 Test #156: V4l2TargetModeProbeTest.ReportsUnknownWhenSizeEnumerationFails ............................................................................   Passed    0.02 sec
+        Start 157: V4l2TargetModeProbeTest.ReportsUnknownWhenIntervalEnumerationFails
+157/204 Test #157: V4l2TargetModeProbeTest.ReportsUnknownWhenIntervalEnumerationFails ........................................................................   Passed    0.01 sec
+        Start 158: V4l2CaptureTest.SetFormatReturnsDriverAcceptedValues
+158/204 Test #158: V4l2CaptureTest.SetFormatReturnsDriverAcceptedValues ......................................................................................   Passed    0.02 sec
+        Start 159: V4l2CaptureTest.SetFormatPreservesFailureWithoutClosingBorrowedFd
+159/204 Test #159: V4l2CaptureTest.SetFormatPreservesFailureWithoutClosingBorrowedFd .........................................................................   Passed    0.01 sec
+        Start 160: V4l2CaptureTest.ConfigureRejectsDriverChangedFormatAndClosesDevice
+160/204 Test #160: V4l2CaptureTest.ConfigureRejectsDriverChangedFormatAndClosesDevice ........................................................................   Passed    0.01 sec
+        Start 161: V4l2CaptureTest.RequestMmapBuffersReturnsDriverCount
+161/204 Test #161: V4l2CaptureTest.RequestMmapBuffersReturnsDriverCount ......................................................................................   Passed    0.01 sec
+        Start 162: V4l2CaptureTest.RequestMmapBuffersPreservesFailureWithoutClosingBorrowedFd
+162/204 Test #162: V4l2CaptureTest.RequestMmapBuffersPreservesFailureWithoutClosingBorrowedFd ................................................................   Passed    0.01 sec
+        Start 163: V4l2CaptureTest.QueryBufferReturnsLengthAndOffset
+163/204 Test #163: V4l2CaptureTest.QueryBufferReturnsLengthAndOffset .........................................................................................   Passed    0.01 sec
+        Start 164: V4l2CaptureTest.QueryBufferPreservesFailureWithoutClosingBorrowedFd
+164/204 Test #164: V4l2CaptureTest.QueryBufferPreservesFailureWithoutClosingBorrowedFd .......................................................................   Passed    0.01 sec
+        Start 165: V4l2CaptureTest.MapsQueriedBufferAndOwnsRegion
+165/204 Test #165: V4l2CaptureTest.MapsQueriedBufferAndOwnsRegion ............................................................................................   Passed    0.01 sec
+        Start 166: V4l2CaptureTest.MapBufferPreservesFailureWithoutUnmapping
+166/204 Test #166: V4l2CaptureTest.MapBufferPreservesFailureWithoutUnmapping .................................................................................   Passed    0.01 sec
+        Start 167: V4l2CaptureTest.MapBuffersReleasesEarlierRegionsWhenLaterMapFails
+167/204 Test #167: V4l2CaptureTest.MapBuffersReleasesEarlierRegionsWhenLaterMapFails .........................................................................   Passed    0.01 sec
+        Start 168: V4l2CaptureTest.QueuesMmapBuffer
+168/204 Test #168: V4l2CaptureTest.QueuesMmapBuffer ..........................................................................................................   Passed    0.01 sec
+        Start 169: V4l2CaptureTest.QueueBufferPreservesFailureWithoutClosingFd
+169/204 Test #169: V4l2CaptureTest.QueueBufferPreservesFailureWithoutClosingFd ...............................................................................   Passed    0.01 sec
+        Start 170: V4l2CaptureTest.StartsCaptureStream
+170/204 Test #170: V4l2CaptureTest.StartsCaptureStream .......................................................................................................   Passed    0.01 sec
+        Start 171: V4l2CaptureTest.StreamOnPreservesFailureWithoutClosingBorrowedFd
+171/204 Test #171: V4l2CaptureTest.StreamOnPreservesFailureWithoutClosingBorrowedFd ..........................................................................   Passed    0.01 sec
+        Start 172: V4l2CaptureTest.DequeuesFilledBuffer
+172/204 Test #172: V4l2CaptureTest.DequeuesFilledBuffer ......................................................................................................   Passed    0.01 sec
+        Start 173: V4l2CaptureTest.DequeuePreservesFailureWithoutReleasingBorrowedResources
+173/204 Test #173: V4l2CaptureTest.DequeuePreservesFailureWithoutReleasingBorrowedResources ..................................................................   Passed    0.01 sec
+        Start 174: V4l2CaptureTest.RejectsDequeuedBytesBeyondMappedRegion
+174/204 Test #174: V4l2CaptureTest.RejectsDequeuedBytesBeyondMappedRegion ....................................................................................   Passed    0.01 sec
+        Start 175: V4l2CaptureTest.RejectsDequeuedIndexAtMappedRegionCount
+175/204 Test #175: V4l2CaptureTest.RejectsDequeuedIndexAtMappedRegionCount ...................................................................................   Passed    0.01 sec
+        Start 176: V4l2CaptureTest.WaitTimeoutDoesNotDequeueOrReleaseResources
+176/204 Test #176: V4l2CaptureTest.WaitTimeoutDoesNotDequeueOrReleaseResources ...............................................................................   Passed    0.02 sec
+        Start 177: V4l2CaptureTest.WaitReadyDoesNotDequeueOrReleaseResources
+177/204 Test #177: V4l2CaptureTest.WaitReadyDoesNotDequeueOrReleaseResources .................................................................................   Passed    0.01 sec
+        Start 178: V4l2CaptureTest.WaitRejectsPollErrorEventWithoutReleasingResources
+178/204 Test #178: V4l2CaptureTest.WaitRejectsPollErrorEventWithoutReleasingResources ........................................................................   Passed    0.01 sec
+        Start 179: V4l2CaptureTest.WaitPollFailurePreservesErrnoWithoutReleasingResources
+179/204 Test #179: V4l2CaptureTest.WaitPollFailurePreservesErrnoWithoutReleasingResources ....................................................................   Passed    0.01 sec
+        Start 180: V4l2CaptureLifecycleTest.InitializesTwoBuffersAndShutsDownInReverseResourceOrder
+180/204 Test #180: V4l2CaptureLifecycleTest.InitializesTwoBuffersAndShutsDownInReverseResourceOrder ..........................................................   Passed    0.01 sec
+        Start 181: V4l2CaptureLifecycleTest.StreamOnFailureUnmapsAndClosesWithoutCallingStreamOff
+181/204 Test #181: V4l2CaptureLifecycleTest.StreamOnFailureUnmapsAndClosesWithoutCallingStreamOff ............................................................   Passed    0.01 sec
+        Start 182: V4l2CaptureLifecycleTest.ZeroDriverBuffersStopsBeforeQueryMapOrStreamOn
+182/204 Test #182: V4l2CaptureLifecycleTest.ZeroDriverBuffersStopsBeforeQueryMapOrStreamOn ...................................................................   Passed    0.01 sec
+        Start 183: V4l2CaptureLifecycleTest.QueryBufferFailureReleasesDeviceWithoutMappingOrStreamOff
+183/204 Test #183: V4l2CaptureLifecycleTest.QueryBufferFailureReleasesDeviceWithoutMappingOrStreamOff ........................................................   Passed    0.01 sec
+        Start 184: V4l2CaptureLifecycleTest.LaterMappingFailureReleasesEarlierMappingsWithoutStreamOff
+184/204 Test #184: V4l2CaptureLifecycleTest.LaterMappingFailureReleasesEarlierMappingsWithoutStreamOff .......................................................   Passed    0.01 sec
+        Start 185: V4l2CaptureLifecycleTest.LaterQueueFailureReleasesMappingsWithoutStreamOff
+185/204 Test #185: V4l2CaptureLifecycleTest.LaterQueueFailureReleasesMappingsWithoutStreamOff ................................................................   Passed    0.01 sec
+        Start 186: V4l2CaptureLifecycleTest.StreamOffFailureStillReleasesMappingsAndDevice
+186/204 Test #186: V4l2CaptureLifecycleTest.StreamOffFailureStillReleasesMappingsAndDevice ...................................................................   Passed    0.02 sec
+        Start 187: V4l2CaptureLifecycleTest.UnmapFailureIsReportedWhileShutdownStillClosesDevice
+187/204 Test #187: V4l2CaptureLifecycleTest.UnmapFailureIsReportedWhileShutdownStillClosesDevice .............................................................   Passed    0.01 sec
+        Start 188: V4l2CaptureLifecycleTest.CloseFailureIsReportedAfterStreamAndMappingsAreReleased
+188/204 Test #188: V4l2CaptureLifecycleTest.CloseFailureIsReportedAfterStreamAndMappingsAreReleased ..........................................................   Passed    0.01 sec
+        Start 189: V4l2CaptureLifecycleTest.CapturesOwnedFrameThenRequeuesDriverBuffer
+189/204 Test #189: V4l2CaptureLifecycleTest.CapturesOwnedFrameThenRequeuesDriverBuffer .......................................................................   Passed    0.01 sec
+        Start 190: V4l2CaptureLifecycleTest.StopSignalWakesWaitAndReturnsStopped
+190/204 Test #190: V4l2CaptureLifecycleTest.StopSignalWakesWaitAndReturnsStopped .............................................................................   Passed    0.01 sec
+        Start 191: V4l2CaptureLifecycleTest.InterruptedWaitRetriesAndObservesPendingStopSignal
+191/204 Test #191: V4l2CaptureLifecycleTest.InterruptedWaitRetriesAndObservesPendingStopSignal ...............................................................   Passed    0.01 sec
+        Start 192: V4l2CaptureLifecycleTest.InvalidDequeuedIndexStopsSessionInsteadOfLeavingLeaseActive
+192/204 Test #192: V4l2CaptureLifecycleTest.InvalidDequeuedIndexStopsSessionInsteadOfLeavingLeaseActive ......................................................   Passed    0.01 sec
+        Start 193: V4l2CaptureLifecycleTest.EmptyFrameIsRequeuedAndLeavesSessionAvailableForRetry
+193/204 Test #193: V4l2CaptureLifecycleTest.EmptyFrameIsRequeuedAndLeavesSessionAvailableForRetry ............................................................   Passed    0.01 sec
+        Start 194: V4l2CaptureLifecycleTest.DriverErrorFrameIsRequeuedWithoutReturningPossiblyCorruptData
+194/204 Test #194: V4l2CaptureLifecycleTest.DriverErrorFrameIsRequeuedWithoutReturningPossiblyCorruptData ....................................................   Passed    0.01 sec
+        Start 195: V4l2CaptureLifecycleTest.RequeueFailureStopsSessionBecauseBufferOwnershipIsUncertain
+195/204 Test #195: V4l2CaptureLifecycleTest.RequeueFailureStopsSessionBecauseBufferOwnershipIsUncertain ......................................................   Passed    0.01 sec
+        Start 196: V4l2CaptureLifecycleTest.OutputFailureReportsErrorAfterFrameAndSessionCleanup
+196/204 Test #196: V4l2CaptureLifecycleTest.OutputFailureReportsErrorAfterFrameAndSessionCleanup .............................................................   Passed    0.01 sec
+        Start 197: RangeKinds/V4l2IntervalRangeReportTest.PreservesRangeJson/stepwise#GetParam()=16-byteobject<03-0000-0000-0000-0008-2357-85C0-5D00-00>
+197/204 Test #197: RangeKinds/V4l2IntervalRangeReportTest.PreservesRangeJson/stepwise#GetParam()=16-byteobject<03-0000-0000-0000-0008-2357-85C0-5D00-00> .....   Passed    0.01 sec
+        Start 198: RangeKinds/V4l2IntervalRangeReportTest.PreservesRangeJson/continuous#GetParam()=16-byteobject<02-0000-0000-0000-00FD-2257-85C0-5D00-00>
+198/204 Test #198: RangeKinds/V4l2IntervalRangeReportTest.PreservesRangeJson/continuous#GetParam()=16-byteobject<02-0000-0000-0000-00FD-2257-85C0-5D00-00> ...   Passed    0.01 sec
+        Start 199: DoctorCliTest.ValidJsonUsesStdoutAndReturnsZero
+199/204 Test #199: DoctorCliTest.ValidJsonUsesStdoutAndReturnsZero ...........................................................................................   Passed    0.11 sec
+        Start 200: DoctorCliTest.InvalidArgumentsUseStderrAndReturnTwo
+200/204 Test #200: DoctorCliTest.InvalidArgumentsUseStderrAndReturnTwo .......................................................................................   Passed    0.01 sec
+        Start 201: ProbeCliTest.MissingDeviceUsesStderrAndReturnsTwo
+201/204 Test #201: ProbeCliTest.MissingDeviceUsesStderrAndReturnsTwo .........................................................................................   Passed    0.01 sec
+        Start 202: ProbeCliTest.RejectedPathReturnsSchemaJsonAndExitThree
+202/204 Test #202: ProbeCliTest.RejectedPathReturnsSchemaJsonAndExitThree ....................................................................................   Passed    0.02 sec
+        Start 203: ProbeCliTest.MissingDirectDeviceReturnsPathError
+203/204 Test #203: ProbeCliTest.MissingDirectDeviceReturnsPathError ..........................................................................................   Passed    0.02 sec
+        Start 204: CaptureOneCliTest.MissingDeviceReturnsJsonPathError
+204/204 Test #204: CaptureOneCliTest.MissingDeviceReturnsJsonPathError .......................................................................................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 204
+
+Total Test time (real) =   2.98 sec

@@ -1,0 +1,7 @@
+$ ip -brief link show enx00e04c1c5d20
+Cannot open netlink socket: Operation not permitted
+
+$ ip -brief address show enx00e04c1c5d20
+Cannot open netlink socket: Operation not permitted
+
+$ ping -c 3 -W 1 10.42.0.2

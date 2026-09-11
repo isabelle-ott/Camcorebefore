@@ -10,23 +10,28 @@ add_executable(camcore_unit_test
     mpp_probe_test.cpp
     unique_fd_test.cpp
     mapped_region_test.cpp
-    v4l2_probe_test.cpp
+    v4l2_syscalls_test.cpp
+    v4l2_device_test.cpp
+    v4l2_enumeration_test.cpp
+    v4l2_probe_report_test.cpp
+    v4l2_target_mode_test.cpp
+    v4l2_capture_test.cpp
+    v4l2_capture_lifecycle_test.cpp
 )
 
 target_compile_options(camcore_unit_test
     PUBLIC
-    -Wall
-    -Wextra
-    -Werror
-    -Wpedantic
+        -Wall
+        -Wextra
+        -Werror
+        -Wpedantic
 )
-
 
 if(CAMCORE_ENABLE_SANITIZERS)
     target_compile_options(camcore_unit_test
         PRIVATE
-            -fsanitize=address,undefined    #Asan UBSan
-            -fno-omit-frame-pointer         #保留帧指针
+            -fsanitize=address,undefined
+            -fno-omit-frame-pointer
     )
 
     target_link_options(camcore_unit_test
@@ -35,8 +40,8 @@ if(CAMCORE_ENABLE_SANITIZERS)
     )
 endif()
 
-target_link_libraries(camcore_unit_test 
-    PRIVATE 
+target_link_libraries(camcore_unit_test
+    PRIVATE
         CamCore::camcore
         GTest::gtest_main
 )
@@ -79,7 +84,7 @@ add_dependencies(camcore_cli_test camcore_cli)
 
 target_compile_definitions(camcore_cli_test
     PRIVATE
-        CAMCORE_CLI_PATH=\"$<TARGET_FILE:camcore_cli>\"
+        CAMCORE_CLI_PATH="$<TARGET_FILE:camcore_cli>"
 )
 
 gtest_discover_tests(camcore_cli_test)

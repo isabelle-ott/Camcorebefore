@@ -1,0 +1,573 @@
+# Orange Pi Day 1 HIL raw output
+
+$ date --iso-8601=seconds
+2026-09-09T05:15:03+08:00
+exit_code=0
+
+$ hostname
+ubuntu
+exit_code=0
+
+$ uname -srmo
+Linux 6.1.0-1025-rockchip aarch64 GNU/Linux
+exit_code=0
+
+$ tr -d \\000
+Orange Pi 5 Plusexit_code=0
+
+$ id
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),24(cdrom),27(sudo),30(dip),44(video),104(lxd)
+exit_code=0
+
+$ ls -l /dev/video0 /dev/video1
+crw-rw---- 1 root video 81, 0 Sep  9 04:52 /dev/video0
+crw-rw---- 1 root video 81, 1 Sep  9 04:52 /dev/video1
+exit_code=0
+
+$ v4l2-ctl --list-devices
+Astra Pro HD Camera: Astra Pro  (usb-xhci-hcd.3.auto-1.4.1):
+	/dev/video0
+	/dev/video1
+	/dev/media0
+
+exit_code=0
+
+$ lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 05e3:0610 Genesys Logic, Inc. Hub
+Bus 001 Device 003: ID 05e3:0608 Genesys Logic, Inc. Hub
+Bus 001 Device 004: ID 2bc5:0501 Orbbec 3D Technology International, Inc Astra Pro HD Camera
+Bus 001 Device 005: ID 2bc5:0403 Orbbec 3D Technology International, Inc Astra Pro
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 05e3:0620 Genesys Logic, Inc. GL3523 Hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 005 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 006 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+exit_code=0
+
+$ lsusb -t
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 004: Dev 003, If 0, Class=Hub, Driver=hub/4p, 480M
+            |__ Port 001: Dev 004, If 0, Class=Video, Driver=uvcvideo, 480M
+            |__ Port 001: Dev 004, If 1, Class=Video, Driver=uvcvideo, 480M
+            |__ Port 002: Dev 005, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+            |__ Port 002: Dev 005, If 1, Class=Audio, Driver=snd-usb-audio, 480M
+            |__ Port 002: Dev 005, If 2, Class=Audio, Driver=snd-usb-audio, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+exit_code=0
+
+$ find /dev/v4l -maxdepth 3 -type l -printf %p\ -\>\ %l\\n
+/dev/v4l/by-path/platform-xhci-hcd.3.auto-usbv2-0:1.4.1:1.0-video-index0 -> ../../video0
+/dev/v4l/by-path/platform-xhci-hcd.3.auto-usb-0:1.4.1:1.0-video-index0 -> ../../video0
+/dev/v4l/by-path/platform-xhci-hcd.3.auto-usbv2-0:1.4.1:1.0-video-index1 -> ../../video1
+/dev/v4l/by-path/platform-xhci-hcd.3.auto-usb-0:1.4.1:1.0-video-index1 -> ../../video1
+/dev/v4l/by-id/usb-Astra_Pro_HD_Camera_Astra_Pro_HD_Camera-video-index0 -> ../../video0
+/dev/v4l/by-id/usb-Astra_Pro_HD_Camera_Astra_Pro_HD_Camera-video-index1 -> ../../video1
+exit_code=0
+
+$ udevadm info --query=property --name=/dev/video0
+DEVPATH=/devices/platform/usbdrd3_1/fc400000.usb/xhci-hcd.3.auto/usb1/1-1/1-1.4/1-1.4.1/1-1.4.1:1.0/video4linux/video0
+DEVNAME=/dev/video0
+MAJOR=81
+MINOR=0
+SUBSYSTEM=video4linux
+USEC_INITIALIZED=224201830
+ID_V4L_VERSION=2
+ID_V4L_PRODUCT=Astra Pro HD Camera: Astra Pro
+ID_V4L_CAPABILITIES=:capture:
+ID_BUS=usb
+ID_MODEL=Astra_Pro_HD_Camera
+ID_MODEL_ENC=Astra\x20Pro\x20HD\x20Camera
+ID_MODEL_ID=0501
+ID_SERIAL=Astra_Pro_HD_Camera_Astra_Pro_HD_Camera
+ID_VENDOR=Astra_Pro_HD_Camera
+ID_VENDOR_ENC=Astra\x20Pro\x20HD\x20Camera
+ID_VENDOR_ID=2bc5
+ID_REVISION=2702
+ID_TYPE=video
+ID_USB_MODEL=Astra_Pro_HD_Camera
+ID_USB_MODEL_ENC=Astra\x20Pro\x20HD\x20Camera
+ID_USB_MODEL_ID=0501
+ID_USB_SERIAL=Astra_Pro_HD_Camera_Astra_Pro_HD_Camera
+ID_USB_VENDOR=Astra_Pro_HD_Camera
+ID_USB_VENDOR_ENC=Astra\x20Pro\x20HD\x20Camera
+ID_USB_VENDOR_ID=2bc5
+ID_USB_REVISION=2702
+ID_USB_TYPE=video
+ID_USB_INTERFACES=:0e0100:0e0200:
+ID_USB_INTERFACE_NUM=00
+ID_USB_DRIVER=uvcvideo
+ID_PATH_WITH_USB_REVISION=platform-xhci-hcd.3.auto-usbv2-0:1.4.1:1.0
+ID_PATH=platform-xhci-hcd.3.auto-usb-0:1.4.1:1.0
+ID_PATH_TAG=platform-xhci-hcd_3_auto-usb-0_1_4_1_1_0
+ID_FOR_SEAT=video4linux-platform-xhci-hcd_3_auto-usb-0_1_4_1_1_0
+DEVLINKS=/dev/v4l/by-id/usb-Astra_Pro_HD_Camera_Astra_Pro_HD_Camera-video-index0 /dev/v4l/by-path/platform-xhci-hcd.3.auto-usb-0:1.4.1:1.0-video-index0 /dev/v4l/by-path/platform-xhci-hcd.3.auto-usbv2-0:1.4.1:1.0-video-index0
+TAGS=:uaccess:seat:
+CURRENT_TAGS=:uaccess:seat:
+exit_code=0
+
+$ readlink -f /dev/v4l/by-id/usb-Astra_Pro_HD_Camera_Astra_Pro_HD_Camera-video-index0
+/dev/video0
+exit_code=0
+
+$ readlink -f /dev/v4l/by-path/platform-xhci-hcd.3.auto-usb-0:1.4.1:1.0-video-index0
+/dev/video0
+exit_code=0
+
+$ v4l2-ctl -d /dev/video0 --all
+Driver Info:
+	Driver name      : uvcvideo
+	Card type        : Astra Pro HD Camera: Astra Pro 
+	Bus info         : usb-xhci-hcd.3.auto-1.4.1
+	Driver version   : 6.1.75
+	Capabilities     : 0x84a00001
+		Video Capture
+		Metadata Capture
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04200001
+		Video Capture
+		Streaming
+		Extended Pix Format
+Media Driver Info:
+	Driver name      : uvcvideo
+	Model            : Astra Pro HD Camera: Astra Pro 
+	Serial           : 
+	Bus info         : usb-xhci-hcd.3.auto-1.4.1
+	Media version    : 6.1.75
+	Hardware revision: 0x00002702 (9986)
+	Driver version   : 6.1.75
+Interface Info:
+	ID               : 0x03000002
+	Type             : V4L Video
+Entity Info:
+	ID               : 0x00000001 (1)
+	Name             : Astra Pro HD Camera: Astra Pro 
+	Function         : V4L2 I/O
+	Flags            : default
+	Pad 0x01000007   : 0: Sink
+	  Link 0x02000010: from remote pad 0x100000a of entity 'Extension 3' (Video Pixel Formatter): Data, Enabled, Immutable
+Priority: 2
+Video input : 0 (Input 1: ok)
+Format Video Capture:
+	Width/Height      : 1280/720
+	Pixel Format      : 'MJPG' (Motion-JPEG)
+	Field             : None
+	Bytes per Line    : 0
+	Size Image        : 1843789
+	Colorspace        : sRGB
+	Transfer Function : Rec. 709
+	YCbCr/HSV Encoding: ITU-R 601
+	Quantization      : Default (maps to Full Range)
+	Flags             : 
+Crop Capability Video Capture:
+	Bounds      : Left 0, Top 0, Width 1280, Height 720
+	Default     : Left 0, Top 0, Width 1280, Height 720
+	Pixel Aspect: 1/1
+Selection Video Capture: crop_default, Left 0, Top 0, Width 1280, Height 720, Flags: 
+Selection Video Capture: crop_bounds, Left 0, Top 0, Width 1280, Height 720, Flags: 
+Streaming Parameters Video Capture:
+	Capabilities     : timeperframe
+	Frames per second: 30.000 (30/1)
+	Read buffers     : 0
+
+User Controls
+
+                     brightness 0x00980900 (int)    : min=-64 max=64 step=1 default=0 value=0
+                       contrast 0x00980901 (int)    : min=0 max=95 step=1 default=32 value=32
+                     saturation 0x00980902 (int)    : min=0 max=128 step=1 default=110 value=110
+                            hue 0x00980903 (int)    : min=-2000 max=2000 step=1 default=0 value=0
+        white_balance_automatic 0x0098090c (bool)   : default=1 value=1
+                          gamma 0x00980910 (int)    : min=100 max=300 step=1 default=100 value=100
+           power_line_frequency 0x00980918 (menu)   : min=0 max=2 default=1 value=1 (50 Hz)
+				0: Disabled
+				1: 50 Hz
+				2: 60 Hz
+      white_balance_temperature 0x0098091a (int)    : min=2800 max=6500 step=1 default=4600 value=4600 flags=inactive
+                      sharpness 0x0098091b (int)    : min=1 max=7 step=1 default=2 value=2
+         backlight_compensation 0x0098091c (int)    : min=0 max=3 step=1 default=1 value=1
+exit_code=0
+
+$ v4l2-ctl -d /dev/video0 --list-formats-ext
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'YUYV' (YUYV 4:2:2)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.100s (10.000 fps)
+			Interval: Discrete 0.200s (5.000 fps)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 352x288
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 320x240
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 176x144
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 160x120
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+	[1]: 'MJPG' (Motion-JPEG, compressed)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 352x288
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 320x240
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 176x144
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 160x120
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+exit_code=0
+
+$ v4l2-ctl -d /dev/video1 --all
+Driver Info:
+	Driver name      : uvcvideo
+	Card type        : Astra Pro HD Camera: Astra Pro 
+	Bus info         : usb-xhci-hcd.3.auto-1.4.1
+	Driver version   : 6.1.75
+	Capabilities     : 0x84a00001
+		Video Capture
+		Metadata Capture
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04a00000
+		Metadata Capture
+		Streaming
+		Extended Pix Format
+Media Driver Info:
+	Driver name      : uvcvideo
+	Model            : Astra Pro HD Camera: Astra Pro 
+	Serial           : 
+	Bus info         : usb-xhci-hcd.3.auto-1.4.1
+	Media version    : 6.1.75
+	Hardware revision: 0x00002702 (9986)
+	Driver version   : 6.1.75
+Interface Info:
+	ID               : 0x03000005
+	Type             : V4L Video
+Entity Info:
+	ID               : 0x00000004 (4)
+	Name             : Astra Pro HD Camera: Astra Pro 
+	Function         : V4L2 I/O
+Priority: 2
+Format Metadata Capture:
+	Sample Format   : 'UVCH' (UVC Payload Header Metadata)
+	Buffer Size     : 10240
+exit_code=0
+
+$ rm -f /tmp/camcore-day1-camera.mjpg
+exit_code=0
+
+$ /usr/bin/time -f capture_elapsed_seconds=%e v4l2-ctl -d /dev/video0 --set-fmt-video=width=1280\,height=720\,pixelformat=MJPG --set-parm=30 --stream-mmap=4 --stream-count=120 --stream-poll --stream-to=/tmp/camcore-day1-camera.mjpg
+<<<<<<<<<<<<<<<< 15.56 fps, dropped buffers: 1
+<<<<<<<<<<<<< 14.30 fps
+<<<<<<<<<<<<< 13.69 fps
+<<<<<<<<<<<< 13.41 fps
+<<<<<<<<<<<<< 13.22 fps
+<<<<<<<<<<<< 13.10 fps
+<<<<<<<<<<<<< 13.01 fps
+<<<<<<<<<<<< 12.95 fps
+<<<<<<<<<<<<< 12.90 fps
+<<<
+Frame rate set to 30.000 fps
+capture_elapsed_seconds=9.76
+exit_code=0
+
+$ stat -c %s\ bytes\ %A\ %U\ %G\ %n /tmp/camcore-day1-camera.mjpg
+20528760 bytes -rw-rw-r-- ubuntu ubuntu /tmp/camcore-day1-camera.mjpg
+exit_code=0
+
+$ ffprobe -v error -f mjpeg -count_frames -select_streams v:0 -show_entries stream=codec_name\,width\,height\,r_frame_rate\,nb_read_frames -of default=noprint_wrappers=1 /tmp/camcore-day1-camera.mjpg
+codec_name=mjpeg
+width=1280
+height=720
+r_frame_rate=25/1
+nb_read_frames=120
+exit_code=0
+
+$ ffmpeg -hide_banner -loglevel error -f mjpeg -i /tmp/camcore-day1-camera.mjpg -f null -
+exit_code=0
+
+$ sha256sum /tmp/camcore-day1-camera.mjpg
+74f595198a3f24ffffa698d59d901d205ad6e336550e1ee6f8c3fda2df24b805  /tmp/camcore-day1-camera.mjpg
+exit_code=0
+
+$ /tmp/camcore-day1-probe-src/camcore-day1-probe
+driver=uvcvideo
+card=Astra Pro HD Camera: Astra Pro 
+bus_info=usb-xhci-hcd.3.auto-1.4.1
+effective_caps=0x4200001
+target_mjpg_1280x720_interval_1_30=present
+cleanup_fd=-1
+cleanup_errno=0
+exit_code=0
+
+$ gst-inspect-1.0 x264enc
+No such element or plugin 'x264enc'
+exit_code=255
+
+$ gst-inspect-1.0 openh264enc
+Factory Details:
+  Rank                     marginal (64)
+  Long-name                OpenH264 video encoder
+  Klass                    Encoder/Video
+  Description              OpenH264 video encoder
+  Author                   Ericsson AB, http://www.ericsson.com
+  Documentation            https://gstreamer.freedesktop.org/documentation/openh264/openh264enc.html
+
+Plugin Details:
+  Name                     openh264
+  Description              OpenH264 encoder/decoder plugin
+  Filename                 /usr/lib/aarch64-linux-gnu/gstreamer-1.0/libgstopenh264.so
+  Version                  1.24.2
+  License                  BSD
+  Source module            gst-plugins-bad
+  Documentation            https://gstreamer.freedesktop.org/documentation/openh264/
+  Source release date      2024-04-09
+  Binary package           GStreamer Bad Plugins (Ubuntu)
+  Origin URL               https://launchpad.net/ubuntu/+source/gst-plugins-bad1.0
+
+GObject
+ +----GInitiallyUnowned
+       +----GstObject
+             +----GstElement
+                   +----GstVideoEncoder
+                         +----GstOpenh264Enc
+
+Implemented Interfaces:
+  GstPreset
+
+Pad Templates:
+  SINK template: 'sink'
+    Availability: Always
+    Capabilities:
+      video/x-raw
+                 format: I420
+                  width: [ 1, 2147483647 ]
+                 height: [ 1, 2147483647 ]
+              framerate: [ 0/1, 2147483647/1 ]
+  
+  SRC template: 'src'
+    Availability: Always
+    Capabilities:
+      video/x-h264
+          stream-format: byte-stream
+              alignment: au
+                profile: { (string)constrained-baseline, (string)baseline, (string)main, (string)constrained-high, (string)high }
+
+Element has no clocking capabilities.
+Element has no URI handling capabilities.
+
+Pads:
+  SINK: 'sink'
+    Pad Template: 'sink'
+  SRC: 'src'
+    Pad Template: 'src'
+
+Element Properties:
+
+  adaptive-quantization: Adaptive quantization
+                        flags: readable, writable
+                        Boolean. Default: true
+  
+  background-detection: Background detection
+                        flags: readable, writable
+                        Boolean. Default: true
+  
+  bitrate             : Bitrate (in bits per second)
+                        flags: readable, writable, changeable in NULL, READY, PAUSED or PLAYING state
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 128000 
+  
+  complexity          : Complexity
+                        flags: readable, writable
+                        Enum "GstOpenh264encComplexity" Default: 1, "medium"
+                           (0): low              - Low complexity / high speed encoding
+                           (1): medium           - Medium complexity / medium speed encoding
+                           (2): high             - High complexity / low speed encoding
+  
+  deblocking          : Deblocking mode
+                        flags: readable, writable
+                        Enum "GstOpenh264encDeblockingModes" Default: 0, "on"
+                           (0): on               - Deblocking on
+                           (1): off              - Deblocking off
+                           (2): not-slice-boundaries - Deblocking on, except for slice boundaries
+  
+  enable-denoise      : Denoise control
+                        flags: readable, writable
+                        Boolean. Default: false
+  
+  enable-frame-skip   : Skip frames to reach target bitrate
+                        flags: readable, writable
+                        Boolean. Default: false
+  
+  gop-size            : Number of frames between intra frames
+                        flags: readable, writable
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 90 
+  
+  max-bitrate         : Maximum Bitrate (in bits per second)
+                        flags: readable, writable, changeable in NULL, READY, PAUSED or PLAYING state
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 0 
+  
+  max-slice-size      : The maximum size of one slice (in bytes).
+                        flags: readable, writable
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 1500000 
+  
+  min-force-key-unit-interval: Minimum interval between force-keyunit requests in nanoseconds
+                        flags: readable, writable
+                        Unsigned Integer64. Range: 0 - 18446744073709551615 Default: 0 
+  
+  multi-thread        : The number of threads.
+                        flags: readable, writable
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 0 
+  
+  name                : The name of the object
+                        flags: readable, writable
+                        String. Default: "openh264enc0"
+  
+  num-slices          : The number of slices (needs slice-mode=n-slices)
+                        flags: readable, writable
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 1 
+  
+  parent              : The parent of the object
+                        flags: readable, writable
+                        Object of type "GstObject"
+  
+  qos                 : Handle Quality-of-Service events from downstream
+                        flags: readable, writable
+                        Boolean. Default: false
+  
+  qp-max              : Maximum quantizer
+                        flags: readable, writable
+                        Unsigned Integer. Range: 0 - 51 Default: 51 
+  
+  qp-min              : Minimum quantizer
+                        flags: readable, writable
+                        Unsigned Integer. Range: 0 - 51 Default: 0 
+  
+  rate-control        : Rate control mode
+                        flags: readable, writable
+                        Enum "RC_MODES" Default: 0, "quality"
+                           (0): quality          - Quality mode
+                           (1): bitrate          - Bitrate mode
+                           (2): buffer           - No bitrate control, just using buffer status
+                           (-1): off              - Rate control off mode
+  
+  scene-change-detection: Scene change detection
+                        flags: readable, writable
+                        Boolean. Default: true
+  
+  slice-mode          : Slice mode
+                        flags: readable, writable
+                        Enum "GstOpenh264EncSliceModes" Default: 1, "n-slices"
+                           (1): n-slices         - Fixed number of slices
+                           (5): auto             - Number of slices equal to number of threads
+  
+  usage-type          : Type of video content
+                        flags: readable, writable
+                        Enum "EUsageType" Default: 0, "camera"
+                           (0): camera           - video from camera
+                           (1): screen           - screen content
+  
+exit_code=0
+
+$ rm -f /tmp/camcore-day1-x264-board.mp4
+exit_code=0
+
+$ /usr/bin/time -f x264_elapsed_seconds=%e ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=30 -frames:v 90 -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p -movflags +faststart /tmp/camcore-day1-x264-board.mp4
+x264_elapsed_seconds=0.53
+exit_code=0
+
+$ ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name\,width\,height\,r_frame_rate\,nb_read_frames:format=duration -of default=noprint_wrappers=1 /tmp/camcore-day1-x264-board.mp4
+codec_name=h264
+width=1280
+height=720
+r_frame_rate=30/1
+nb_read_frames=90
+duration=3.000000
+exit_code=0
+
+$ ffmpeg -hide_banner -loglevel error -i /tmp/camcore-day1-x264-board.mp4 -f null -
+exit_code=0
+
+$ sha256sum /tmp/camcore-day1-x264-board.mp4
+ddcc6c038c48fd06d8e2a7979a4bc7cf6ebd9348369d0d31f64dbb3ee8346e79  /tmp/camcore-day1-x264-board.mp4
+exit_code=0
+
+$ rm -f /tmp/camcore-day1-openh264-board.mp4
+exit_code=0
+
+$ gst-launch-1.0 -q videotestsrc num-buffers=90 is-live=true pattern=smpte \! video/x-raw\,width=1280\,height=720\,framerate=30/1 \! videoconvert \! video/x-raw\,format=I420 \! openh264enc \! h264parse \! mp4mux \! filesink location=/tmp/camcore-day1-openh264-board.mp4
+[OpenH264] this = 0x0xffffac008ff0, Error:CWelsH264SVCEncoder::EncodeFrame(), cmInitParaError.
+exit_code=0
+
+$ ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name\,width\,height\,r_frame_rate\,nb_read_frames:format=duration -of default=noprint_wrappers=1 /tmp/camcore-day1-openh264-board.mp4
+codec_name=h264
+width=1280
+height=720
+r_frame_rate=30/1
+nb_read_frames=90
+duration=3.000000
+exit_code=0
+
+$ ffmpeg -hide_banner -loglevel error -i /tmp/camcore-day1-openh264-board.mp4 -f null -
+exit_code=0
+
+$ sha256sum /tmp/camcore-day1-openh264-board.mp4
+45bd9a0c9b553b03701c52e7e24622083d7e74d9584a4a0a1a7eebd09dfcb601  /tmp/camcore-day1-openh264-board.mp4
+exit_code=0
+
+$ command -v pkg-config
+exit_code=1
+
+$ dpkg-query -W gstreamer1.0-plugins-ugly libgstrtspserver-1.0-dev pkgconf
+dpkg-query: no packages found matching libgstrtspserver-1.0-dev
+dpkg-query: no packages found matching pkgconf
+gstreamer1.0-plugins-ugly	
+exit_code=1
+
+$ apt-cache policy gstreamer1.0-plugins-ugly libgstrtspserver-1.0-dev pkgconf
+gstreamer1.0-plugins-ugly:
+  Installed: (none)
+  Candidate: 1.24.1-1build1
+  Version table:
+     1.24.1-1build1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages
+libgstrtspserver-1.0-dev:
+  Installed: (none)
+  Candidate: 1.24.2-1
+  Version table:
+     1.24.2-1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages
+pkgconf:
+  Installed: (none)
+  Candidate: 1.8.1-2build1
+  Version table:
+     1.8.1-2build1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages
+exit_code=0
+
+$ gst-inspect-1.0 rtspclientsink
+No such element or plugin 'rtspclientsink'
+exit_code=255

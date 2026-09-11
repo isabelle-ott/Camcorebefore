@@ -6,14 +6,16 @@
 
 ## 1. 基线与工作区边界
 
-| 项目 | 冻结值 |
-| --- | --- |
-| 仓库 | `/home/luka/Documents/camcore` |
-| 分支 | `feat/w2-core` |
-| W1 基线 commit | `c64c0d2d2f5d43d675a8b93f0b929a826e9a5d08` |
-| 基线状态 | 非 clean；分支创建前已经存在未提交改动 |
-| G0 允许修改 | 本 G0 文档和 `docs/W2-core.md` 的链接/状态文字 |
-| G0 禁止修改 | `src/`、`include/`、`tests/`、W1 evidence、W1 collector |
+
+| 项目           | 冻结值                                                 |
+| ------------ | --------------------------------------------------- |
+| 仓库           | `/home/luka/Documents/camcore`                      |
+| 分支           | `feat/w2-core`                                      |
+| W1 基线 commit | `c64c0d2d2f5d43d675a8b93f0b929a826e9a5d08`          |
+| 基线状态         | 非 clean；分支创建前已经存在未提交改动                              |
+| G0 允许修改      | 本 G0 文档和 `docs/W2-core.md` 的链接/状态文字                 |
+| G0 禁止修改      | `src/`、`include/`、`tests/`、W1 evidence、W1 collector |
+
 
 基线的 dirty 状态必须如实保留。当前已知的既有改动包括：
 
@@ -89,19 +91,21 @@ W2-core 不交付：任何改变设备状态的 ioctl、真实 buffer queue、st
 
 ### 3.1 字段和类型
 
-| 字段 | 固定类型/枚举 | 规则 |
-| --- | --- | --- |
-| `schema_version` | integer `1` | 删除、改名、改类型或新增枚举值必须升版本 |
-| `command` | string `"probe"` | W2 不复用 Doctor 的顶层 schema |
-| `probe_status` | `verified` / `unknown` | 表示探测流程是否完整，不表示目标模式是否存在 |
-| `reason` | non-empty string | 机器判断用稳定 code；完整报告为 `probe_complete` |
-| `device` | object | `requested`、`resolved_node`、`open_flags` 固定存在；不可得值为 `null`/`[]` |
-| `querycap` | object / `null` | 只有 QUERYCAP 成功后填充；capability 缺失仍是事实，不是 ioctl 失败；`uses_device_caps` 表示 effective 值是否来自 `device_caps` |
-| `identity` | object / `null` | 型号与物理身份状态分开，见第 5 节 |
-| `formats` | array | 每项保留 FourCC 原值和四字符表示、description、尺寸/interval 原始 rational；discrete、stepwise、continuous 不得互相伪装 |
-| `target.status` | `present` / `missing` / `unknown` | 只观察 `MJPG + 1280x720 + 1/30`，不执行 `S_FMT` |
-| `target.w3_compatibility` | `compatible` / `incompatible` / `unknown` | 仅表示 W3 前置事实，绝不表示已 streaming |
-| `errors` | array of error objects | 真正的输入、syscall、枚举或身份观察失败；能力缺失不塞入 errors |
+
+| 字段                        | 固定类型/枚举                                   | 规则                                                                                                  |
+| ------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `schema_version`          | integer `1`                               | 删除、改名、改类型或新增枚举值必须升版本                                                                                |
+| `command`                 | string `"probe"`                          | W2 不复用 Doctor 的顶层 schema                                                                            |
+| `probe_status`            | `verified` / `unknown`                    | 表示探测流程是否完整，不表示目标模式是否存在                                                                              |
+| `reason`                  | non-empty string                          | 机器判断用稳定 code；完整报告为 `probe_complete`                                                                 |
+| `device`                  | object                                    | `requested`、`resolved_node`、`open_flags` 固定存在；不可得值为 `null`/`[]`                                     |
+| `querycap`                | object / `null`                           | 只有 QUERYCAP 成功后填充；capability 缺失仍是事实，不是 ioctl 失败；`uses_device_caps` 表示 effective 值是否来自 `device_caps` |
+| `identity`                | object / `null`                           | 型号与物理身份状态分开，见第 5 节                                                                                  |
+| `formats`                 | array                                     | 每项保留 FourCC 原值和四字符表示、description、尺寸/interval 原始 rational；discrete、stepwise、continuous 不得互相伪装        |
+| `target.status`           | `present` / `missing` / `unknown`         | 只观察 `MJPG + 1280x720 + 1/30`，不执行 `S_FMT`                                                            |
+| `target.w3_compatibility` | `compatible` / `incompatible` / `unknown` | 仅表示 W3 前置事实，绝不表示已 streaming                                                                         |
+| `errors`                  | array of error objects                    | 真正的输入、syscall、枚举或身份观察失败；能力缺失不塞入 errors                                                              |
+
 
 `formats` 的每个尺寸和 interval 必须带 `kind: discrete|stepwise|continuous`。`discrete` 填具体值；另两类填 `range`（min/max/step，仍为整数或 rational），不得用浮点近似。未知值用 `null`。
 
@@ -151,15 +155,17 @@ Schema v1 允许向后兼容地增加字段；已有字段的删除、改名、�
 
 ## 4. stdout、stderr 和退出码
 
-| exit | 名称 | stdout | stderr |
-| ---: | --- | --- | --- |
-| `0` | `REPORT_COMPLETE` | 合法 schema v1 JSON；即使 target missing、型号 mismatch、物理身份 unknown/ambiguous 或 capability 缺失 | 空 |
-| `1` | 保留 | 不使用 | 不使用 |
-| `2` | `USAGE_ERROR` | 空 | 稳定 usage 文本 |
-| `3` | `PATH_REJECTED` | 合法 schema v1 JSON，`probe_status=unknown` | 空 |
-| `4` | `OPEN_FAILED` | 合法 schema v1 JSON，`probe_status=unknown` | 空 |
-| `5` | `PROBE_INCOMPLETE` | 合法 schema v1 JSON，`probe_status=unknown` | 空 |
-| `70` | `INTERNAL_ERROR` | 空 | 稳定内部错误文本 |
+
+| exit | 名称                 | stdout                                                                                 | stderr      |
+| ---- | ------------------ | -------------------------------------------------------------------------------------- | ----------- |
+| `0`  | `REPORT_COMPLETE`  | 合法 schema v1 JSON；即使 target missing、型号 mismatch、物理身份 unknown/ambiguous 或 capability 缺失 | 空           |
+| `1`  | 保留                 | 不使用                                                                                    | 不使用         |
+| `2`  | `USAGE_ERROR`      | 空                                                                                      | 稳定 usage 文本 |
+| `3`  | `PATH_REJECTED`    | 合法 schema v1 JSON，`probe_status=unknown`                                               | 空           |
+| `4`  | `OPEN_FAILED`      | 合法 schema v1 JSON，`probe_status=unknown`                                               | 空           |
+| `5`  | `PROBE_INCOMPLETE` | 合法 schema v1 JSON，`probe_status=unknown`                                               | 空           |
+| `70` | `INTERNAL_ERROR`   | 空                                                                                      | 稳定内部错误文本    |
+
 
 `1` 保留，避免未来消费者把未定义的一般失败误判为某个 W2 阶段。合法 `probe` 调用永远不把日志混入 stdout；运行时错误全部由 JSON 的 `reason/errors` 表达。exit `0` 只表示报告完成，不表示目标模式存在或已经采集。
 
@@ -211,40 +217,44 @@ Schema v1 允许向后兼容地增加字段；已有字段的删除、改名、�
 
 ## 7. G0 决策记录（8 个 Open Questions 已关闭）
 
-| 决策 | 冻结值 |
-| --- | --- |
-| D1 报告类型 | 新建 `V4l2ProbeReport`；W1 `ProbeResult`/Doctor schema 不改 |
-| D2 允许路径 | 只限第 5.1 节三类；固定 `O_RDWR|O_NONBLOCK|O_CLOEXEC` |
-| D3 同型号无 serial | 记录 `physical_status=ambiguous`，不自动选第一个；exit 仍为 0，W3 不兼容 |
-| D4 mapping 范围 | W2 只做通用/匿名 `MappedRegion` owner；V4L2 `QUERYBUF` mapping 留给 W3 |
-| D5 cleanup 失败 | `noexcept` diagnostic sink；显式操作可返回错误；不重试 cleanup |
-| D6 EINTR | 只读 `QUERYCAP/ENUM_*` 最多重试 3 次 |
+
+| 决策                    | 冻结值                                                                |
+| --------------------- | ------------------------------------------------------------------ |
+| D1 报告类型               | 新建 `V4l2ProbeReport`；W1 `ProbeResult`/Doctor schema 不改             |
+| D2 允许路径               | 只限第 5.1 节三类；固定 `O_RDWR                                             |
+| D3 同型号无 serial        | 记录 `physical_status=ambiguous`，不自动选第一个；exit 仍为 0，W3 不兼容            |
+| D4 mapping 范围         | W2 只做通用/匿名 `MappedRegion` owner；V4L2 `QUERYBUF` mapping 留给 W3      |
+| D5 cleanup 失败         | `noexcept` diagnostic sink；显式操作可返回错误；不重试 cleanup                   |
+| D6 EINTR              | 只读 `QUERYCAP/ENUM_`* 最多重试 3 次                                      |
 | D7 target 与 streaming | `target.status` 与 `w3_compatibility` 分离；W2 没有 `streaming_verified` |
-| D8 30 fps | 原始 rational 必须精确等于 `1/30`；stepwise 只能数学证明可达，禁止浮点误差窗口 |
+| D8 30 fps             | 原始 rational 必须精确等于 `1/30`；stepwise 只能数学证明可达，禁止浮点误差窗口               |
+
 
 ## 8. Deferred 完整清单
 
 延期不是取消。每项必须在触发条件发生前完成；触发条件未发生时，不得把它写成 W2 blocker。
 
-| # | deferred 项 | 未来触发条件 |
-| ---: | --- | --- |
-| 1 | benchmark schema、p50/p95/p99、bootstrap、正式 validator | 第一次正式性能声明或 A/B benchmark 开始前 |
-| 2 | E1 collector 扩展 | 现有命令无法保存下一项必需的可复核证据时 |
-| 3 | `process_runner` 通用命令/allowlist 扩展 | 出现第二个真实固定命令消费者且当前接口不足时 |
-| 4 | inventory/closing manifest 链与全文件/插件哈希审计 | 外部发布或可复现审计开始前 |
-| 5 | 为历史小步骤补 RED/GREEN/full-ctest evidence | 外部审计明确要求逐步 TDD 证据时 |
-| 6 | 超出 W2 Gate 的覆盖率扩展 | coverage 低于 80% 或新增行为暴露测试缺口时 |
-| 7 | clang-format/clang-tidy 完整 CI 门禁 | 首次公开发布 Gate 前 |
-| 8 | 网络 offload/qdisc、磁盘吞吐和正式网络/存储基线 | record/RTSP/背压压测开始前 |
-| 9 | MPP `verified`、fixture 统一和硬件 A/B | 第一次 MPP 编码 benchmark 开始前 |
-| 10 | RGA、DMA-BUF 和 zero-copy 证据 | 下阶段选择硬件转换或 zero-copy 目标时 |
-| 11 | GStreamer graph、decode/encode、record、RTP/RTSP、fanout、watchdog、recovery | W3 稳定 frame source 交付后启动对应媒体能力时 |
-| 12 | W3 capture loop、保存帧、30 分钟/FPS/sequence/lease Gate | W2 achieved 且 W3 正式开始时 |
-| 13 | FramePool、FakeCaptureBackend、背压、线程 envelope、eventfd/cancel queue | W3 并发或多消费者合同设计时 |
-| 14 | `camcore-vcam`、VB2、kernel module、driver fault injection | 用户态失败注入不足或进入驱动阶段时 |
-| 15 | 任意字符设备 path、`dup`/shared ownership、大型通用错误框架 | 出现第二类消费者且当前最小合同经评审确认不足时 |
-| 16 | JD 矩阵、算法题、无 AI 练习、求职材料 | 按独立学习/求职计划的节点执行 |
-| 17 | 教程、agent snapshot、learn-log 的润色同步 | onboarding 或对外发布文档需要时 |
+
+| #   | deferred 项                                                             | 未来触发条件                          |
+| --- | ---------------------------------------------------------------------- | ------------------------------- |
+| 1   | benchmark schema、p50/p95/p99、bootstrap、正式 validator                    | 第一次正式性能声明或 A/B benchmark 开始前    |
+| 2   | E1 collector 扩展                                                        | 现有命令无法保存下一项必需的可复核证据时            |
+| 3   | `process_runner` 通用命令/allowlist 扩展                                     | 出现第二个真实固定命令消费者且当前接口不足时          |
+| 4   | inventory/closing manifest 链与全文件/插件哈希审计                                | 外部发布或可复现审计开始前                   |
+| 5   | 为历史小步骤补 RED/GREEN/full-ctest evidence                                  | 外部审计明确要求逐步 TDD 证据时              |
+| 6   | 超出 W2 Gate 的覆盖率扩展                                                      | coverage 低于 80% 或新增行为暴露测试缺口时    |
+| 7   | clang-format/clang-tidy 完整 CI 门禁                                       | 首次公开发布 Gate 前                   |
+| 8   | 网络 offload/qdisc、磁盘吞吐和正式网络/存储基线                                        | record/RTSP/背压压测开始前             |
+| 9   | MPP `verified`、fixture 统一和硬件 A/B                                       | 第一次 MPP 编码 benchmark 开始前        |
+| 10  | RGA、DMA-BUF 和 zero-copy 证据                                             | 下阶段选择硬件转换或 zero-copy 目标时        |
+| 11  | GStreamer graph、decode/encode、record、RTP/RTSP、fanout、watchdog、recovery | W3 稳定 frame source 交付后启动对应媒体能力时 |
+| 12  | W3 capture loop、保存帧、30 分钟/FPS/sequence/lease Gate                      | W2 achieved 且 W3 正式开始时          |
+| 13  | FramePool、FakeCaptureBackend、背压、线程 envelope、eventfd/cancel queue       | W3 并发或多消费者合同设计时                 |
+| 14  | `camcore-vcam`、VB2、kernel module、driver fault injection                | 用户态失败注入不足或进入驱动阶段时               |
+| 15  | 任意字符设备 path、`dup`/shared ownership、大型通用错误框架                            | 出现第二类消费者且当前最小合同经评审确认不足时         |
+| 16  | JD 矩阵、算法题、无 AI 练习、求职材料                                                 | 按独立学习/求职计划的节点执行                 |
+| 17  | 教程、agent snapshot、learn-log 的润色同步                                      | onboarding 或对外发布文档需要时           |
+
 
 ## 9. G0 通过检查（5 分钟 teach-back）
 

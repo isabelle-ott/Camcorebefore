@@ -1,0 +1,26 @@
+Reading tracefile /tmp/camcore-day1-20260912-src.info
+                                |Lines       |Functions  |Branches
+Filename                        |Rate     Num|Rate    Num|Rate     Num
+======================================================================
+[/home/luka/Documents/camcore/src/]
+camera_probe.cpp                |96.2%    105| 100%    11|    -      0
+cpu_probe.cpp                   |89.9%     99| 100%    10|    -      0
+doctor.cpp                      |91.7%     36| 100%     3|    -      0
+gstreamer_probe.cpp             |89.9%    129| 100%    17|    -      0
+kernel_probe.cpp                |88.9%     18| 100%     4|    -      0
+main.cpp                        | 100%     40| 100%     3|    -      0
+mapped_region.cpp               | 100%     51| 100%    13|    -      0
+mpp_probe.cpp                   |90.5%     74|87.5%     8|    -      0
+os_release.cpp                  |90.4%     73| 100%     6|    -      0
+probe_result.cpp                | 100%     12| 100%     1|    -      0
+process_runner.cpp              |77.8%    325|86.4%    22|    -      0
+unique_fd.cpp                   | 100%     54| 100%    14|    -      0
+v4l2_capture.cpp                |81.0%    389|96.9%    32|    -      0
+v4l2_capture_command.cpp        |45.9%    194|81.8%    11|    -      0
+v4l2_probe.cpp                  |96.5%    259| 100%    10|    -      0
+v4l2_probe_report.cpp           |94.0%    151| 100%    14|    -      0
+v4l2_syscalls.cpp               |82.6%     23|83.3%    12|    -      0
+v4l2_target_mode.cpp            |91.9%     99| 100%     6|    -      0
+version.cpp                     | 100%      2| 100%     1|    -      0
+======================================================================
+                          Total:|84.7%   2133|95.5%   198|    -      0

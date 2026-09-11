@@ -349,4 +349,86 @@ TEST(DoctorCliTest, InvalidArgumentsUseStderrAndReturnTwo) {
     ) << result.stderr_text;
 }
 
+TEST(ProbeCliTest, MissingDeviceUsesStderrAndReturnsTwo) {
+    const ProcessResult result = run_camcore({"probe", "--json"});
+
+    ASSERT_FALSE(result.timed_out);
+    ASSERT_FALSE(result.signaled);
+    EXPECT_EQ(result.exit_code, 2);
+    EXPECT_TRUE(result.stdout_text.empty()) << result.stdout_text;
+    EXPECT_NE(
+        result.stderr_text.find(
+            "Usage: camcore probe --device PATH --json"
+        ),
+        std::string::npos
+    ) << result.stderr_text;
+}
+
+TEST(ProbeCliTest, RejectedPathReturnsSchemaJsonAndExitThree) {
+    const ProcessResult result = run_camcore({
+        "probe",
+        "--device",
+        "/tmp/not-a-v4l2-device",
+        "--json"
+    });
+
+    ASSERT_FALSE(result.timed_out);
+    ASSERT_FALSE(result.signaled);
+    ASSERT_EQ(result.exit_code, 3) << result.stderr_text;
+    EXPECT_TRUE(result.stderr_text.empty()) << result.stderr_text;
+
+    nlohmann::json report;
+    ASSERT_NO_THROW(
+        report = nlohmann::json::parse(result.stdout_text)
+    );
+    ASSERT_TRUE(report.is_object());
+    EXPECT_EQ(report.at("schema_version").get<int>(), 1);
+    EXPECT_EQ(report.at("command").get<std::string>(), "probe");
+    EXPECT_EQ(report.at("probe_status").get<std::string>(), "unknown");
+    EXPECT_EQ(report.at("reason").get<std::string>(), "invalid_device_path");
+    ASSERT_TRUE(report.at("device").is_object());
+    EXPECT_EQ(
+        report.at("device").at("requested").get<std::string>(),
+        "/tmp/not-a-v4l2-device"
+    );
+    EXPECT_TRUE(report.at("errors").is_array());
+}
+
+TEST(ProbeCliTest, MissingDirectDeviceReturnsPathError) {
+    // Arrange/Act: the path shape is valid, but the device node is absent.
+    const ProcessResult result = run_camcore({
+        "probe",
+        "--device",
+        "/dev/video999999",
+        "--json"
+    });
+
+    // Assert: replace this placeholder with the expected exit-code assertion.
+    EXPECT_EQ(result.exit_code, 3);
+}
+
+TEST(CaptureOneCliTest, MissingDeviceReturnsJsonPathError) {
+    const ProcessResult result = run_camcore({
+        "capture-one",
+        "--device",
+        "/dev/video999999",
+        "--output",
+        "/tmp/camcore-unused-frame.mjpg",
+        "--json"
+    });
+
+    ASSERT_FALSE(result.timed_out);
+    ASSERT_FALSE(result.signaled);
+    ASSERT_EQ(result.exit_code, 3) << result.stderr_text;
+    EXPECT_TRUE(result.stderr_text.empty()) << result.stderr_text;
+
+    nlohmann::json report;
+    ASSERT_NO_THROW(report = nlohmann::json::parse(result.stdout_text));
+    EXPECT_EQ(report.at("schema_version").get<int>(), 1);
+    EXPECT_EQ(report.at("command").get<std::string>(), "capture-one");
+    EXPECT_EQ(report.at("status").get<std::string>(), "error");
+    EXPECT_EQ(report.at("error").at("code").get<std::string>(),
+              "invalid_device_path");
+}
+
 } // namespace
