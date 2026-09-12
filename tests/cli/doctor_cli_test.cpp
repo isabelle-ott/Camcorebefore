@@ -431,4 +431,49 @@ TEST(CaptureOneCliTest, MissingDeviceReturnsJsonPathError) {
               "invalid_device_path");
 }
 
+TEST(RecordH264CliTest, RejectsZeroFrameCountBeforeOpeningDevice) {
+    const ProcessResult result = run_camcore({
+        "record-h264",
+        "--device",
+        "/dev/video999999",
+        "--output",
+        "/tmp/camcore-record-invalid.mp4",
+        "--frames",
+        "0",
+        "--json"
+    });
+
+    ASSERT_FALSE(result.timed_out);
+    ASSERT_FALSE(result.signaled);
+    EXPECT_EQ(result.exit_code, 2);
+    EXPECT_TRUE(result.stdout_text.empty());
+    EXPECT_NE(result.stderr_text.find("record-h264"), std::string::npos);
+}
+
+TEST(RecordH264CliTest, MissingDeviceReturnsStructuredPathError) {
+    const ProcessResult result = run_camcore({
+        "record-h264",
+        "--device",
+        "/dev/video999999",
+        "--output",
+        "/tmp/camcore-record-missing.mp4",
+        "--frames",
+        "3",
+        "--json"
+    });
+
+    ASSERT_FALSE(result.timed_out);
+    ASSERT_FALSE(result.signaled);
+    ASSERT_EQ(result.exit_code, 3) << result.stderr_text;
+    ASSERT_TRUE(result.stderr_text.empty());
+    nlohmann::json report;
+    ASSERT_NO_THROW(report = nlohmann::json::parse(result.stdout_text));
+    EXPECT_EQ(report.at("command").get<std::string>(), "record-h264");
+    EXPECT_EQ(report.at("status").get<std::string>(), "error");
+    EXPECT_EQ(report.at("error").at("code").get<std::string>(),
+              "invalid_device_path");
+    EXPECT_EQ(report.at("stats").at("pushed_to_appsrc").get<std::size_t>(),
+              0U);
+}
+
 } // namespace

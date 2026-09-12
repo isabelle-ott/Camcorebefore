@@ -1,0 +1,30 @@
+Command:
+CAMCORE_KEEP_MEDIA_ARTIFACT=1 ./build-ninja/tests/camcore_unit_test --gtest_filter='GstreamerH264WriterTest.WritesThreeJpegFramesIntoFinalizedMp4'
+
+Exit: 0
+Result: 1/1 test passed; three JPEG frames were accepted by appsrc and the
+writer finalized the MP4 after EOS.
+Stable copied artifact: /tmp/camcore-day2-writer-three-frames.mp4
+
+Acceptance commands:
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,nb_frames,duration -of json /tmp/camcore-day2-writer-three-frames.mp4
+Exit: 0; codec_name=h264, width=1280, height=720, nb_frames=3,
+duration=0.100000.
+
+ffmpeg -v error -i /tmp/camcore-day2-writer-three-frames.mp4 -f null -
+Exit: 0; no decode errors.
+
+stat --printf='size=%s bytes\n' /tmp/camcore-day2-writer-three-frames.mp4
+size=31778 bytes
+Post-review rerun:
+CAMCORE_KEEP_MEDIA_ARTIFACT=1 ./build-ninja/tests/camcore_unit_test --gtest_filter='GstreamerH264WriterTest.WritesThreeJpegFramesIntoFinalizedMp4'
+Result: exit 0, 1/1 passed.
+Generated artifact: /tmp/camcore-day2-writer-3-three-frames.mp4
+Stable copied artifact: /tmp/camcore-day2-writer-three-frames.mp4
+ffprobe: codec_name=h264, width=1280, height=720, duration=0.100000, nb_frames=3.
+ffmpeg full decode: exit 0, no error output.
+
+Latest rerun after queue-close cancellation and EINTR wait fixes:
+Generated artifact: /tmp/camcore-day2-writer-2-three-frames.mp4
+Stable copied artifact: /tmp/camcore-day2-writer-three-frames.mp4
+Result: exit 0, 1/1 passed; ffprobe and full ffmpeg decode unchanged.

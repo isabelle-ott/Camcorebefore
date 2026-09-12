@@ -1,0 +1,6 @@
+cmake configure: exit 0 (CAMCORE_GSTREAMER_ROOT=/tmp/camcore-gst-prefix/usr)
+cmake --build build-ninja --target camcore_unit_test -j2: exit 0
+cmake --build build-ninja -j2: exit 0
+GStreamer development headers were supplied from the external temporary prefix /tmp/camcore-gst-prefix; no temporary package or path is part of the repository.
+Final source revision regression: ordinary CTest 237/237 and ASan/UBSan CTest
+237/237 passed; LSan was disabled for the sandbox ptrace limitation.

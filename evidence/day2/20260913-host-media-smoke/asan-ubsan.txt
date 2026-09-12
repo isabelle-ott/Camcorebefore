@@ -1,0 +1,10 @@
+Configure/build:
+cmake -S . -B build-asan-day2 -G Ninja -DBUILD_TESTING=ON -DCAMCORE_ENABLE_SANITIZERS=ON -DCAMCORE_GSTREAMER_ROOT=/tmp/camcore-gst-prefix/usr -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=build-ninja/_deps/nlohmann_json-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=build-ninja/_deps/googletest-src
+ASAN_OPTIONS=detect_leaks=0 cmake --build build-asan-day2 -j2: exit 0
+
+Test:
+ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build-asan-day2 --output-on-failure: exit 0
+Result after review fixes, DQBUF EAGAIN, bounded appsrc, published-output
+cleanup, and EINTR wait regressions:
+237/237 tests passed.
+Note: LeakSanitizer was disabled only because the sandbox reports ptrace incompatibility; AddressSanitizer and UndefinedBehaviorSanitizer remained enabled.

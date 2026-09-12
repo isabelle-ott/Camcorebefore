@@ -187,15 +187,25 @@ V4l2BufferQueueResult queue_v4l2_buffer(const int fd, const std::uint32_t index,
   buffer.index = index;
   buffer.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
   buffer.memory = V4L2_MEMORY_MMAP;
-  if (syscalls.ioctl_device(fd, VIDIOC_QBUF, &buffer) == -1) {
+  constexpr int maximum_attempts = 3;
+  for (int attempt = 0; attempt < maximum_attempts; ++attempt) {
+    if (syscalls.ioctl_device(fd, VIDIOC_QBUF, &buffer) == 0) {
+      return {std::nullopt};
+    }
     const int error_number = errno;
-    return {SystemError{"buffer_queue_failed", "queue_buffer", "ioctl",
-                         "fd=" + std::to_string(fd),
-                         std::string{"VIDIOC_QBUF"}, error_number,
-                         "VIDIOC_QBUF failed",
-                         ErrorContext{std::nullopt, index, std::nullopt}}};
+    if (error_number != EINTR || attempt + 1 == maximum_attempts) {
+      return {SystemError{"buffer_queue_failed", "queue_buffer", "ioctl",
+                           "fd=" + std::to_string(fd),
+                           std::string{"VIDIOC_QBUF"}, error_number,
+                           "VIDIOC_QBUF failed",
+                           ErrorContext{std::nullopt, index, std::nullopt}}};
+    }
   }
-  return {std::nullopt};
+  return {SystemError{"buffer_queue_failed", "queue_buffer", "ioctl",
+                       "fd=" + std::to_string(fd),
+                       std::string{"VIDIOC_QBUF"}, EINTR,
+                       "VIDIOC_QBUF retry limit reached",
+                       ErrorContext{std::nullopt, index, std::nullopt}}};
 }
 
 V4l2StreamOnResult stream_on_v4l2_capture(const int fd,
@@ -259,7 +269,11 @@ bool is_v4l2_buffer_index_valid(const std::uint32_t index,
 V4l2WaitResult wait_v4l2_capture(const int fd, const int timeout_ms,
                                  const V4l2Syscalls &syscalls) {
   pollfd descriptor{fd, POLLIN, 0};
-  const int result = syscalls.poll_device(&descriptor, 1, timeout_ms);
+  int result = -1;
+  do {
+    descriptor.revents = 0;
+    result = syscalls.poll_device(&descriptor, 1, timeout_ms);
+  } while (result == -1 && errno == EINTR);
   if (result == -1) {
     const int error_number = errno;
     return {V4l2WaitStatus::Error,

@@ -6,6 +6,50 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(CAMCORE_ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
+set(CAMCORE_GSTREAMER_ROOT "" CACHE PATH
+    "Optional non-system GStreamer development root")
+
+find_package(Threads REQUIRED)
+find_package(PkgConfig REQUIRED)
+
+if(CAMCORE_GSTREAMER_ROOT)
+    set(_camcore_gstreamer_pc_dir
+        "${CAMCORE_GSTREAMER_ROOT}/lib/${CMAKE_LIBRARY_ARCHITECTURE}/pkgconfig")
+    if(EXISTS "${_camcore_gstreamer_pc_dir}")
+        set(ENV{PKG_CONFIG_PATH}
+            "${_camcore_gstreamer_pc_dir}:$ENV{PKG_CONFIG_PATH}")
+    endif()
+endif()
+
+pkg_check_modules(GSTREAMER REQUIRED
+    gstreamer-1.0>=1.20
+    gstreamer-app-1.0>=1.20
+)
+
+set(_camcore_gstreamer_include_dirs ${GSTREAMER_INCLUDE_DIRS})
+set(_camcore_gstreamer_library_dirs ${GSTREAMER_LIBRARY_DIRS})
+if(CAMCORE_GSTREAMER_ROOT)
+    list(REMOVE_ITEM _camcore_gstreamer_include_dirs
+        "/usr/include/gstreamer-1.0")
+    list(APPEND _camcore_gstreamer_include_dirs
+        "${CAMCORE_GSTREAMER_ROOT}/include/gstreamer-1.0")
+    list(APPEND _camcore_gstreamer_library_dirs
+        "${CAMCORE_GSTREAMER_ROOT}/lib/${CMAKE_LIBRARY_ARCHITECTURE}")
+endif()
+
+add_library(camcore_gstreamer INTERFACE)
+target_include_directories(camcore_gstreamer SYSTEM INTERFACE
+    ${_camcore_gstreamer_include_dirs}
+)
+target_link_directories(camcore_gstreamer INTERFACE
+    ${_camcore_gstreamer_library_dirs}
+)
+target_link_libraries(camcore_gstreamer INTERFACE
+    ${GSTREAMER_LIBRARIES}
+)
+target_compile_options(camcore_gstreamer INTERFACE
+    ${GSTREAMER_CFLAGS_OTHER}
+)
 
 add_library(camcore STATIC
     src/version.cpp
@@ -26,6 +70,11 @@ add_library(camcore STATIC
     src/v4l2_probe_report.cpp
     src/v4l2_target_mode.cpp
     src/v4l2_syscalls.cpp
+    src/frame_pool.cpp
+    src/bounded_frame_queue.cpp
+    src/capture_producer.cpp
+    src/gstreamer_h264_writer.cpp
+    src/h264_record_command.cpp
 )
 
 include(FetchContent)
@@ -58,6 +107,9 @@ endif()
 target_link_libraries(camcore
     PUBLIC
         nlohmann_json::nlohmann_json
+        Threads::Threads
+    PRIVATE
+        camcore_gstreamer
 )
 
 add_executable(camcore_cli

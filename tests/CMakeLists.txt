@@ -17,6 +17,10 @@ add_executable(camcore_unit_test
     v4l2_target_mode_test.cpp
     v4l2_capture_test.cpp
     v4l2_capture_lifecycle_test.cpp
+    frame_pool_test.cpp
+    bounded_frame_queue_test.cpp
+    capture_producer_test.cpp
+    gstreamer_h264_writer_test.cpp
 )
 
 target_compile_options(camcore_unit_test
@@ -44,6 +48,7 @@ target_link_libraries(camcore_unit_test
     PRIVATE
         CamCore::camcore
         GTest::gtest_main
+        camcore_gstreamer
 )
 
 include(GoogleTest)

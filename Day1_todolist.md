@@ -62,8 +62,8 @@ CamCore 在目标板上以固定设备 `/dev/video0` 和已验证的 `MJPG 1280x
 ### 5. 集中回归与目标板验收
 
 - [x] `[辅助交付]` capture 生命周期 17/17；普通 CTest 204/204；ASan/UBSan 204/204；自有 `src/*.cpp` 行覆盖率 84.7%，核心 `v4l2_capture.cpp` 为 81.0%。
-- [ ] `[学习核心]` 在 Orange Pi 5 Plus 上由 CamCore 本身完成一次 `/dev/video0` 单帧采集，不再用 FFmpeg/GStreamer 抓帧代替。
-- [ ] `[辅助交付]` 用 `ffprobe` 或等价工具确认输出非空、可解析，记录像素格式、尺寸、时间戳/序号和实际等待耗时。
+- [x] `[学习核心]` 用户已在 Orange Pi 5 Plus 上由当前 CamCore 本身完成 `/dev/video0` 单帧采集；退出码 0，JSON 为 `status=captured`，20992 字节，1280x720 MJPG。
+- [x] `[辅助交付]` 用户用 `ffprobe` 确认输出可解析：codec `mjpeg`、1280x720、解码像素格式 `yuvj422p`；JSON 同时记录 sequence、timestamp 和约 80 ms 等待耗时。
 - [ ] `[学习核心]` 实机验证等待中停止能够退出，并确认没有遗留占用设备的进程或 fd。
 - [x] `[辅助交付]` 主机命令、退出结果、覆盖率和目标板连接状态已保存到 `evidence/day1/20260912-capture-closeout/`，并更新 [冲刺进度](docs/sprint-progress.md)。
 - [x] 保留此前约 12.9 fps 的实际吞吐风险记录；除非它导致单帧超时或阻塞 Day 2，本 Day 1 不扩展为帧率性能专项。
@@ -84,4 +84,4 @@ CamCore 在目标板上以固定设备 `/dev/video0` 和已验证的 `MJPG 1280x
 
 ## 下一小步
 
-Day 1 代码和主机验证已收口。唯一工程阻塞是当前目标板 HIL：`10.42.0.2` 网络可达，但 SSH 返回 `Permission denied (publickey,password)`；获得有效登录方式后运行当前 `capture-one`、`ffprobe` 和实机停止检查，即可决定 Day 1 最终“通过/未通过”。学习侧仍需偿还上面的 M2 迁移验收。
+Day 1 代码、主机验证和目标板真实抓帧/解析已收口；`fuser -v /dev/video0` 无输出，正常清理通过。唯一剩余工程验收是实机等待中的停止信号退出检查；学习侧仍需偿还上面的 M2 迁移验收。

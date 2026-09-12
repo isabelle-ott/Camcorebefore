@@ -1,0 +1,24 @@
+# Day 2 coverage summary (2026-09-13)
+
+Coverage build: `build-coverage-day2` with `--coverage`, local FetchContent
+sources, and the temporary GStreamer development prefix.
+
+After removing stale `.gcda` files, CTest completed 229/229 (exit 0).
+
+`lcov` (excluding tests, external dependencies and `/usr`) reported:
+
+```text
+CamCore src/ lines:       76.2% (2310/3031)
+CamCore src/ functions:   92.2% (249/270)
+Day 2 five new .cpp lines: 55.0% (out of 871 combined lines)
+```
+
+The new Day 2 implementation does not yet meet the repository's 80% source
+coverage goal.  The largest gap is the production orchestration file
+`h264_record_command.cpp` (16.4% line coverage), because no real camera node
+is available on the host and its hardware/error branches need injected tests.
+This is recorded as a test debt, not as a passing gate.
+
+The final source revision has 237/237 ordinary and 237/237 ASan/UBSan tests;
+the percentages above are intentionally labeled historical because coverage
+was collected before the last focused regression additions.

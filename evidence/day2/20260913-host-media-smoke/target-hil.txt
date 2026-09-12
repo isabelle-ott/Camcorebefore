@@ -1,0 +1,29 @@
+# Target-board HIL status (2026-09-13)
+
+Not run in this Day 2 host session.  The current host has no `/dev/video*`
+node, and the target-board `record-h264` command has not yet been executed
+with a verified native H.264 encoder.  Do not treat the Day 1 normal
+`capture-one` transcript as proof of this multi-frame Day 2 path.
+
+Connectivity recheck:
+
+```text
+command: ping -c 1 -W 1 10.42.0.2
+exit: 0
+result: 1/1 reply, 0% loss, 0.351 ms
+
+command: ssh -o BatchMode=yes -o ConnectTimeout=5 ubuntu@10.42.0.2 <read-only precheck>
+exit: 255
+result: Permission denied (publickey,password).
+```
+
+The board is reachable, but this session has no non-interactive SSH
+credential. No password was guessed and no target state was changed.
+
+Required next evidence on Orange Pi 5 Plus:
+
+1. `camcore record-h264 --device /dev/video0 --output OUT.mp4 --frames 3 --json`
+2. Repeat with 30 frames and save the JSON counters.
+3. Send SIGINT/SIGTERM while waiting; expect exit 7 / `status=stopped` and a
+   finalized, decodable partial MP4.
+4. Run `fuser -v /dev/video0` after exit and record the output.

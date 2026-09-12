@@ -3,8 +3,8 @@
 ## 当前执行入口
 
 - **执行标准已于 2026-09-11 调整：不再按原 10 天计划推进，改为三天可推流 MVP。** 原计划仅作历史参考，详见 [AGENTS.md](../AGENTS.md#当前执行标准三天可推流-mvp)。
-- 当前阶段：Day 1 采集实现与主机验证已收口；当前 `capture-one` 的目标板单帧和停止 HIL 待验收，阻塞为 SSH 认证，不是代码或网络连通性。
-- 当前优先级：采集与资源正确性 → 可回放输出/软件H.264 → 单客户端RTSP；自动恢复后置，保留安全退出和显式重启。RTSP仍受软件编码、依赖与主线进度约束。
+- 当前阶段：Day 2 主机帧池/队列/生产者/软件 H.264 文件链路已实现并通过主机回归；Day 1 等待中的停止 HIL 与 Day 2 目标板多帧录制仍待验收，不能用合成媒体测试替代。
+- 当前优先级：先在 Orange Pi 复核 `record-h264` 的真实 MJPG 输入、目标板可用编码器和 SIGINT 收尾，再进入单客户端 RTSP；自动恢复后置，保留安全退出和显式重启。
 
 ## 起点核对（2026-09-08）
 
@@ -22,13 +22,43 @@
 
 | 阶段 | 验收焦点 | 状态 | 证据/缺口 |
 | --- | --- | --- | --- |
-| Day 1 | 真实 MMAP capture、poll/eventfd 停止和单帧输出 | 进行中 | 主机生命周期 17/17、普通与 ASan/UBSan 各 204/204；自有源码行覆盖率 84.7%。目标板可 ping，但当前 SSH 认证失败，当前二进制 HIL 尚未验收 |
-| Day 2 | 固定帧池、有界队列、消费者和 H.264 文件回放 | 待验收 | 不在 Day 1 收口中提前实现 |
+| Day 1 | 真实 MMAP capture、poll/eventfd 停止和单帧输出 | 进行中 | 正常目标板单帧/ffprobe/fuser 已有证据；等待中的 SIGINT/SIGTERM、exit 7 仍待验收 |
+| Day 2 | 固定帧池、有界队列、消费者和 H.264 文件回放 | 进行中 | 最终源码普通及 ASan/UBSan CTest 各 237/237；3 帧 MP4 经 ffprobe 与 FFmpeg 完整解码；目标板多帧和停止 HIL 待验收 |
 | Day 3 | 单客户端 RTSP、播放验证、断开与停止清理 | 待验收 | 不在 Day 1 收口中提前实现 |
 
 ## 下一项任务
 
-取得目标板有效 SSH 登录方式后，用当前 CamCore `capture-one` 在 `/dev/video0` 抓取一帧，使用 `ffprobe` 验证 MJPEG，并在等待中发送 SIGINT 验证停止和资源释放。通过前 Day 1 状态保持“进行中”，不把 2026-09-09 的外部工具抓帧证据替代本次 HIL。
+在目标板先运行 `record-h264 --frames 3` 和 30 帧短录制，确认目标板实际 H.264 encoder；随后在等待中发送 SIGINT/SIGTERM，确认返回 `stopped`、退出码 7、部分 MP4 可解码，并再次检查 `/dev/video0` 无残留占用。主机合成 smoke 不能替代这组 HIL。
+
+## 2026-09-13 - Day 2 主机媒体链路实现与收口
+
+### 实现范围
+
+- 新增固定容量 `FramePool`/move-only `FrameLease`：4 个槽位，槽位容量取 V4L2 session 最大映射长度；槽位地址稳定，释放幂等。
+- 新增 `BoundedFrameQueue`：容量 3，单生产者/单消费者 FIFO；`try_push` 区分满/关闭，`wait_pop` 可被 `close()` 唤醒，`wait_pop_for` 允许媒体消费者周期检查 bus，析构排空剩余 lease。
+- 新增连续采集生产者：`poll`（等待 I/O 事件）→ `VIDIOC_DQBUF`（取回已完成缓冲区）→ 校验/复制→ `VIDIOC_QBUF`（归还驱动）→ 发布 lease；池满/队列满/非法帧分别计数，错误停止 session。
+- 新增 GStreamer 消费者：`appsrc → jpegparse → jpegdec → videoconvert → I420 caps → x264enc → h264parse → mp4mux → filesink`。appsrc 采用 `format=time`、`block=false`、`max-buffers=3`、`max-bytes=16 MiB`；writer 主动等待容量并周期检查 bus/`queue.close()`，最多 5 秒超时，避免同步 push 永久卡住；每次成功 push 后归还 lease，PTS/duration 为 30 fps 的 1/30 秒；空等时每 100 ms 检查 bus，EOS 和状态等待有超时。
+- 新增 `record-h264 --device PATH --output PATH --frames N --json` 编排：采集线程与消费者线程各一条，`eventfd`（通过文件描述符发送停止通知）连接停止请求；目标 `--frames` 定义为成功送入 appsrc 的数量；临时文件独占创建，EOS/muxer 成功后以不覆盖目标的方式提交；命令边界把标准异常转换为 JSON。
+
+### 主机验证与证据
+
+- 普通构建（最终源码）：`cmake --build build-ninja -j2` 退出 0；`ctest --test-dir build-ninja --output-on-failure` 退出 0，237/237 通过。
+- ASan/UBSan（最终源码）：`ASAN_OPTIONS=detect_leaks=0 cmake --build build-asan-day2 -j2` 与对应 CTest 均退出 0，237/237 通过；LSan 因沙箱 ptrace 限制关闭，已记录为环境限制。
+- 合成媒体 smoke：`GstreamerH264WriterTest` 5/5 通过（缺编码器清理、非法选项清理错误、appsrc 单帧容量边界、3 帧文件、提前停止 EOS）；`ffprobe` 报告 H.264、1280×720、3 帧、0.1 秒；`ffmpeg -v error ... -f null -` 退出 0，文件 31778 字节。
+- 覆盖率：清理旧 `.gcda` 后覆盖率 CTest 229/229；`lcov` 自有 `src/` 行覆盖率 76.2%（2310/3031），Day2 五个新 `.cpp` 合计 55.0%，未达到 80% 门槛，待补注入测试。
+- 依赖：主机运行时 `appsrc`/`jpegparse`/`jpegdec`/`videoconvert`/`h264parse`/`mp4mux`/`filesink`/`x264enc`/`openh264enc`/`rtph264pay` 均可发现；默认系统 pkg-config 缺开发元数据，使用仓库外 `/tmp/camcore-gst-prefix/usr` 完成编译。`gst-rtsp-server-1.0` 开发包未安装。
+- 证据目录：[evidence/day2/20260913-host-media-smoke](../evidence/day2/20260913-host-media-smoke/)；问题与修复详见仓库根目录 [Day2bugandsolution.md](../Day2bugandsolution.md)。
+- 目标板连接复核：`ping 10.42.0.2` 退出 0，但 BatchMode SSH 返回 255 / `Permission denied (publickey,password)`；因此本会话不能执行板端 `record-h264`，未猜测密码或修改目标板，原 HIL 缺口保持不变。
+
+### Day 3 交接合同
+
+- 输入 caps：`image/jpeg,width=1280,height=720,framerate=30/1`；当前 encoder factory：`x264enc`（不做自动回退）。
+- writer 模块内部在 `h264parse` 后形成已解析 H.264，再连接 `mp4mux/filesink`；当前公开 API 仍直接写 MP4。Day 3 需要在本模块内拆出 encoded-AU/sink 边界后接 RTP/RTSP，不能把现状表述为已有可直接消费的 access-unit API；当前不做 fan-out。
+- 时间戳：PTS 从成功 push 序号计算，duration 为 1/30 秒；V4L2 原始 timestamp 随 `FrameMetadata` 保留用于诊断。
+- 停止入口：消费者错误或达到目标时调用共享 `eventfd`；生产者在进入下一次 `poll` 前观察 stop fd 或 `queue.close()` 后退出；消费者可并发关闭/排空队列，随后发送 appsrc EOS、等待 bus EOS，再将 pipeline 置 NULL。生产者遇到致命采集/QBUF 错误时会在自身失败路径提前 shutdown session，主线程 join 后再做幂等收口。
+- owner：V4L2 session 拥有 fd/mmap；生产者暂时拥有 DQBUF 数据，QBUF 成功后把独立 lease 交给队列；消费者拥有 lease 直到 `gst_app_src_push_buffer` 返回；`FrameLease::data()`/`metadata()`/`size()` 视图只在 lease 活跃期间有效。正常路径在两线程 join 后 shutdown session，最后销毁 pool；生产者致命错误的提前 shutdown 例外见上一条。
+- 状态：工程实现为 `M0/unverified`（本轮按用户交付模式完成，未把绿测当作掌握证据）；用户需在进入同一核心的 Day 3 前补池/队列/owner/停止顺序的相邻变体解释与测试。目标板 HIL 尚未宣称通过。
+- 审查遗留：同步 push 无限阻塞已改为非阻塞 push 前的有界容量等待（5 秒），并在队列关闭时提前取消等待；容量超时和目标板真实下游停滞仍缺故障注入/HIL。并发错误当前按固定优先级选主错误，不代表真实发生时序。
 
 ## 交接记录
 

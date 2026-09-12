@@ -1,0 +1,15 @@
+Source: user-provided terminal output from ubuntu@ubuntu:~/camcore
+
+CamCore command result:
+{"cleanup_error":null,"command":"capture-one","device":"/dev/video0","error":null,"frame":{"buffer_index":0,"bytes":20992,"height":720,"pixel_format":"MJPG","sequence":0,"timestamp_microseconds":10468483986,"width":1280},"output":"/tmp/day1-frame.mjpg","schema_version":1,"status":"captured","wait_microseconds":80059}
+exit_code: 0
+file_size: 20992 bytes
+
+ffprobe result:
+codec_name: mjpeg
+width: 1280
+height: 720
+pix_fmt: yuvj422p
+
+fuser -v /dev/video0:
+no process reported

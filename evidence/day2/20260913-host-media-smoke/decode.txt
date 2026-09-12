@@ -1,0 +1,5 @@
+Command:
+ffmpeg -v error -i /tmp/camcore-day2-writer-three-frames.mp4 -f null -
+
+Exit: 0
+stderr: empty (complete decode succeeded)

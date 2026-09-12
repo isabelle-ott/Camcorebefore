@@ -1,0 +1,39 @@
+# Day 2 dependency precheck (2026-09-13, Asia/Shanghai)
+
+The host runtime has the plugins, but the default system pkg-config path does
+not contain the development metadata.  The build therefore uses the temporary
+development prefix `/tmp/camcore-gst-prefix/usr`; this path is outside the
+repository and is not a project dependency to commit.
+
+```text
+$ pkg-config --modversion gstreamer-1.0 gstreamer-app-1.0
+exit: 1
+Package gstreamer-1.0 was not found in the pkg-config search path.
+No package 'gstreamer-1.0' found
+
+$ PKG_CONFIG_PATH=/tmp/camcore-gst-prefix/usr/lib/x86_64-linux-gnu/pkgconfig \
+  pkg-config --modversion gstreamer-1.0 gstreamer-app-1.0
+exit: 0
+1.20.3
+1.20.1
+
+$ pkg-config --modversion gstreamer-rtsp-server-1.0
+exit: 1
+No package 'gstreamer-rtsp-server-1.0' found
+
+$ gst-inspect-1.0 appsrc jpegparse jpegdec videoconvert h264parse mp4mux filesink
+exit: 0
+
+$ gst-inspect-1.0 x264enc
+exit: 0
+
+$ gst-inspect-1.0 openh264enc
+exit: 0
+
+$ gst-inspect-1.0 rtph264pay
+exit: 0
+```
+
+Interpretation: the Day 2 host writer is buildable and uses `x264enc`; the
+Day 3 RTSP-server development dependency and target-board encoder remain
+unverified.

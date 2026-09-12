@@ -301,6 +301,19 @@ TEST(V4l2CaptureTest, QueueBufferPreservesFailureWithoutClosingFd) {
   EXPECT_EQ(fake.close_calls, 0);
 }
 
+TEST(V4l2CaptureTest, QueueBufferRetriesInterruptedIoctl) {
+  FakeV4l2Syscalls fake;
+  fake.ioctl_outcomes = {{-1, EINTR}, {0, 0}};
+
+  const auto result = camcore::detail::queue_v4l2_buffer(7, 2U, fake.table());
+
+  EXPECT_FALSE(result.error.has_value());
+  EXPECT_EQ(fake.ioctl_calls, 2);
+  ASSERT_EQ(fake.qbuffer_requests.size(), 1U);
+  EXPECT_EQ(fake.qbuffer_requests.front().index, 2U);
+  EXPECT_EQ(fake.close_calls, 0);
+}
+
 TEST(V4l2CaptureTest, StartsCaptureStream) {
   FakeV4l2Syscalls fake;
   const auto result = camcore::detail::stream_on_v4l2_capture(7, fake.table());
@@ -400,6 +413,21 @@ TEST(V4l2CaptureTest, WaitReadyDoesNotDequeueOrReleaseResources) {
   EXPECT_EQ(result.status, camcore::detail::V4l2WaitStatus::Ready);
   EXPECT_FALSE(result.error.has_value());
   EXPECT_EQ(fake.poll_calls, 1);
+  EXPECT_EQ(fake.ioctl_calls, 0);
+  EXPECT_EQ(fake.close_calls, 0);
+  EXPECT_EQ(fake.munmap_calls, 0);
+}
+
+TEST(V4l2CaptureTest, WaitRetriesInterruptedPoll) {
+  FakeV4l2Syscalls fake;
+  fake.poll_outcomes = {{-1, EINTR, {}}, {1, 0, {POLLIN}}};
+
+  const auto result =
+      camcore::detail::wait_v4l2_capture(7, 100, fake.table());
+
+  EXPECT_EQ(result.status, camcore::detail::V4l2WaitStatus::Ready);
+  EXPECT_FALSE(result.error.has_value());
+  EXPECT_EQ(fake.poll_calls, 2);
   EXPECT_EQ(fake.ioctl_calls, 0);
   EXPECT_EQ(fake.close_calls, 0);
   EXPECT_EQ(fake.munmap_calls, 0);

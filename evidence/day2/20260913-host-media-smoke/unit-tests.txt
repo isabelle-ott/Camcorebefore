@@ -1,0 +1,12 @@
+Focused command:
+CAMCORE_KEEP_MEDIA_ARTIFACT=1 ./build-ninja/tests/camcore_unit_test --gtest_filter='GstreamerH264WriterTest.*'
+
+Result: exit 0, 5 tests passed (missing encoder cleanup, invalid-options cleanup
+error, appsrc size bound, three-frame MP4, and partial-stop EOS finalization).
+Stable copied artifact: /tmp/camcore-day2-writer-three-frames.mp4
+
+Post-review focused smoke (exclusive temp reservation/no-replace commit): exit 0,
+1/1 passed; the output was copied to the stable artifact path above.
+
+Full ordinary CTest after review and EINTR wait fixes:
+`ctest --test-dir build-ninja --output-on-failure`, exit 0, 237/237 passed.
