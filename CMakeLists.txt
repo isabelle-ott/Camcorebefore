@@ -52,29 +52,29 @@ target_compile_options(camcore_gstreamer INTERFACE
 )
 
 add_library(camcore STATIC
+    src/capture/capture_producer.cpp
+    src/capture/v4l2_capture.cpp
+    src/capture/v4l2_probe.cpp
+    src/capture/v4l2_syscalls.cpp
+    src/capture/v4l2_target_mode.cpp
+    src/cli/h264_record_command.cpp
+    src/cli/v4l2_capture_command.cpp
+    src/cli/v4l2_probe_report.cpp
+    src/doctor/camera_probe.cpp
+    src/doctor/cpu_probe.cpp
+    src/doctor/doctor.cpp
+    src/doctor/gstreamer_probe.cpp
+    src/doctor/kernel_probe.cpp
+    src/doctor/mpp_probe.cpp
+    src/doctor/os_release.cpp
+    src/doctor/probe_result.cpp
+    src/frame/bounded_frame_queue.cpp
+    src/frame/frame_pool.cpp
+    src/media/gstreamer_h264_writer.cpp
+    src/platform/mapped_region.cpp
+    src/platform/process_runner.cpp
+    src/platform/unique_fd.cpp
     src/version.cpp
-    src/doctor.cpp
-    src/probe_result.cpp
-    src/os_release.cpp
-    src/kernel_probe.cpp
-    src/cpu_probe.cpp
-    src/camera_probe.cpp
-    src/process_runner.cpp
-    src/gstreamer_probe.cpp
-    src/mpp_probe.cpp
-    src/unique_fd.cpp
-    src/mapped_region.cpp
-    src/v4l2_probe.cpp
-    src/v4l2_capture.cpp
-    src/v4l2_capture_command.cpp
-    src/v4l2_probe_report.cpp
-    src/v4l2_target_mode.cpp
-    src/v4l2_syscalls.cpp
-    src/frame_pool.cpp
-    src/bounded_frame_queue.cpp
-    src/capture_producer.cpp
-    src/gstreamer_h264_writer.cpp
-    src/h264_record_command.cpp
 )
 
 include(FetchContent)
@@ -113,13 +113,17 @@ target_link_libraries(camcore
 )
 
 add_executable(camcore_cli
-    src/main.cpp
+    src/cli/main.cpp
 )
 
 target_include_directories(camcore
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+
+target_include_directories(camcore_cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 set_target_properties(camcore_cli
     PROPERTIES

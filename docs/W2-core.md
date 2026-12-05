@@ -522,9 +522,9 @@ G0 冻结合同
 
 **G1 通过标准**：单元测试证明每个 fd 只有一个 owner，失败路径不泄漏。
 
-实现与 API 合同见 [`src/unique_fd.hpp`](../src/unique_fd.hpp) 和
+实现与 API 合同见 [`src/platform/unique_fd.hpp`](../src/platform/unique_fd.hpp) 和
 [`docs/w2/unique-fd.md`](w2/unique-fd.md)；主机单元测试见
-[`tests/unique_fd_test.cpp`](../tests/unique_fd_test.cpp)。warning-clean 全量 CTest
+[`tests/platform/unique_fd_test.cpp`](../tests/platform/unique_fd_test.cpp)。warning-clean 全量 CTest
 以及关闭 LeakSanitizer 后的 ASan/UBSan `UniqueFdTest` 均通过；fd cleanup 由真实
 fd 断言和注入 close/sink 计数证明，不以 LeakSanitizer 代替。
 `UniqueFd` 的 gcov/lcov 结果为 96.0% 行覆盖率（48/50）和 92.3% 函数覆盖率

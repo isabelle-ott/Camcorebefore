@@ -1,6 +1,6 @@
 # 三天 MVP：Day 1 未完成清单
 
-> 核对日期：2026-09-12；任务分类：`[学习核心，交付模式]` + `[辅助交付]`。用户已明确要求直接完成 Day 1 剩余实现；AI 代写部分记为 `mastery=unverified`。事实来源：[冲刺进度](docs/sprint-progress.md)、[V4L2 capture 接口](src/v4l2_capture.hpp)、[实现](src/v4l2_capture.cpp)和[生命周期单测](tests/v4l2_capture_lifecycle_test.cpp)。
+> 核对日期：2026-09-12；任务分类：`[学习核心，交付模式]` + `[辅助交付]`。用户已明确要求直接完成 Day 1 剩余实现；AI 代写部分记为 `mastery=unverified`。事实来源：[冲刺进度](docs/sprint-progress.md)、[V4L2 capture 接口](src/capture/v4l2_capture.hpp)、[实现](src/capture/v4l2_capture.cpp)和[生命周期单测](tests/capture/v4l2_capture_lifecycle_test.cpp)。
 
 ## Day 1 完成定义
 

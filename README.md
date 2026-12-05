@@ -3,6 +3,19 @@
 CamCore is a C++17 project for building and validating a bounded Linux camera
 capture and multimedia runtime.
 
+## 源码阅读入口
+
+| 目录 | 职责 |
+| --- | --- |
+| [src/cli](src/cli/) | 从 `main.cpp` 找到命令入口。`h264_record_command.cpp` 串起一次录像的采集、编码和停止。 |
+| [src/capture](src/capture/) | 探测摄像头、管理 V4L2 缓冲区。采集生产者把有效帧复制到帧池，归还驱动缓冲区，再将帧交给队列。 |
+| [src/frame](src/frame/) | 固定大小的帧池和有界队列。这里定义一帧的存储如何借出、在线程间移交和归还。 |
+| [src/media](src/media/) | 消费队列里的 JPEG 帧，通过 GStreamer 编码 H.264 并完成 MP4 封装。 |
+| [src/platform](src/platform/) | Linux 文件描述符、内存映射和子进程等基础资源。 |
+| [src/doctor](src/doctor/) | 汇总系统、摄像头和媒体环境的探测结果，生成 `doctor --json` 报告。 |
+
+读录像链路可从 [录像命令](src/cli/h264_record_command.cpp) 进入，沿 [采集生产者](src/capture/capture_producer.cpp) → [帧队列](src/frame/bounded_frame_queue.hpp) → [H.264 写入器](src/media/gstreamer_h264_writer.cpp) 跟踪一帧。[tests/](tests/) 按相同模块放置测试，对外接口集中在 [include/camcore/](include/camcore/)。
+
 ## Build And Test
 
 The first configuration downloads GoogleTest through CMake `FetchContent`.

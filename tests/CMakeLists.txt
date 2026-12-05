@@ -1,27 +1,29 @@
 add_executable(camcore_unit_test
+    capture/capture_producer_test.cpp
+    capture/v4l2_capture_lifecycle_test.cpp
+    capture/v4l2_capture_test.cpp
+    capture/v4l2_device_test.cpp
+    capture/v4l2_enumeration_test.cpp
+    capture/v4l2_syscalls_test.cpp
+    capture/v4l2_target_mode_test.cpp
+    cli/v4l2_probe_report_test.cpp
+    doctor/camera_probe_test.cpp
+    doctor/cpu_probe_test.cpp
+    doctor/doctor_test.cpp
+    doctor/gstreamer_probe_test.cpp
+    doctor/kernel_probe_test.cpp
+    doctor/mpp_probe_test.cpp
+    doctor/os_release_test.cpp
+    frame/bounded_frame_queue_test.cpp
+    frame/frame_pool_test.cpp
+    media/gstreamer_h264_writer_test.cpp
+    platform/mapped_region_test.cpp
+    platform/process_runner_test.cpp
+    platform/unique_fd_test.cpp
     version_test.cpp
-    doctor_test.cpp
-    os_release_test.cpp
-    kernel_probe_test.cpp
-    cpu_probe_test.cpp
-    camera_probe_test.cpp
-    process_runner_test.cpp
-    gstreamer_probe_test.cpp
-    mpp_probe_test.cpp
-    unique_fd_test.cpp
-    mapped_region_test.cpp
-    v4l2_syscalls_test.cpp
-    v4l2_device_test.cpp
-    v4l2_enumeration_test.cpp
-    v4l2_probe_report_test.cpp
-    v4l2_target_mode_test.cpp
-    v4l2_capture_test.cpp
-    v4l2_capture_lifecycle_test.cpp
-    frame_pool_test.cpp
-    bounded_frame_queue_test.cpp
-    capture_producer_test.cpp
-    gstreamer_h264_writer_test.cpp
 )
+
+target_include_directories(camcore_unit_test PRIVATE ${PROJECT_SOURCE_DIR}/src)
 
 target_compile_options(camcore_unit_test
     PUBLIC
