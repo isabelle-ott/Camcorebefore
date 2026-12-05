@@ -1,20 +1,38 @@
 # CamCore 三天 MVP 冲刺进度（含历史记录）
 
+本文档主要记录三天推流冲刺的实际进度、验证证据、阻塞和学习债务，供接手者判断下一项需要验收的工作。
+
 ## 当前执行入口
 
-- **执行标准已于 2026-09-11 调整：不再按原 10 天计划推进，改为三天可推流 MVP。** 原计划仅作历史参考，详见 [AGENTS.md](../AGENTS.md#当前执行标准三天可推流-mvp)。
+- **执行标准已于 2026-09-11 调整：不再按原 10 天计划推进，改为三天可推流 MVP。** 原计划仅作历史参考，详见 [协作指南](guides/repository-guidelines.md#当前执行标准三天可推流-mvp)。
 - 当前阶段：Day 2 主机帧池/队列/生产者/软件 H.264 文件链路已实现并通过主机回归；Day 1 等待中的停止 HIL 与 Day 2 目标板多帧录制仍待验收，不能用合成媒体测试替代。
 - 当前优先级：先在 Orange Pi 复核 `record-h264` 的真实 MJPG 输入、目标板可用编码器和 SIGINT 收尾，再进入单客户端 RTSP；自动恢复后置，保留安全退出和显式重启。
 
+## 2026-12-06 - 板端 Day 3 单客户端直播延迟观测
+
+测量对象为 Orange Pi 上 `~/CamCore/projects/day3-rtsp/build-day3-target/camcore` 提供的 RTSP 直播。用户用约 120 fps 的录像同时拍下真实秒表和 Windows 播放画面中的秒表，逐帧读取同一画面内的两个时间。原视频位于 Windows 的 `D:\camcore_recored\analysis_delay.mp4`。
+
+| 读数一（秒） | 读数二（秒） | 两读数绝对差（毫秒） |
+| ---: | ---: | ---: |
+| 31.00 | 30.60 | 400 |
+| 31.08 | 31.49 | 410 |
+| 38.58 | 38.99 | 410 |
+| 39.07 | 39.48 | 410 |
+| 33.53 | 33.94 | 410 |
+
+表中保留原始抄录顺序。第一组较大的读数在左，其余四组在右，因此按绝对差估算端到端显示延迟。五组均值为 **408 ms**，中位数为 **410 ms**，范围为 **400–410 ms**。秒表读数的最小单位为 10 ms。
+
+用户此前在直播时多次观察到 **26.x fps**，本次五组读数只用于估算延迟。实际显示帧率的定量复测、与 30 fps 目标的差距及延迟原因排查均留待后续处理，本阶段先推进板端功能验收。
+
 ## 2026-12-05 - 源码按职责归类
 
-在基于 `4afb421` 的 `codex/source-layout` 分支整理了源码和对应测试。[README 源码阅读入口](../README.md#源码阅读入口) 列出各目录职责和录像调用顺序。GCC 13.3 使用项目默认告警选项构建成功，`ctest --test-dir build/layout --output-on-failure` 通过 237/237，E1 的 Python 测试通过 15/15。下一步是目标板短录像验收。
+在基于 `4afb421` 的 `codex/source-layout` 分支整理了源码和对应测试。[README 源码阅读入口](README.md#源码阅读入口) 列出各目录职责和录像调用顺序。GCC 13.3 使用项目默认告警选项构建成功，`ctest --test-dir build/layout --output-on-failure` 通过 237/237，E1 的 Python 测试通过 15/15。下一步是目标板短录像验收。
 
 ## 起点核对（2026-09-08）
 
 | 内容 | 已知事实与证据范围 |
 | --- | --- |
-| 工程 | 已有[CMake配置](../CMakeLists.txt)、[构建说明](../README.md)和GoogleTest/CTest；本轮复核执行了增量构建与CTest，结果为100/100通过 |
+| 工程 | 已有[CMake配置](../CMakeLists.txt)、[构建说明](README.md)和GoogleTest/CTest；本轮复核执行了增量构建与CTest，结果为100/100通过 |
 | 现有实现 | doctor CLI、UniqueFd、MappedRegion及部分V4L2 open/QUERYCAP；完整probe/capture/录像/RTSP尚待闭合与验证 |
 | 历史硬件记录 | [W1-short gate](../evidence/w1/closeout/20260803T201704Z_d8db0d5ae9c2/gate.md)：UVC smoke通过；OpenH264为unknown/cmInitParaError，MPP为unknown；不能当作本轮实机结果 |
 | 测试信息 | 当前 `build-ninja` 增量构建无待编译项；CTest 100/100通过；这不等于新增 probe、capture 或核心代码覆盖率已验收 |
@@ -51,7 +69,7 @@
 - 合成媒体 smoke：`GstreamerH264WriterTest` 5/5 通过（缺编码器清理、非法选项清理错误、appsrc 单帧容量边界、3 帧文件、提前停止 EOS）；`ffprobe` 报告 H.264、1280×720、3 帧、0.1 秒；`ffmpeg -v error ... -f null -` 退出 0，文件 31778 字节。
 - 覆盖率：清理旧 `.gcda` 后覆盖率 CTest 229/229；`lcov` 自有 `src/` 行覆盖率 76.2%（2310/3031），Day2 五个新 `.cpp` 合计 55.0%，未达到 80% 门槛，待补注入测试。
 - 依赖：主机运行时 `appsrc`/`jpegparse`/`jpegdec`/`videoconvert`/`h264parse`/`mp4mux`/`filesink`/`x264enc`/`openh264enc`/`rtph264pay` 均可发现；默认系统 pkg-config 缺开发元数据，使用仓库外 `/tmp/camcore-gst-prefix/usr` 完成编译。`gst-rtsp-server-1.0` 开发包未安装。
-- 证据目录：[evidence/day2/20260913-host-media-smoke](../evidence/day2/20260913-host-media-smoke/)；问题与修复详见仓库根目录 [Day2bugandsolution.md](../Day2bugandsolution.md)。
+- 证据目录：[evidence/day2/20260913-host-media-smoke](../evidence/day2/20260913-host-media-smoke/)；问题与修复详见[Day 2 问题与修复](sprint/day2-issues.md)。
 - 目标板连接复核：`ping 10.42.0.2` 退出 0，但 BatchMode SSH 返回 255 / `Permission denied (publickey,password)`；因此本会话不能执行板端 `record-h264`，未猜测密码或修改目标板，原 HIL 缺口保持不变。
 
 ### Day 3 交接合同
@@ -111,7 +129,7 @@
 - 回归：普通构建与 `ctest --test-dir build-ninja --output-on-failure` 为148/148通过；`git diff --check`通过。ASan/UBSan独立构建在 `ASAN_OPTIONS=detect_leaks=0` 下148/148通过，关闭LSan是因为沙箱ptrace不兼容。
 - 覆盖率：全仓自有`src/`行覆盖率89.3%（1206/1350），函数94.0%（126/134）；Day 1资源/V4L2核心行覆盖率94.4%（440/466），函数91.8%（45/49）。
 - 媒体主机验证：固定30帧、1280x720@30输入经 `x264enc ! h264parse ! mp4mux` 成功；`ffprobe`读取H.264、1秒、30帧，完整解码退出0。主机缺少 `gstreamer-rtsp-server-1.0` 与 `rtspclientsink`。
-- 所有权：复核[fd、mapping和V4L2 node层次](W2-core.md#43-fdmapping-和-v4l2-node-的层次)：`UniqueFd`只拥有一次open得到的进程fd，`MappedRegion`独立拥有address/length；close/munmap都不拥有或删除物理USB设备。
+- 所有权：复核[fd、mapping和V4L2 node层次](archive/w2/W2-core.md#43-fdmapping-和-v4l2-node-的层次)：`UniqueFd`只拥有一次open得到的进程fd，`MappedRegion`独立拥有address/length；close/munmap都不拥有或删除物理USB设备。
 - 证据：[Day 1 closeout summary](../evidence/day1/20260909-closeout/summary.md)。
 - 阻塞：目标板 `10.42.0.2` 不可达；`enx00e04c1c5d20` 为unavailable、carrier off，ping 2/2丢失，SSH无响应。因此真实节点/权限/身份/MJPG目标模式、板端x264输出和RTSP依赖均保持待验收，Day 1不能标为“通过”。
 - 下一步：恢复开发板连接后补上述HIL；`camcore probe --device PATH --json`和完整CLI/identity输出属于Day 2。

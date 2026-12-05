@@ -28,6 +28,8 @@ related:
 
 # W2-core：资源安全与 V4L2 能力探测
 
+本文档主要描述旧 W2 计划的资源所有权与摄像头能力探测合同，包括交付范围、失败处理和验收条件。
+
 > [!abstract] 一句话结论
 > W2-core 只闭合一条可交付的主链：CamCore 能安全拥有和释放 fd/mmap，能在真实目标板上只读地探测 V4L2 能力、格式、尺寸、帧率和设备身份，并输出可复核 JSON。它不实现 W3 的 streaming capture，也不因 MPP、GStreamer graph、性能或驱动旁线延期。
 
@@ -146,19 +148,19 @@ camcore probe --device /dev/v4l/by-id/... --json
 
 - `--device` 必须出现且只能出现一次。
 - 传入值作为一个 argv/path 使用，不经过 shell，不拼接 shell command。
-- 允许的 path 仅为 `/dev/videoN`、`/dev/v4l/by-id/<component>` 和 `/dev/v4l/by-path/<component>`；完整规则以 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md) 为准。
+- 允许的 path 仅为 `/dev/videoN`、`/dev/v4l/by-id/<component>` 和 `/dev/v4l/by-path/<component>`；完整规则以 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md) 为准。
 - path 的存在、可读性和可打开性分别报告；不能把“路径不存在”写成“设备不支持”。
 - CLI 只读取设备，不改变 streaming state，不执行 `STREAMON`。
 
 ### 3.2 输出合同（冻结索引）
 
-现有 `camcore doctor --json` 的六 probe 合同保持不变。W2 使用独立的 `V4l2ProbeReport`，不把 V4L2 细节塞进 W1 的 `ProbeResult`；规范 schema v1 以 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md) 为准。
+现有 `camcore doctor --json` 的六 probe 合同保持不变。W2 使用独立的 `V4l2ProbeReport`，不把 V4L2 细节塞进 W1 的 `ProbeResult`；规范 schema v1 以 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md) 为准。
 
-实现必须遵守 G0 冻结的 schema v1；完整规范、嵌套 `formats` 形状和失败输出示例只维护在 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md)。运行时 JSON 可以包含真实的本地 path/identity，公开 evidence 必须另行脱敏；`probe_status` 与 `target` 永远分离。
+实现必须遵守 G0 冻结的 schema v1；完整规范、嵌套 `formats` 形状和失败输出示例只维护在 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md)。运行时 JSON 可以包含真实的本地 path/identity，公开 evidence 必须另行脱敏；`probe_status` 与 `target` 永远分离。
 
 ### 3.3 stdout、stderr 和退出码
 
-退出码和流的规范值已在 G0 冻结；实现不得沿用“可选部分 JSON”或把运行时诊断混入 stdout。完整表见 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md)。
+退出码和流的规范值已在 G0 冻结；实现不得沿用“可选部分 JSON”或把运行时诊断混入 stdout。完整表见 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md)。
 
 ---
 
@@ -508,11 +510,11 @@ G0 冻结合同
 ### G0：Scope freeze（先做）
 
 - [x] 创建 `feat/w2-core` 并记录 W1 基线 commit；不修改 W1 已通过模块。
-- [x] 冻结 JSON schema、退出码、path policy、identity confidence 和错误对象形式；规范来源为 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md)。
+- [x] 冻结 JSON schema、退出码、path policy、identity confidence 和错误对象形式；规范来源为 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md)。
 - [x] 写出所有 deferred 项的完整列表，并给每项一个未来触发条件。
 - [x] 明确 W2 不调用 `STREAMON`，不实现 W3 capture loop。
 
-**G0 通过标准**：任何人能在 5 分钟内说出 W2-core 做什么、不做什么、如何判定完成。已由 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md) 的 teach-back 清单固定。
+**G0 通过标准**：任何人能在 5 分钟内说出 W2-core 做什么、不做什么、如何判定完成。已由 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md) 的 teach-back 清单固定。
 
 ### G1：UniqueFd
 
@@ -522,9 +524,9 @@ G0 冻结合同
 
 **G1 通过标准**：单元测试证明每个 fd 只有一个 owner，失败路径不泄漏。
 
-实现与 API 合同见 [`src/platform/unique_fd.hpp`](../src/platform/unique_fd.hpp) 和
-[`docs/w2/unique-fd.md`](w2/unique-fd.md)；主机单元测试见
-[`tests/platform/unique_fd_test.cpp`](../tests/platform/unique_fd_test.cpp)。warning-clean 全量 CTest
+实现与 API 合同见 [`src/platform/unique_fd.hpp`](../../../src/platform/unique_fd.hpp) 和
+[`docs/reference/unique-fd.md`](../../reference/unique-fd.md)；主机单元测试见
+[`tests/platform/unique_fd_test.cpp`](../../../tests/platform/unique_fd_test.cpp)。warning-clean 全量 CTest
 以及关闭 LeakSanitizer 后的 ASan/UBSan `UniqueFdTest` 均通过；fd cleanup 由真实
 fd 断言和注入 close/sink 计数证明，不以 LeakSanitizer 代替。
 `UniqueFd` 的 gcov/lcov 结果为 96.0% 行覆盖率（48/50）和 92.3% 函数覆盖率
@@ -721,7 +723,7 @@ MPP、GStreamer encoder、benchmark、驱动和完整 capture loop 不属于上�
 
 ## 11. G0 决策索引
 
-以下问题已在 G0 关闭，规范值和理由见 [`docs/w2/g0-scope-freeze.md`](w2/g0-scope-freeze.md)：
+以下问题已在 G0 关闭，规范值和理由见 [`docs/archive/w2/g0-scope-freeze.md`](g0-scope-freeze.md)：
 
 1. D1：新建 `V4l2ProbeReport`，不改 Doctor 的 `ProbeResult`。
 2. D2：路径只限 `/dev/videoN`、`/dev/v4l/by-id/<component>`、`/dev/v4l/by-path/<component>`。

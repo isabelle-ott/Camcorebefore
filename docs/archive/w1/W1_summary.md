@@ -1,33 +1,33 @@
 ---
-
-## title: W1_summary
-
+title: W1_summary
 date: 2026-08-04
 tags:
-
-- camcore
-- w1
-- cpp
-- tdd
-- linux
+  - camcore
+  - w1
+  - cpp
+  - tdd
+  - linux
 aliases:
-- CamCore W1 总结
+  - CamCore W1 总结
 document_status: complete
 w1_short_status: achieved
 original_w1_status: not-achieved
 related:
-- "[[CamCore项目方案]]"
-- "[[未来4个月_CamCore核心学习与执行路线]]"
+  - "[[CamCore项目方案]]"
+  - "[[未来4个月_CamCore核心学习与执行路线]]"
+---
 
 # W1_summary：CamCore 简化版 W1 全方位总结
+
+本文档主要复盘简化版 W1 的诊断工具、环境与输入基线，结合源码、测试和验收证据说明该阶段完成了哪些工作。
 
 > [!abstract] 一句话结论
 > W1 没有实现 CamCore 自己的 V4L2 采集器；它建立的是一个可信起点：冻结范围，识别目标运行环境和摄像头，固定输入合同，用 Doctor、测试和外部 smoke 留下可复核证据。最终结论是 **W1-short achieved，Original W1 not-achieved（已重新收敛范围），可以进入 W2**。
 
-本文以当前仓库、`docs/W1-resonable-short.md`、W1 closeout evidence 和 [[CamCore项目方案]] 为准。源码行号对应 2026-08-04 的仓库状态；代码变化后应以函数名和测试名重新定位。
+本文以当前仓库、`docs/archive/w1/W1-resonable-short.md`、W1 closeout evidence 和 [[CamCore项目方案]] 为准。源码行号对应 2026-08-04 的仓库状态；代码变化后应以函数名和测试名重新定位。
 
 > [!note] 文档身份
-> 本文是 W1 closeout 之后按学习需求编写的复盘，不是新的 E0/E1/E2 Gate，也不替代 `docs/W1-resonable-short.md` 或 closeout evidence。它不会把 Original W1 改写成 achieved。
+> 本文是 W1 closeout 之后按学习需求编写的复盘，不是新的 E0/E1/E2 Gate，也不替代 `docs/archive/w1/W1-resonable-short.md` 或 closeout evidence。它不会把 Original W1 改写成 achieved。
 
 ## 0. [L1-L3] 掌握等级与阅读方法
 
@@ -131,7 +131,7 @@ Next phase: W2
 
 `gate.md` 的 `Deferred` 行只摘要列出完整 collector、benchmark schema 和 MPP
 verification，不是 Original W1 所有延期项的完整清单。完整范围以
-`docs/W1-resonable-short.md` 第 6 节为准；这是 closeout 文档完整度上的限制，不是设备、UVC 或进入 W2 的阻塞项。
+`docs/archive/w1/W1-resonable-short.md` 第 6 节为准；这是 closeout 文档完整度上的限制，不是设备、UVC 或进入 W2 的阻塞项。
 
 ### 1.4 W1 没有做什么
 
@@ -1805,7 +1805,7 @@ status="${PIPESTATUS[0]}"
 7. C++ 单元测试大量覆盖纯 decision，但真实 sysfs、真实文件超限/stream error 和更多系统调用失败组合仍需 integration/HIL。
 8. W1-short 未完成 C++ 全项目 coverage 报告、clang-tidy/clang-format 完整 Gate 和长期稳定性。
 9. 当前仓库没有提交 canonical fixture 二进制；复现者必须取回或重新生成，并核对已提交 SHA-256。
-10. `gate.md` 的 Deferred 行不是 Original W1 延期项的完整枚举；完整列表仍以 `docs/W1-resonable-short.md` 为准。
+10. `gate.md` 的 Deferred 行不是 Original W1 延期项的完整枚举；完整列表仍以 `docs/archive/w1/W1-resonable-short.md` 为准。
 11. Camera 当前用 driver + VID/PID 验证型号类别；两台相同无 serial 设备同时存在时，仍缺少唯一物理设备选择策略。
 
 ### 9.3 [L1] 进入 W2 前的交接清单
@@ -1817,7 +1817,7 @@ status="${PIPESTATUS[0]}"
 - 当前代码可构建，64 个 C++ 测试和 15 个 Python 测试通过。
 - ASan/UBSan closeout evidence 通过。
 - MPP 和 OpenH264 的 unknown/限制已在 closeout 中记录。
-- `gate.md` 未枚举全部 Original W1 延期项；复核时必须同时查看 `docs/W1-resonable-short.md` 的完整清单。
+- `gate.md` 未枚举全部 Original W1 延期项；复核时必须同时查看 `docs/archive/w1/W1-resonable-short.md` 的完整清单。
 - W2 先写 `UniqueFd` 失败测试，再写实现。
 - `UniqueFd` 需证明 invalid fd、close once、move transfer、copy disabled、错误 unwind。
 - `MappedRegion` 必须建立在清楚的 fd/length/`MAP_FAILED` 所有权合同上。
@@ -1861,10 +1861,10 @@ status="${PIPESTATUS[0]}"
 
 - 上位方案：[[CamCore项目方案]]
 - 四个月路线：[[未来4个月_CamCore核心学习与执行路线]]
-- 简化范围：`docs/W1-resonable-short.md`
-- W2-core 执行合同：`docs/W2-core.md`
-- Doctor 合同：`docs/doctor_contract.md`
-- 原始 W1 学习指南：`docs/agent_snapshots/W1.md`
+- 简化范围：`docs/archive/w1/W1-resonable-short.md`
+- W2-core 执行合同：`docs/archive/w2/W2-core.md`
+- Doctor 合同：`docs/reference/doctor_contract.md`
+- 原始 W1 学习指南：`docs/archive/w1/W1.md`
 - CMake/Ninja/TDD：`docs/learn_log/2026-07-23-1.md`
 - Sanitizer：`docs/learn_log/2026-07-24-1.md`
 - CLI/JSON：`docs/learn_log/2026-07-24-2.md`

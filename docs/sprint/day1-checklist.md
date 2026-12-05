@@ -1,6 +1,8 @@
 # 三天 MVP：Day 1 未完成清单
 
-> 核对日期：2026-09-12；任务分类：`[学习核心，交付模式]` + `[辅助交付]`。用户已明确要求直接完成 Day 1 剩余实现；AI 代写部分记为 `mastery=unverified`。事实来源：[冲刺进度](docs/sprint-progress.md)、[V4L2 capture 接口](src/capture/v4l2_capture.hpp)、[实现](src/capture/v4l2_capture.cpp)和[生命周期单测](tests/capture/v4l2_capture_lifecycle_test.cpp)。
+本文档主要列出第一天从打开摄像头、读取单帧到停止采集和释放资源的任务，以及主机测试和开发板验收各自需要的证据。
+
+> 核对日期：2026-09-12；任务分类：`[学习核心，交付模式]` + `[辅助交付]`。用户已明确要求直接完成 Day 1 剩余实现；AI 代写部分记为 `mastery=unverified`。事实来源：[冲刺进度](../sprint-progress.md)、[V4L2 capture 接口](../../src/capture/v4l2_capture.hpp)、[实现](../../src/capture/v4l2_capture.cpp)和[生命周期单测](../../tests/capture/v4l2_capture_lifecycle_test.cpp)。
 
 ## Day 1 完成定义
 
@@ -65,7 +67,7 @@ CamCore 在目标板上以固定设备 `/dev/video0` 和已验证的 `MJPG 1280x
 - [x] `[学习核心]` 用户已在 Orange Pi 5 Plus 上由当前 CamCore 本身完成 `/dev/video0` 单帧采集；退出码 0，JSON 为 `status=captured`，20992 字节，1280x720 MJPG。
 - [x] `[辅助交付]` 用户用 `ffprobe` 确认输出可解析：codec `mjpeg`、1280x720、解码像素格式 `yuvj422p`；JSON 同时记录 sequence、timestamp 和约 80 ms 等待耗时。
 - [ ] `[学习核心]` 实机验证等待中停止能够退出，并确认没有遗留占用设备的进程或 fd。
-- [x] `[辅助交付]` 主机命令、退出结果、覆盖率和目标板连接状态已保存到 `evidence/day1/20260912-capture-closeout/`，并更新 [冲刺进度](docs/sprint-progress.md)。
+- [x] `[辅助交付]` 主机命令、退出结果、覆盖率和目标板连接状态已保存到 `evidence/day1/20260912-capture-closeout/`，并更新 [冲刺进度](../sprint-progress.md)。
 - [x] 保留此前约 12.9 fps 的实际吞吐风险记录；除非它导致单帧超时或阻塞 Day 2，本 Day 1 不扩展为帧率性能专项。
 
 ## 学习验收（独立于工程状态）

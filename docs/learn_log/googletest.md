@@ -1,5 +1,7 @@
 ## GoogleTest的使用
 
+本文档主要说明 GoogleTest 中 EXPECT 和 ASSERT 断言失败后的区别，并列出布尔判断、值比较和异常检查的常用写法。
+
 #### 断言assertion：当断言执行失败时，GoogleTest会打印输出相关信息
 
 - EXPECT_：EXPECT_生成非致命失败

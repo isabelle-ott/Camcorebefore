@@ -1,5 +1,7 @@
 # W2-core G0：Scope freeze
 
+本文档主要记录旧 W2 启动时确定的探测输出字段、设备路径规则、退出码和错误清理约定。
+
 状态：`achieved`（只冻结合同；尚未实现 W2）
 冻结日期：2026-08-08
 规范版本：`W2-G0-1`
@@ -13,7 +15,7 @@
 | 分支           | `feat/w2-core`                                      |
 | W1 基线 commit | `c64c0d2d2f5d43d675a8b93f0b929a826e9a5d08`          |
 | 基线状态         | 非 clean；分支创建前已经存在未提交改动                              |
-| G0 允许修改      | 本 G0 文档和 `docs/W2-core.md` 的链接/状态文字                 |
+| G0 允许修改      | 本 G0 文档和 `docs/archive/w2/W2-core.md` 的链接/状态文字                 |
 | G0 禁止修改      | `src/`、`include/`、`tests/`、W1 evidence、W1 collector |
 
 
@@ -22,7 +24,7 @@
 - `src/camera_probe.cpp`
 - `src/main.cpp`
 - `src/os_release.hpp`
-- 未跟踪的 W1 复盘/学习文档，以及本来就存在的 `docs/W2-core.md`
+- 未跟踪的 W1 复盘/学习文档，以及本来就存在的 `docs/archive/w2/W2-core.md`
 
 这些改动不是 G0 的产物，不得回退、覆盖或伪装成 clean。后续 G1-G4 可以在同一分支实现新 W2 文件；若必须修改 `main.cpp`，只能做 `probe` 路由的最小增量，并用 Doctor CLI 回归证明 W1 合同未变。
 

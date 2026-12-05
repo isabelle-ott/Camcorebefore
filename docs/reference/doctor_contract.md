@@ -1,5 +1,7 @@
 # Doctor JSON Contract
 
+本文档主要定义 CamCore 诊断命令输出的 JSON 字段，并说明各探测项的状态、证据和复查条件。
+
 `camcore doctor --json` returns a versioned JSON document. Schema version `1`
 contains `schema_version`, `camcore_version`, and a `probes` object. The required
 probe names are `os`, `kernel`, `cpu`, `camera`, `gstreamer`, and `mpp`.

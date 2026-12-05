@@ -1,5 +1,7 @@
 # UniqueFd API
 
+本文档主要说明 UniqueFd 如何接管、转移和释放一个 Linux 文件描述符，以及重置或析构时如何记录关闭失败。
+
 `camcore::detail::UniqueFd` is the W2 move-only owner for one POSIX file
 descriptor. Constructing it with a non-negative descriptor transfers ownership
 to the object; it does not call `dup()` and does not create shared ownership.

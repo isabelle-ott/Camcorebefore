@@ -45,7 +45,7 @@ The command output is saved in [host-media.txt](host-media.txt).
 ## Ownership model
 
 The ownership diagram is maintained in
-[`docs/W2-core.md`](../../../docs/W2-core.md#43-fdmapping-和-v4l2-node-的层次).
+[`docs/archive/w2/W2-core.md`](../../../docs/archive/w2/W2-core.md#43-fdmapping-和-v4l2-node-的层次).
 `UniqueFd` owns only the process fd returned by `open`; `MappedRegion` owns an
 independent address/length pair and calls `munmap` once. Neither owner owns or
 deletes the physical USB camera or `/dev/videoN` node.
