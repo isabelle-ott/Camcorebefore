@@ -25,7 +25,7 @@ camcore::detail::V4l2FrameIntervalObservation target_interval() {
   };
 }
 
-} // namespace
+} // 匿名命名空间
 TEST(V4l2TargetModeTest, MatchesExactDiscreteMjpeg1280x720At30Fps) {
   const camcore::detail::V4l2FrameSizeObservation size{
       camcore::detail::V4l2FrameSizeKind::Discrete,

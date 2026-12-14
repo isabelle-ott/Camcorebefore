@@ -7,8 +7,8 @@
 
 namespace camcore::detail {
 
-    // collector 从系统边界取得的一次 CPU 元数据快照。
-    // decision/parser 只消费这些值，不直接访问 /proc、syscall 或设备树。
+    // 采集函数从系统读取的处理器信息快照。
+    // 判断和解析函数只使用快照中的值，不读取 /proc 或设备树，也不直接发起系统调用。
     struct CpuObservation final {
         const bool success;
         const std::string cpuinfo;

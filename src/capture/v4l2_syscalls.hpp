@@ -40,4 +40,4 @@ struct V4l2Syscalls final {
 
 [[nodiscard]] const V4l2Syscalls &system_v4l2_syscalls() noexcept;
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -8,13 +8,13 @@ BoundedFrameQueue::BoundedFrameQueue(const std::size_t capacity)
     : slots_(capacity) {}
 
 BoundedFrameQueue::~BoundedFrameQueue() noexcept {
-  // Contract: all producers/consumers (and therefore all waiters) must be
-  // joined before the queue is destroyed.  Notifying from a destructor would
-  // race with destruction of the condition variable itself.
+  // 销毁队列前，必须先用 join 等待所有生产者和消费者线程退出，
+  // 确保没有线程仍在等待。若在析构函数中才唤醒线程，
+  // 线程恢复执行时，条件变量可能已被销毁。
   std::lock_guard<std::mutex> lock{mutex_};
   closed_ = true;
-  // Resetting the optionals while holding the mutex returns every queued
-  // lease exactly once.  The vector itself is then destroyed normally.
+  // 持锁清空每个槽位，确保队列中的每份租约只归还一次。
+  // 随后槽位数组会自动析构。
   for (auto& slot : slots_) {
     slot.reset();
   }
@@ -95,4 +95,4 @@ std::size_t BoundedFrameQueue::size() const noexcept {
   return size_;
 }
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

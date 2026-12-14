@@ -21,7 +21,7 @@ camcore::detail::OsReleaseReadResult fail_to_read_os_release() {
     };
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(OsReleaseCollectorTest, ParsesSuccessfulRead) {
     const auto result = camcore::detail::collect_os_probe(read_valid_os_release);

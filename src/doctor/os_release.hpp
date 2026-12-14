@@ -25,4 +25,4 @@ namespace camcore::detail {
 
     [[nodiscard]] ProbeResult collect_os_probe();
   
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

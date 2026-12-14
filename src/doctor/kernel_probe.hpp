@@ -19,7 +19,7 @@ namespace camcore::detail {
         const KernelObservation& observation //表示只读引用，不复制对象，也不修改输入
     );//纯判断函数不读取真实系统
 
-    [[nodiscard]] ProbeResult collect_kernel_probe(UnameReader reader);//（测试入口）可以测试的collector,调用传入的reader,得到kernelObservation,交给decide，最后返回result
+    [[nodiscard]] ProbeResult collect_kernel_probe(UnameReader reader);// 测试入口：调用传入的读取函数，将内核信息交给判断函数并返回结果。
     [[nodiscard]] ProbeResult collect_kernel_probe();//（真实入口）读取机器文件
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -118,9 +118,9 @@ TEST(CaptureProducerTest, RetriesTransientEagainFromNonblockingDqbuf) {
   std::array<std::uint8_t, 8> first{};
   std::array<std::uint8_t, 8> second{1U, 2U, 3U, 4U, 5U, 6U, 0U, 0U};
   FakeV4l2Syscalls fake;
-  // Initialization consumes seven successful ioctl outcomes.  The first
-  // producer DQBUF then reports EAGAIN; a second ready poll/DQBUF succeeds and
-  // its buffer is returned with QBUF.
+  // 模拟初始化阶段的七次 ioctl（设备控制调用）全部成功。
+  // 生产者首次取帧时收到 EAGAIN（暂不可用），再次等待设备就绪后取帧成功，
+  // 最后通过 QBUF 将缓冲区归还驱动。
   fake.ioctl_outcomes = {
       {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0},
       {0, 0}, {0, 0}, {-1, EAGAIN}, {0, 0}, {0, 0},
@@ -240,7 +240,7 @@ TEST(CaptureProducerTest, RequeuesMalformedFrameAndCountsInvalidDrop) {
   ASSERT_FALSE(initialized.error.has_value());
   ASSERT_TRUE(initialized.session.has_value());
   fake.poll_outcomes = {{1, 0, {POLLIN, 0}}, {1, 0, {0, POLLIN}}};
-  // A zero-byte DQBUF is malformed but must be returned to the driver.
+  // 即使 DQBUF 取到的是零字节异常帧，也必须把缓冲区归还驱动。
   configure_one_frame(fake, 1U, 0U, 11U);
 
   camcore::detail::FramePool pool{1U, 8U};
@@ -288,4 +288,4 @@ TEST(CaptureProducerTest, QbufFailureStopsSessionAndReturnsStructuredError) {
             camcore::detail::FrameQueuePopStatus::Closed);
 }
 
-}  // namespace
+}  // 匿名命名空间

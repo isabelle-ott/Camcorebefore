@@ -18,7 +18,7 @@ CommandSpec echo_spec() {
             1024U};
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(ProcessRunnerTest, RejectsAnEmptyArgv) {
     const CommandSpec spec{{}, std::chrono::milliseconds{500}, 128U};

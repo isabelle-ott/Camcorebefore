@@ -9,7 +9,7 @@ namespace {
     [[nodiscard]] camcore::detail::KernelObservation read_uname_from_system() {
         struct utsname buffer{};
 
-        // 直接调用 libc 的 uname syscall 接口，不启动 shell 或外部 uname 命令。
+        // 直接通过 libc 调用 uname 获取系统信息，无需启动命令解释器或外部 uname 命令。
         if (::uname(&buffer) != 0) {
             // errno 是线程局部错误信息，必须在其他可能改写它的调用之前保存。
             const int error_number{errno};
@@ -24,7 +24,7 @@ namespace {
         };
     }
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -57,7 +57,7 @@ namespace camcore::detail {
     }
 
     ProbeResult collect_kernel_probe(const UnameReader reader) {
-        // 测试传入 fake reader；生产入口传入真实的 uname reader。
+        // 测试时传入模拟读取函数，实际运行时调用 uname 读取系统信息。
         return decide_kernel_probe(reader());
     }
 
@@ -65,4 +65,4 @@ namespace camcore::detail {
         return collect_kernel_probe(read_uname_from_system);
     }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

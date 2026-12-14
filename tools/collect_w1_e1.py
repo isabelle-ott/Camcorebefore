@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect one W1/E1 run and publish a redacted manifest."""
+"""收集一次 W1/E1 运行记录，并发布脱敏后的清单。"""
 
 from __future__ import annotations
 

@@ -14,7 +14,7 @@ struct GstreamerObservation final {
     const std::vector<std::string> available_elements;
     const bool dependency_missing;
     const bool timed_out;
-    // Distinct from a missing dependency: the runner stopped at its byte cap.
+    // 命令输出达到字节上限时单独标记，避免误判为缺少依赖。
     const bool output_limit_exceeded = false;
 };
 
@@ -30,8 +30,8 @@ using GstreamerCommandRunner = ProcessRunner;
 
 [[nodiscard]] ProbeResult collect_gstreamer_probe();
 
-// Exposed so tests and diagnostics can verify the exact fixed argv contract.
+// 公开固定的命令参数列表，供测试和诊断逐项核对。
 [[nodiscard]] CommandSpec gstreamer_version_command();
 [[nodiscard]] CommandSpec gstreamer_elements_command();
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -43,7 +43,7 @@ camcore::detail::CpuObservation fail_to_read_cpu() {
     return {false, {}, {}, {}, EIO};
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(CpuProbeTest, VerifiesArmCpuOnRk3588) {
     constexpr std::string_view cpuinfo =

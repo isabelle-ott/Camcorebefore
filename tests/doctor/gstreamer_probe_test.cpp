@@ -66,7 +66,7 @@ CommandResult mixed_inventory_runner(const CommandSpec& spec) {
     };
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(GstreamerProbeDecisionTest, VerifiesVersionAndAllRequiredElements) {
     const auto result = camcore::detail::decide_gstreamer_probe(

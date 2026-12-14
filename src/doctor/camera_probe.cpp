@@ -134,7 +134,7 @@ read_camera_inventory_from_system() {
     return evidence;
 }
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 //===============================================================
@@ -154,7 +154,7 @@ UsbIdentityObservation select_nearest_complete_usb_identity(
 
     return {"", "", ""};
 }
-//=============================注意bug==============================
+// =============================注意此处可能有问题==============================
 ProbeResult decide_camera_probe(
     const CameraInventoryObservation& observation,
     const CameraTarget& target
@@ -201,8 +201,8 @@ ProbeResult decide_camera_probe(
         }
     }
 
-    // A matching display name is only a hint; report it separately from a
-    // node whose USB identity is absent but whose name is unrelated.
+    // 显示名称匹配只能作为线索。缺少 USB 身份信息时，
+    // 将名称匹配和名称无关的节点分开报告。
     if (has_name_only_match) {
         return {
             ProbeStatus::unknown,
@@ -245,6 +245,6 @@ ProbeResult collect_camera_probe(const CameraTarget& target) {
     return collect_camera_probe(target, read_camera_inventory_from_system);
 }
 
-//这里两个参数的是用于测试时候的，reader是可替换的数据
+// 这两个参数便于测试时替换数据读取函数。
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -14,9 +14,9 @@ struct MppObservation final {
     const bool sample_succeeded;
     const bool fixture_available;
     const std::string sample_output_hash;
-    // Kept separate so a timeout is not mistaken for a normal sample failure.
+    // 单独记录超时，避免将其误判为示例程序的一般错误。
     const bool timed_out = false;
-    // Kept separate so the runner's byte cap is visible to the decision.
+    // 单独标记输出超限，供判断函数识别。
     const bool output_limit_exceeded = false;
 };
 
@@ -41,7 +41,7 @@ using MppAvailabilityReader = MppAvailabilityObservation (*)();
 [[nodiscard]] ProbeResult collect_mpp_probe(MppCommandRunner runner);
 [[nodiscard]] ProbeResult collect_mpp_probe();
 
-// Exposed so tests can assert that the sample command remains fixed.
+// 公开示例程序的命令，便于测试核对其内容是否保持不变。
 [[nodiscard]] CommandSpec mpp_sample_command();
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

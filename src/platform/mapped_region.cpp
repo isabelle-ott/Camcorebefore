@@ -15,7 +15,7 @@ int default_unmap(void *const address, const std::size_t length) noexcept {
 
 void ignore_cleanup_failure(void *, std::size_t, int) noexcept {}
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -93,4 +93,4 @@ MappedRegion &MappedRegion::operator=(MappedRegion &&other) noexcept {
   return *this;
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -443,4 +443,4 @@ void expect_ioctl_name(const Error &error, const char *const expected) {
     ADD_FAILURE() << "SystemError must expose a dedicated ioctl field";
   }
 }
-} // namespace
+} // 匿名命名空间

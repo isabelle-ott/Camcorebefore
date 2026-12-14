@@ -52,7 +52,7 @@ void record_cleanup_failure(void *const address, const std::size_t length,
   reported_error_number = error_number;
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(MappedRegionTest, DefaultRegionIsInvalid) {
   const camcore::detail::MappedRegion region{};
@@ -144,12 +144,12 @@ TEST(MappedRegionTest, MoveAssignmentReleasesDestinationFirst) {
     EXPECT_EQ(destination.data(), &source_sentinel);
     EXPECT_EQ(destination.size(), 4096U);
 
-    // assignment 先释放 destination 的旧资源
+    // 赋值时先释放目标对象的旧资源。
     EXPECT_EQ(unmap_call_count, 1);
     EXPECT_EQ(unmapped_address, &destination_sentinel);
   }
 
-  // 离开作用域时再释放 source 原来的资源
+  // 离开作用域时再释放源对象转交的资源。
   EXPECT_EQ(unmap_call_count, 2);
 }
 
@@ -235,11 +235,11 @@ TEST(MappedRegionTest, MoveAssignmentTransfersCleanupFailureSink) {
       EXPECT_EQ(destination.size(), 4096U);
     }
 
-    // move assignment 先释放 destination 的旧资源，
-    // 作用域结束时释放 source 转移来的资源。
+    // 移动赋值时先释放目标对象的旧资源，
+    // 作用域结束时再释放源对象转交的资源。
     EXPECT_EQ(unmap_call_count, 2);
 
-    // source 的 failure sink 必须跟着资源一起转移。
+    // 源对象的清理失败回调必须随资源一起转移。
     EXPECT_EQ(cleanup_failure_count, 1);
     EXPECT_EQ(reported_failure_address, &source_sentinel);
     EXPECT_EQ(reported_failure_length, 4096U);

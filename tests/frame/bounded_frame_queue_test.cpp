@@ -161,4 +161,4 @@ TEST(BoundedFrameQueueTest, ZeroCapacityQueueIsAlwaysFullUntilClosed) {
   EXPECT_EQ(queue.try_pop().status, FrameQueuePopStatus::Closed);
 }
 
-}  // namespace
+}  // 匿名命名空间

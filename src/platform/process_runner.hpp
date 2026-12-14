@@ -13,16 +13,16 @@ enum class ProcessOutcome {
     exited,
     // 命令不合法、未在允许列表内，或 fork/exec 等启动步骤失败。
     launch_failed,
-    // 子进程超过 CommandSpec::timeout，runner 已终止并回收该子进程。
+    // 子进程运行时间超过 CommandSpec::timeout，执行器已将其终止并回收。
     timed_out,
-    // 标准输出或标准错误达到 CommandSpec::output_limit，runner 已停止子进程。
+    // 标准输出或标准错误达到 CommandSpec::output_limit，执行器已停止子进程。
     output_limit_exceeded
 };
 
 // 描述一次受控执行所需的固定命令参数。
 struct CommandSpec final {
-    // 以 argv 形式传递的程序路径及参数，不经过 shell 解析。
-    // 首个元素是可执行文件；整组参数必须命中 runner 的内部允许列表。
+    // 以 argv 数组传递程序路径和参数，不经过命令解释器解析。
+    // 首个元素是可执行文件，整组参数必须与执行器内部的允许列表匹配。
     const std::vector<std::string> argv;
     // 允许子进程运行的最长时间。负数会被拒绝；零表示立即到期。
     const std::chrono::milliseconds timeout;
@@ -44,14 +44,14 @@ struct CommandResult final {
 };
 
 // 可注入的命令执行函数类型，供探测逻辑在生产环境或测试环境中使用。
-// 这里CommadResult作为函数指针的返回值类型，commandspec作为参数，只读引用
+// 函数指针以 CommandSpec 的只读引用为参数，返回 CommandResult。
 using ProcessRunner = CommandResult (*)(const CommandSpec&);
 
 // 执行一条位于内部固定允许列表中的命令，并捕获 stdout 与 stderr。
-// spec.argv 不能为空，且不支持通过 shell 解释参数；失败原因通过 CommandResult 返回。
+// spec.argv 不能为空，参数不经过命令解释器解析。失败原因由 CommandResult 返回。
 [[nodiscard]] CommandResult run_command(const CommandSpec& spec);
 
 // 与 run_command 行为完全相同，仅为调用方提供更偏向“执行”语义的别名。
 [[nodiscard]] CommandResult execute_command(const CommandSpec& spec);
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

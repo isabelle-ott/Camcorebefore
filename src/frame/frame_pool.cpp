@@ -20,7 +20,7 @@ struct FrameSlot final {
   bool in_use{false};
 };
 
-}  // namespace
+}  // 匿名命名空间
 
 struct FramePoolState final {
   explicit FramePoolState(const std::size_t slot_count,
@@ -53,7 +53,7 @@ FrameSlot* slot_for(const std::shared_ptr<FramePoolState>& state,
   return state->slots[index].get();
 }
 
-}  // namespace
+}  // 匿名命名空间
 
 FrameLease::FrameLease(std::shared_ptr<FramePoolState> state,
                        const std::size_t slot_index) noexcept
@@ -119,9 +119,9 @@ bool FrameLease::copy_from(const void* const source,
     return false;
   }
 
-  // A lease is the sole owner of its slot.  The pool mutex is still taken so
-  // diagnostic calls such as available_count() cannot observe a half-written
-  // metadata/size pair while a producer copies a frame.
+  // 每份租约独占一个槽位。生产者复制帧时仍需锁住帧池，
+  // 防止 available_count() 等诊断函数在写入过程中
+  // 读到尚未同步更新的帧信息和数据长度。
   std::lock_guard<std::mutex> lock{state_->mutex};
   if (!active_ || !slot->in_use) {
     return false;
@@ -217,4 +217,4 @@ std::size_t FramePool::in_use_count() const noexcept {
   return in_use;
 }
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

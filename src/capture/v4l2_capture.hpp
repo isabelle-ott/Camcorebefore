@@ -244,4 +244,4 @@ struct V4l2FrameCaptureResult final {
 capture_one_v4l2_frame(V4l2CaptureSession &session, int timeout_ms,
                        std::optional<int> stop_fd);
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

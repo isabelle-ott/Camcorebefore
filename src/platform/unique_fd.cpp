@@ -12,7 +12,7 @@ int default_close(const int fd) noexcept {
 
 void ignore_cleanup_failure(const int, const int) noexcept {}
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -97,4 +97,4 @@ std::optional<int> UniqueFd::close_owned_fd() noexcept {
     return std::nullopt;
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

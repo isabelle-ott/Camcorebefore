@@ -4,18 +4,18 @@
 
 namespace camcore::detail {
 
-// Move-only owner for one POSIX file descriptor. Construction takes ownership;
-// destruction attempts cleanup exactly once and never throws.
+// 独占一个 POSIX 文件描述符，只能移动。构造时接管描述符，
+// 析构时只尝试关闭一次，且不抛出异常。
 class UniqueFd {
 public:
     using CloseFunction = int (*)(int) noexcept;
     using CleanupFailureSink = void (*)(int fd, int error_number) noexcept;
 
-    // Creates an invalid owner whose get() value is -1.
+    // 创建不持有文件描述符的对象，此时 get() 返回 -1。
     UniqueFd() noexcept;
-    // Takes ownership of fd without duplicating it. Negative values are invalid.
+    // 直接接管文件描述符 fd，无需复制。负值表示描述符无效。
     explicit UniqueFd(int fd) noexcept;
-    // Injection seam for deterministic cleanup and failure-path tests.
+    // 可传入自定义关闭函数和错误回调，便于稳定地测试清理和失败路径。
     UniqueFd(
         int fd,
         CloseFunction close_function,
@@ -29,15 +29,15 @@ public:
     UniqueFd(UniqueFd&& other) noexcept;
     UniqueFd& operator=(UniqueFd&& other) noexcept;
 
-    // Returns the observed descriptor without transferring ownership.
+    // 只读取文件描述符，所有权仍归当前对象。
     [[nodiscard]] int get() const noexcept;
     [[nodiscard]] bool valid() const noexcept;
 
-    // Transfers ownership to the caller without closing the descriptor.
+    // 将所有权交给调用方，保留描述符的打开状态。
     [[nodiscard]] int release() noexcept;
-    // Closes the current descriptor once, then takes ownership of new_fd.
+    // 关闭当前描述符一次，再接管 new_fd。
     void reset(int new_fd = -1) noexcept;
-    // Explicit cleanup path that reports close errno while still dropping ownership.
+    // 显式关闭描述符。即使 close 失败也放弃所有权，并返回系统错误号。
     [[nodiscard]] std::optional<int> close_with_error() noexcept;
 
 private:
@@ -48,4 +48,4 @@ private:
     CleanupFailureSink failure_sink_{nullptr};
 };
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

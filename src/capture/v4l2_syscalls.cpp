@@ -58,7 +58,7 @@ ssize_t linux_write(const int fd, const void *const data,
   return ::write(fd, data, size);
 }
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -71,4 +71,4 @@ const V4l2Syscalls &system_v4l2_syscalls() noexcept {
   return syscalls;
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

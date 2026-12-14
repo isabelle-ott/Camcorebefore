@@ -59,7 +59,7 @@ std::string_view probe_status_name(const ProbeStatus status) noexcept {
     return "unknown";
 }
 
-} // namespace detail
+} // 命名空间 detail
 
 
 std::string doctor_report_json() {
@@ -85,4 +85,4 @@ std::string doctor_report_json() {
 
     return report.dump();
     }
-} // namespace camcore
+} // 命名空间 camcore

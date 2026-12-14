@@ -26,8 +26,8 @@ struct H264WriterOptions final {
   std::uint32_t framerate_denominator{1U};
   std::size_t appsrc_max_buffers{3U};
   std::size_t appsrc_max_bytes{16U * 1024U * 1024U};
-  // Zero means drain until queue closure; otherwise stop after exactly this
-  // many successful GST_FLOW_OK pushes.
+  // 设为 0 时，一直读到队列关闭且排空。
+  // 否则，推送返回 GST_FLOW_OK 的次数达到指定值时停止。
   std::size_t target_frames{0U};
   std::chrono::milliseconds state_timeout{5000};
   std::chrono::milliseconds push_timeout{5000};
@@ -41,16 +41,15 @@ struct H264WriterResult final {
   std::optional<SystemError> cleanup_error{};
 };
 
-using MediaStopRequest =
-    std::function<std::optional<SystemError>()>;
+using MediaStopRequest = std::function<std::optional<SystemError>()>;
 
-// Consumes move-only leases until the queue is closed and drained. Each lease
-// is copied into a new GstBuffer; appsrc takes that buffer, while the lease is
-// returned to FramePool after push returns. The consumer thread owns all
-// GStreamer objects created by this call.
+// 依次处理只能移动的帧租约，直到队列关闭且排空。
+// 将每份租约中的帧数据复制到新的 GstBuffer，再交给 appsrc 接管。
+// 推送调用返回后，将租约归还给 FramePool。
+// 本次调用创建的所有 GStreamer 对象均由消费者线程持有。
 [[nodiscard]] H264WriterResult write_h264_mp4(
     BoundedFrameQueue& queue,
     const H264WriterOptions& options,
     MediaStopRequest request_stop = {});
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

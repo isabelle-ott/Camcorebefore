@@ -502,4 +502,4 @@ TEST(V4l2CaptureLifecycleTest,
             1);
 }
 
-} // namespace
+} // 匿名命名空间

@@ -19,4 +19,4 @@ namespace camcore {
 [[nodiscard]] std::string_view version() noexcept;
 
 // 结束 camcore 命名空间。
-} // namespace camcore
+} // 命名空间 camcore

@@ -6,4 +6,4 @@ std::string_view version() noexcept {
     return "0.2.0";
 }
 
-} // namespace camcore
+} // 命名空间 camcore

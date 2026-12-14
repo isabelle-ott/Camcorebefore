@@ -45,8 +45,8 @@ void record_sequence_gap(const std::uint32_t sequence,
                          std::size_t& gaps) noexcept {
   if (previous.has_value()) {
     const std::uint32_t delta = sequence - *previous;
-    // Unsigned subtraction naturally handles a single 32-bit sequence wrap;
-    // a backwards jump larger than half the range is treated as a reset.
+    // 无符号减法能正确处理 32 位帧序号从最大值回到 0 的情况。
+    // 若无符号差值不小于序号范围的一半，则视为序号重置，不统计丢帧。
     if (delta > 1U && delta < 0x80000000U) {
       gaps += static_cast<std::size_t>(delta - 1U);
     }
@@ -54,7 +54,7 @@ void record_sequence_gap(const std::uint32_t sequence,
   previous = sequence;
 }
 
-}  // namespace
+}  // 匿名命名空间
 
 CaptureProducerResult run_capture_producer(
     V4l2CaptureSession& session, FramePool& frame_pool,
@@ -77,10 +77,10 @@ CaptureProducerResult run_capture_producer(
 
   std::optional<std::uint32_t> previous_sequence;
   while (stats.enqueued < options.target_enqueued_frames) {
-    // Queue closure is a secondary cancellation channel.  It guarantees the
-    // producer exits within one poll timeout even if the eventfd notification
-    // itself cannot be written, and avoids entering poll when the consumer has
-    // already terminated.
+    // 关闭队列也能通知生产者停止采集。
+    // 即使无法向 eventfd（事件通知描述符）写入停止信号，
+    // 生产者也能在一次 poll（等待设备就绪）的超时时间内退出。
+    // 若消费者已经退出，生产者会直接跳过等待。
     if (queue.closed()) {
       return finish(CaptureProducerStatus::Stopped, stats, queue);
     }
@@ -109,9 +109,9 @@ CaptureProducerResult run_capture_producer(
     const auto dequeued = dqbuf_v4l2_buffer(session.fd(), session.syscalls());
     if (dequeued.error.has_value()) {
       const std::optional<int>& error_number = dequeued.error->error_number;
-      // The device fd is intentionally O_NONBLOCK.  Readiness can be stale by
-      // the time DQBUF runs, and signals can interrupt the ioctl; neither case
-      // transfers a driver buffer to us, so return to poll without cleanup.
+      // 设备以 O_NONBLOCK（非阻塞模式）打开。执行 DQBUF（取出缓冲区）时，
+      // 设备可能已不再就绪，ioctl（设备控制调用）也可能被信号中断。
+      // 这两种情况都没有取得缓冲区，直接回到 poll 等待即可。
       if (error_number.has_value() &&
           (*error_number == EAGAIN || *error_number == EWOULDBLOCK ||
            *error_number == EINTR)) {
@@ -152,8 +152,8 @@ CaptureProducerResult run_capture_producer(
       if (requeued.error.has_value()) {
         return fail(stats, session, queue, *requeued.error);
       }
-      // A malformed frame is discarded, but it does not terminate an
-      // otherwise healthy stream; this mirrors the Day 1 single-frame path.
+      // 沿用第一天的单帧采集逻辑：丢弃格式异常的帧，
+      // 只要采集流仍然正常，就继续采集。
       continue;
     }
 
@@ -191,8 +191,8 @@ CaptureProducerResult run_capture_producer(
                              "frame did not fit its fixed pool slot"));
     }
 
-    // The driver buffer remains borrowed until QBUF succeeds.  Only then can
-    // the independent pool lease become visible to the consumer.
+    // 在 QBUF（归还缓冲区）成功前，生产者仍借用驱动缓冲区。
+    // 归还成功后，才能把帧池中独立的帧租约交给消费者。
     const auto requeued =
         queue_v4l2_buffer(session.fd(), buffer.index, session.syscalls());
     if (requeued.error.has_value()) {
@@ -218,4 +218,4 @@ CaptureProducerResult run_capture_producer(
   return finish(CaptureProducerStatus::TargetReached, stats, queue);
 }
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

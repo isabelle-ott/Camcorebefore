@@ -28,7 +28,7 @@ CommandResult successful_mpp_runner(const CommandSpec& spec) {
     return {ProcessOutcome::launch_failed, -1, {}, "unexpected argv"};
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(MppProbeDecisionTest, VerifiesCurrentSuccessfulFixtureRun) {
     const auto result = camcore::detail::decide_mpp_probe(

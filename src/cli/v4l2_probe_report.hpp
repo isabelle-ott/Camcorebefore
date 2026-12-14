@@ -21,4 +21,4 @@ struct V4l2ProbeCliResult final {
     const V4l2Syscalls& syscalls
 );
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

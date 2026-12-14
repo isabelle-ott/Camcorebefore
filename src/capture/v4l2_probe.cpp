@@ -41,7 +41,7 @@ std::string fourcc_to_string(const std::uint32_t value) {
   return result;
 }
 
-} // namespace
+} // 匿名命名空间
 
 std::optional<SystemError>
 validate_direct_v4l2_device_path(const std::string_view device_path) {
@@ -60,8 +60,8 @@ validate_direct_v4l2_device_path(const std::string_view device_path) {
             "path",
             "validate_path",
             std::string{device_path},
-            std::nullopt, // ioctl
-            std::nullopt, // error_number
+            std::nullopt, // 未执行设备控制请求
+            std::nullopt, // 无系统错误号
             "Invalid V4L2 device path",
             ErrorContext{},
         };
@@ -80,8 +80,8 @@ validate_direct_v4l2_device_path(const std::string_view device_path) {
             "path",
             "validate_path",
             std::string{device_path},
-            std::nullopt, // ioctl
-            std::nullopt, // error_number
+            std::nullopt, // 未执行设备控制请求
+            std::nullopt, // 无系统错误号
             "V4L2 device path must end with a numeric index",
             ErrorContext{},
         };
@@ -111,7 +111,7 @@ open_v4l2_device(std::string_view device_path, const V4l2Syscalls &syscalls,
             "path",
             "lstat",
             path,
-            std::nullopt, // ioctl
+            std::nullopt, // 未执行设备控制请求
             error_number,
             "failed to inspect V4L2 device path",
             ErrorContext{},
@@ -127,8 +127,8 @@ open_v4l2_device(std::string_view device_path, const V4l2Syscalls &syscalls,
             "path",
             "validate_device_type",
             path,
-            std::nullopt, // ioctl
-            std::nullopt, // error_number
+            std::nullopt, // 未执行设备控制请求
+            std::nullopt, // 无系统错误号
             "path is not a character device",
             ErrorContext{},
         },
@@ -148,8 +148,8 @@ open_v4l2_device(std::string_view device_path, const V4l2Syscalls &syscalls,
             "open",
             "open",
             path,
-            std::nullopt, // ioctlinvalid_device_path
-            error_number, // error_number
+            std::nullopt, // 未执行设备控制请求
+            error_number, // 打开设备时的系统错误号
             "failed to open V4L2 device",
             ErrorContext{},
         },
@@ -168,7 +168,7 @@ open_v4l2_device(std::string_view device_path, const V4l2Syscalls &syscalls,
             "path",
             "fstat",
             path,
-            std::nullopt, // ioctl
+            std::nullopt, // 未执行设备控制请求
             error_number,
             "failed to inspect opened V4L2 device",
             ErrorContext{},
@@ -184,7 +184,7 @@ open_v4l2_device(std::string_view device_path, const V4l2Syscalls &syscalls,
             "path",
             "validate_opened_device_type",
             path,
-            std::nullopt, // ioctl
+            std::nullopt, // 未执行设备控制请求
             std::nullopt,
             "opened path is not a character device",
             ErrorContext{},
@@ -670,4 +670,4 @@ V4l2FrameIntervalEnumerationResult enumerate_v4l2_frame_intervals(
   };
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

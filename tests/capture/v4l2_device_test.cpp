@@ -10,7 +10,7 @@ void record_cleanup_failure(const int fd, const int error_number) noexcept {
   cleanup_failure_errno = error_number;
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(V4l2DevicePathTest, RejectsRelativePathBeforeAnySyscall) {
   FakeV4l2Syscalls fake;
@@ -208,22 +208,22 @@ TEST(V4l2DeviceOpenTest, ReportsOpenFailureWithoutClosingFd) {
 }
 
 TEST(V4l2DeviceOpenTest, ClosesOwnedFdWhenFstatFails) {
-  // Arrange: open succeeds, so fd 7 has an owner before fstat fails.
+  // 准备：open 成功后，程序已接管文件描述符 7，随后 fstat 失败。
   FakeV4l2Syscalls fake;
   fake.fstat_result = -1;
   fake.fstat_errno = EIO;
 
-  // Act.
+  // 执行：尝试打开设备。
   const auto result =
       camcore::detail::open_v4l2_device("/dev/video7", fake.table());
 
-  // Assert: the failure stops before ioctl and does not return the fd.
+  // 验证：失败后不再调用 ioctl，也不向调用方返回文件描述符。
   ASSERT_TRUE(result.error.has_value());
   EXPECT_EQ(result.error->operation, "fstat");
   EXPECT_FALSE(result.fd.has_value());
   EXPECT_EQ(fake.ioctl_calls, 0);
 
-  // Add the key assertion here: close_calls must equal your prediction.
+  // 关键断言：核对实际关闭次数是否符合预期。
   EXPECT_EQ(fake.close_calls, 1);
 }
 

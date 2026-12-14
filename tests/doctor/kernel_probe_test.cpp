@@ -44,7 +44,7 @@ camcore::detail::KernelObservation read_kernel_without_machine() {
     };
 }
 
-} // namespace
+} // 匿名命名空间
 
 
 TEST(KernelProbeTest, DecidesSuccessObservation) {

@@ -180,9 +180,9 @@ nlohmann::json make_report(
         {"dropped_invalid", producer_stats.dropped_invalid},
         {"sequence_gaps", producer_stats.sequence_gaps},
         {"pushed_to_appsrc", pushed_to_appsrc},
-        // Day 2's accounting boundary is a successful appsrc push.  The
-        // encoder's access units are validated at the finalized-file boundary,
-        // so this count is the number credited toward the requested target.
+        // 第二天的录制任务按成功推送到 appsrc 的帧数统计进度。
+        // 编码器输出的访问单元要等文件写完后再校验。
+        // 计入目标的帧数最多为请求的帧数 requested_frames。
         {"encoded_target", std::min(pushed_to_appsrc, requested_frames)}}},
       {"error", error.has_value() ? error_to_json(*error)
                                    : nlohmann::json(nullptr)},
@@ -212,7 +212,7 @@ int exit_code_for_status(const std::string_view status,
   return 5;
 }
 
-}  // namespace
+}  // 匿名命名空间
 
 H264RecordCliResult record_h264_report_impl(
     const std::string_view device_path, const std::string_view output_path,
@@ -223,7 +223,7 @@ H264RecordCliResult record_h264_report_impl(
                std::chrono::steady_clock::now() - started_at)
         .count();
   };
-
+//2026.12.08凌晨看到这里
   CaptureProducerStats empty_stats{};
   if (requested_frames == 0U || requested_frames > 1000000U) {
     const auto error = command_error(
@@ -265,7 +265,7 @@ H264RecordCliResult record_h264_report_impl(
   }
 
   FramePool frame_pool{kRequestedBufferCount, slot_capacity};
-  BoundedFrameQueue queue{kQueueCapacity};
+  BoundedFrameQueue queue{kQueueCapacity};//这里创建了队列，并传入了队列的大小
   auto stop_signal = create_v4l2_capture_stop_signal(system_v4l2_syscalls());
   if (stop_signal.error.has_value() || !stop_signal.signal.has_value()) {
     const auto error = stop_signal.error.value_or(command_error(
@@ -420,16 +420,16 @@ H264RecordCliResult record_h264_report_impl(
       producer_result->status == CaptureProducerStatus::Stopped &&
       writer_result.has_value() && writer_result->error.has_value() &&
       writer_result->error->code == "gstreamer_no_frames") {
-    // A user stop before the first frame is a stopped recording, not a media
-    // pipeline failure. Cleanup remains visible in the report.
+    // 用户在首帧到达前停止录制时，按主动停止处理，不计为媒体管线故障。
+    // 报告中仍保留资源清理的结果。
     primary_error.reset();
   }
   if (!primary_error.has_value() && writer_result.has_value() &&
       writer_result->status == H264WriterStatus::Completed) {
-    // A stop can arrive after one or more frames have been encoded.  The
-    // writer still sends EOS and returns a valid partial MP4; preserve that
-    // artifact and report a deliberate stop instead of deleting it as an
-    // error.  Reaching the requested appsrc push count remains completed.
+    // 若用户在部分帧已编码后停止录制，写入器仍会发送 EOS（流结束信号），
+    // 将已录制的内容封装成有效的 MP4 文件。
+    // 保留该文件，并在报告中标记为主动停止。
+    // 若成功推送到 appsrc 的帧数已达目标，仍记为录制完成。
     if (pushed == requested_frames) {
       status = "completed";
     } else if (producer_result.has_value() &&
@@ -441,11 +441,11 @@ H264RecordCliResult record_h264_report_impl(
     status = "stopped";
   }
 
-  // If the writer completed before a producer error was observed, its
-  // already-published (possibly partial) MP4 is intentionally retained. An
-  // unlink by pathname here would be racy if another process replaced the
-  // destination after publication; the structured error status still tells
-  // callers that capture did not reach the requested frame count.
+  // 如果发现生产者出错时写入器已完成写入，
+  // 即使只录到了部分帧，也保留已发布的 MP4 文件。
+  // 发布后，其他进程可能已经替换了目标文件，
+  // 此时按路径调用 unlink 可能误删其他进程的文件。
+  // 调用方仍可从结构化错误状态得知采集帧数未达目标。
 
   return {make_report(device_path, output_path, requested_frames, status,
                       writer_options.encoder_factory, producer_stats, pushed,
@@ -456,11 +456,11 @@ H264RecordCliResult record_h264_report_impl(
 H264RecordCliResult record_h264_report(const std::string_view device_path,
                                        const std::string_view output_path,
                                        const std::size_t requested_frames) {
-  // Capture initialization and the fixed pool/queue allocations are allowed
-  // to use the standard library, so a pathological driver mapping or an
-  // allocation failure can still throw before worker threads exist.  Convert
-  // those exceptions into the same JSON/error contract as other command
-  // failures instead of letting the CLI terminate without a report.
+  // 初始化采集会话、分配固定容量的帧池和队列时会调用标准库。
+  // 如果驱动返回的映射大小异常，或内存分配失败，
+  // 程序可能在工作线程启动前就抛出异常。
+  // 这里按其他命令失败时的格式生成 JSON 错误报告，
+  // 避免命令行程序退出时没有留下诊断信息。
   try {
     return record_h264_report_impl(device_path, output_path, requested_frames);
   } catch (const std::exception& exception) {
@@ -484,4 +484,4 @@ H264RecordCliResult record_h264_report(const std::string_view device_path,
   }
 }
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

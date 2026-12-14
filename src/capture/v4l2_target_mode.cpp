@@ -183,4 +183,4 @@ V4l2TargetModeProbeResult probe_target_v4l2_mode(const int fd,
   return {V4l2TargetModeStatus::Missing, std::nullopt};
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

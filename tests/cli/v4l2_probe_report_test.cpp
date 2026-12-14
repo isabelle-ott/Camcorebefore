@@ -6,18 +6,18 @@
 #include <gtest/gtest.h>
 
 TEST(V4l2ProbeReportTest, OpenFailureProducesStructuredReport) {
-    // Arrange: path inspection succeeds as a character device, then open fails.
+    // 准备：路径指向字符设备，但随后打开设备失败。
     FakeV4l2Syscalls fake;
     fake.open_result = -1;
     fake.open_errno = EACCES;
 
-    // Act: this injectable overload is intentionally missing until RED is run.
+    // 执行：通过可注入的重载传入模拟系统调用。首次运行失败测试时有意省略了此重载。
     const auto result = camcore::detail::probe_v4l2_device_report(
         "/dev/video7",
         fake.table()
     );
 
-    // Assert: open failed before an fd owner or later V4L2 operation existed.
+    // 验证：打开失败时未取得文件描述符，也未执行后续视频设备操作。
     EXPECT_EQ(result.exit_code, 4);
     EXPECT_EQ(result.report.at("probe_status"), "unknown");
     EXPECT_EQ(result.report.at("reason"), "device_open_failed");
@@ -286,8 +286,8 @@ TEST(V4l2ProbeReportTest, FrameSizeEnumerationSuccessPopulatesOneDiscreteSize) {
     EXPECT_EQ(fake.lstat_calls, 1);
     EXPECT_EQ(fake.open_calls, 1);
     EXPECT_EQ(fake.fstat_calls, 1);
-    // 离散尺寸成功后，报告层还会查询该尺寸的帧间隔；fake
-    // 没有 interval 响应时以一次 EINVAL 结束该枚举。
+    // 查到离散尺寸后，报告层还会查询该尺寸的帧间隔。
+    // 若模拟驱动没有对应的帧间隔数据，则返回一次 EINVAL 结束枚举。
     EXPECT_EQ(fake.ioctl_calls, 6);
     EXPECT_EQ(fake.close_calls, 1);
 }
@@ -329,7 +329,7 @@ struct IntervalRangeCase {
 
 class V4l2IntervalRangeReportTest
     : public ::testing::TestWithParam<IntervalRangeCase> {};
-} // namespace
+} // 匿名命名空间
 
 TEST_P(V4l2IntervalRangeReportTest, PreservesRangeJson) {
     FakeV4l2Syscalls fake;
@@ -461,7 +461,7 @@ TEST(V4l2ProbeReportTest, FrameSizeEnumerationSuccessPopulatesOneContinuousSize)
     ASSERT_EQ(result.report.at("formats").size(), 1U);
 
     const auto& sizes = result.report.at("formats").at(0).at("sizes");
-    // 学习门禁：由用户补充 continuous 尺寸数量的关键断言。
+    // 学习门禁：由用户补充连续型尺寸数量的关键断言。
     ASSERT_EQ(sizes.size(), 1U);
     const auto& size = sizes.at(0);
     EXPECT_EQ(size.at("kind"), "continuous");

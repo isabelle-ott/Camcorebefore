@@ -64,7 +64,7 @@ void record_cleanup_failure(
     reported_error_number = error_number;
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(UniqueFdTest, ClosesOwnedFdWhenDestroyed) {
     int pipe_fds[2]{-1, -1};

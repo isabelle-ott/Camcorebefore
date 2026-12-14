@@ -18,7 +18,7 @@ std::optional<SystemError> stop_after_frame_lease_error(
   return session.shutdown();
 }
 
-} // namespace
+} // 匿名命名空间
 
 V4l2CaptureFormatResult
 set_v4l2_capture_format(const int fd,
@@ -715,4 +715,4 @@ V4l2FrameCaptureResult capture_one_v4l2_frame(
           std::nullopt};
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

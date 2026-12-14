@@ -109,16 +109,16 @@ std::vector<std::string> parse_element_inventory(
             continue;
         }
 
-        // Test helpers may emit one element name per line. Real gst-inspect
-        // output uses the explicit "Element:" field handled above.
+        // 测试工具可能每行只输出一个元素名。
+        // 实际的 gst-inspect 输出使用上面已处理的“Element:”字段。
         if (!(tokens >> second) && is_element_token(first)) {
             append_unique(first);
         }
     }
 
-    // Keep the parser tolerant of compact inventory formats while preserving
-    // every required name found in the command output. This scan must also
-    // run when an unrelated one-token line was already collected above.
+    // 为兼容紧凑的清单格式，再扫描一次完整输出，
+    // 确保找出所有出现过的必需元素名。
+    // 即使前面已收录了只有一个无关单词的行，也要执行这一步。
     for (const std::string_view element : k_required_elements) {
         if (contains_element(inventory_output, element)) {
             append_unique(std::string{element});
@@ -136,7 +136,7 @@ bool command_succeeded(const CommandResult& result) noexcept {
     return result.outcome == ProcessOutcome::exited && result.exit_code == 0;
 }
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -250,8 +250,8 @@ ProbeResult collect_gstreamer_probe(const GstreamerCommandRunner runner) {
         command_timed_out(version_result) || command_timed_out(elements_result);
 
     const std::string version = command_output(version_result);
-    // stderr may mention a missing element in a diagnostic message. Prefer
-    // stdout, and only use stderr when a successful helper emitted no stdout.
+    // 标准错误中的诊断信息可能提到缺失的元素，因此优先解析标准输出。
+    // 仅当工具执行成功且标准输出为空时，才解析标准错误。
     std::string inventory = elements_result.stdout_text;
     if (inventory.empty() && command_succeeded(elements_result)) {
         inventory = elements_result.stderr_text;
@@ -296,4 +296,4 @@ ProbeResult collect_gstreamer_probe() {
     return collect_gstreamer_probe(run_command);
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

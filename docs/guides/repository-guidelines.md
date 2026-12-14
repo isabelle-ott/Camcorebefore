@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-本文档主要说明 CamCore 的协作学习规则、三天推流冲刺范围，以及实现、测试和记录验收证据的约定。
+本文档主要说明 CamCore 的协作学习规则、开发路线，以及实现、测试和记录验收证据的约定。
 
 ## AI 协作学习协议（强制默认）
 
@@ -50,7 +50,7 @@
 - `M2`：用户不依赖完整答案，能说明输入输出/owner/清理/失败路径，并在至多一级提示下完成相邻小变更或边界测试。
 - `M3`：24～72 小时后，用户能独立处理一个未见过的同类变体或故障。
 
-进入依赖同一知识的下一个核心学习点前，目标至少为 M2；简历或面试中称为“掌握”前，目标为 M3。每个有意义的核心闭环在 [冲刺进度](../sprint-progress.md) 中简记：`主题 | 工程状态 | 掌握级别 | 用户证据 | 最高提示级别 | 复测日期/学习债务`。新会话先读该记录，不能把既有绿测自动换算成掌握。
+进入依赖同一知识的下一个核心学习点前，目标至少为 M2；简历或面试中称为“掌握”前，目标为 M3。每个有意义的核心闭环在 [进度与验收记录](../sprint-progress.md) 中简记：`主题 | 工程状态 | 掌握级别 | 用户证据 | 最高提示级别 | 复测日期/学习债务`。新会话先读该记录，不能把既有绿测自动换算成掌握。
 
 默认回复保持简短。目标不是让用户从零编写全部样板，而是让用户能够解释、修改、测试和排查项目核心链路。
 
@@ -60,34 +60,13 @@
 - 术语统一采用“`VIDIOC_REQBUFS`（注释：向驱动申请一组视频缓冲区）”这类格式；例如 `VIDIOC_QUERYBUF`（注释：查询某个视频缓冲区的参数）、`VIDIOC_QBUF`（注释：把缓冲区放回驱动队列等待采集）。
 - `ioctl`、`MMAP`、`fd`、`poll`、`eventfd` 等术语也遵守同一规则，并说明它们在当前数据流中的作用；如果同一回复中已经解释过，后续可直接使用，但遇到新读者或新链路仍要补充释义。
 
-## 当前执行标准：三天可推流 MVP
+## 当前开发路线与交接
 
-从本次调整起，本仓库不再按原 10 天计划推进。当前目标是在 **3 天内完成可演示的单客户端局域网 RTSP 推流版本**，优先证明真实 V4L2 采集、帧传递、H.264 编码和 RTSP 播放链路。原 10 天计划只保留为历史技术参考，不作为当前排期、完成标准或任务入口。
-
-### 读取顺序与适用范围
-
-- 开始或继续开发、验证、排期任务时，先读本节及 [冲刺进度](../sprint-progress.md)，再通过相关源码、工作区修改和测试证据核对起点；不得恢复原 10 天阶段任务。
-- 简短问答或原理解释无需因此重新构建、扫描全仓或重读全部计划。
-- 当前用户指示决定任务范围；本节的三天 MVP 目标优先于历史计划和长期架构文档，不叠加它们的任务量。
-- 禁止因旧文档写着 W1/W2 或“代码未开始”而重新初始化工程、重排四个月路线、重复已经验收的工作。缺少证据的项目标为待核实，不凭日期推断完成。
-- 外部知识库不可读时，说明缺失，按本节范围摘要和进度文件继续可独立完成的工作；不得假称已读原文，也不擅自恢复长期计划。
-
-### 三天 MVP 范围、顺序与学习闭环
-
-- 目标链路固定为：`/dev/video0 → V4L2 MMAP → 帧池/有界队列 → GStreamer appsrc → H.264 → 单客户端 RTSP`。
-- 第一天完成真实 MMAP capture、`poll`、停止通知和单帧输出；第二天完成固定帧池、有界队列、消费者和 H.264 文件回放；第三天完成单客户端 RTSP、播放验证、断开处理和停止清理。
-- 优先支持当前已验证的固定设备与格式；不在三天 MVP 前置实现完整格式/帧率枚举、设备身份解析、自动恢复、多客户端、同时录像、4 小时稳定性、vcam/VB2、MPP/RGA、DMA-BUF、零拷贝或24小时承诺。
-- AI 可以直接生成支撑样板和模块骨架；每个核心模块完成后，用户必须用自己的话说明输入、输出、唯一资源 owner、失败清理和停止顺序，并完成一个相邻变体或边界测试后再进入下一模块。
-- 测试采用最小但真实的证据集：保留 open/REQBUFS/MMAP/STREAMON 失败清理、帧入队与归还、停止通知线程退出，以及一次真实硬件到 RTSP 播放 smoke test；不为已经证明的相同行为重复堆测试。
-- 每个核心小行为仍遵守“合同 → 用户预测 → RED → 用户尝试或明确接管 → GREEN → 相邻变体验收”闭环。用户未明确说“接管本步”前，AI 不直接完成 USER-OWNED 的核心生命周期实现。
-- 每完成一个有意义的模块，更新 [docs/sprint-progress.md](../sprint-progress.md) 的实际状态、命令、证据、阻塞和学习债务；不得把计划目标或命令退出成功写成已验收能力。
-
-### 跨会话交接
-
-- [docs/sprint-progress.md](../sprint-progress.md) 是仓库内唯一冲刺进度入口，记录当前阶段、通过/未通过项、验证命令与证据、阻塞、下一项任务和范围变化；不要在本文件维护每日流水账。
-- 完成有意义的实现或验证后更新进度；只记录实际执行与观察，历史测试需注明来源和版本。不能把待验收项目自动打勾。
-- 新 agent 从三天 MVP 尚未完成的链路继续；原 10 天阶段不再恢复或重新起算。用户调整日期、时间或优先级时同步记录。
-- 保留用户和其他agent的工作区修改。源码/测试/证据以仓库为准，长期知识与求职取舍放知识库，进度记录链接它们即可，不重复抄录。
+- 开始开发、验证或排期时，先读[进度与验收记录](../sprint-progress.md)，再按当前编号查[开发路线与验收指南](../roadmap.md)，结合源码、工作区修改和证据确认起点。简短问答按需查看。
+- 用户当前指示决定任务范围。原三天演示已转入后续完善阶段，旧版冲刺清单和历史周计划不再安排任务。区分本地录像代码和板端直播原型的验证范围。
+- 上述学习模式、核心行为闭环和所有权边界继续适用。每个模块保留有代表性的正常与失败证据，覆盖采集清理、租约归还、停止退出及实际板端播放等相关行为。
+- [docs/sprint-progress.md](../sprint-progress.md) 是唯一进度入口。完成有意义的实现或验证后，更新工程状态、命令、证据、阻塞、下一项任务和学习债务。注明历史结果的版本和环境，缺证据的项目保持待验收。
+- 保留用户和其他 agent 的工作区修改。区分当前工作树、暂存区和已提交版本，不能只用提交号代替当前状态。
 
 ## Project Structure & Module Organization
 
@@ -127,6 +106,8 @@ Use Conventional Commit subjects such as `feat: add frame buffer` or `test: cove
 
 Never commit secrets, private keys, or local `.env` files. Add only sanitized placeholders to `.env.example`, validate external input at module boundaries, and avoid placing sensitive runtime data in `evidence/`.
 
-## Project Knowledge & Conversation Notes
+## 主工程与知识来源
 
-Project plans and related notes live in the Obsidian vault at `/home/luka/Documents/SELF-KNOWLEDGE-BASE/项目知识/低延迟相机采集与多媒体管线`. During the sprint, begin with the current execution standard and reading order above; `CamCore项目方案.md` remains the long-term design reference. Maintain task progress and evidence links in `docs/sprint-progress.md`; record durable personal learning and job-search decisions in the vault using dated headings and `[[wikilinks]]`. Keep team implementation knowledge in the existing repository docs and link it from the vault when useful. Do not duplicate information already maintained elsewhere or require a vault write for each progress update.
+- 默认以 WSL 的 `Camcorebefore` 工作树为 CamCore 当前开发主线。先核对仓库根目录和工作区改动。Windows 的 `camcore-main` 是历史快照，板端原型单独验证。除非用户明确要求，不跨版本改文件或移用验收结论。
+- 进度和验收遵循上面的“当前开发路线与交接”。长期设计与操作说明从 [文档导航](../README.md) 查阅，实验原始证据放在 [evidence/](../../evidence/)。从仓库根目录读取本指南时，按 `docs/guides/repository-guidelines.md` 的位置解析相对链接。
+- 旧 Obsidian 笔记仅供历史参考。平时无需访问外部知识库。用户明确指定笔记时再按指定范围查阅或更新，不把个人笔记、面试资料或本机绝对路径写入仓库。

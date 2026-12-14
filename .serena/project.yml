@@ -1,7 +1,7 @@
-# the name by which the project can be referenced within Serena/when chatting with the LLM.
+# 在 Serena 中或与大语言模型对话时，用此名称引用项目。
 project_name: "Camcorebefore"
 
-# list of language servers to start when using the LSP backend; choose from:
+# 使用 LSP（语言服务器协议）后端时要启动的语言服务器列表。可选标识如下：
 #   ada                    al                     angular                ansible                astro
 #   bash                   bsl                    clojure                cpp                    cpp_ccls
 #   crystal                csharp                 csharp_omnisharp       cue                    dart
@@ -18,169 +18,169 @@ project_name: "Camcorebefore"
 #   solidity               svelte                 swift                  systemverilog          terraform
 #   toml                   typescript             typescript_tsgo        typescript_vts         vue
 #   vbnet                  wolfram                yaml                   zig
-#   (This list may be outdated; generated with scripts/print_language_list.py;
-#   For the current list, see values of the LanguageServerId enum here:
-#   https://github.com/oraios/serena/blob/main/src/solidlsp/ls_config.py)
-# For some languages, there are several alternative language servers, e.g. csharp_omnisharp, ruby_solargraph.)
-# Note:
-#   - For C, use cpp
-#   - For JavaScript, use typescript
-#   - For Angular projects, use angular (subsumes typescript+html; requires `npm install` in the project root)
-#   - For Astro projects, use astro (subsumes typescript/javascript for .astro projects; requires npm)
-#   - For Svelte projects, use svelte (subsumes typescript/javascript for .svelte projects; requires npm)
-#   - For Deno projects, use deno (serves the same .ts/.js files as typescript; requires the deno CLI on PATH)
-#   - For SCSS / Sass / plain CSS, use scss (some-sass-language-server handles all three)
-#   - For Free Pascal/Lazarus, use pascal
-#   - External Python adapters may add further registered IDs; install the adapter package first
-#     and then use its ID here, for example: example
-# Special requirements:
-#   Some language servers require additional setup/installations.
-#   See here for details: https://oraios.github.io/serena/01-about/020_programming-languages.html#language-servers
-# When using multiple language servers, the first language server that supports a given file will be used for that file.
-# The first language server is the default language and the respective language server will be used as a fallback.
-# Note that when using the JetBrains backend, language servers are not used and this list is correspondingly ignored.
+# 此列表由 scripts/print_language_list.py 生成，可能已经过时。
+# 最新列表以 LanguageServerId 枚举的取值为准。
+#   枚举定义见 https://github.com/oraios/serena/blob/main/src/solidlsp/ls_config.py
+# 部分语言有多个可选的语言服务器，例如 csharp_omnisharp、ruby_solargraph。
+# 选择说明：
+#   - C 语言使用 cpp。
+#   - JavaScript 使用 typescript。
+#   - Angular 项目使用 angular，已涵盖 TypeScript 和 HTML。需在项目根目录运行 npm install。
+#   - Astro 项目使用 astro，可处理 .astro 项目中的 TypeScript 和 JavaScript，需安装 npm。
+#   - Svelte 项目使用 svelte，可处理 .svelte 项目中的 TypeScript 和 JavaScript，需安装 npm。
+#   - Deno 项目使用 deno，处理的 .ts 和 .js 文件与 typescript 相同。需能通过 PATH 找到 deno 命令。
+#   - SCSS、Sass 和普通 CSS 均使用 scss，由 some-sass-language-server 处理。
+#   - Free Pascal 或 Lazarus 项目使用 pascal。
+#   - 外部 Python 适配器可注册其他标识。请先安装适配器包，
+#     再在此填写对应的标识，例如 example。
+# 特殊要求：
+#   部分语言服务器还需要额外配置或安装其他组件。
+#   详见 https://oraios.github.io/serena/01-about/020_programming-languages.html#language-servers
+# 配置多个语言服务器时，每个文件使用列表中首个支持该文件的服务器。
+# 列表首项决定默认语言，其对应的服务器也用作备用服务器。
+# JetBrains 后端不使用语言服务器，因此会忽略此列表。
 language_servers:
 - cpp
 
-# the encoding used by text files in the project
-# For a list of possible encodings, see https://docs.python.org/3.11/library/codecs.html#standard-encodings
+# 项目中文本文件的字符编码。
+# 可选编码见 https://docs.python.org/3.11/library/codecs.html#standard-encodings
 encoding: "utf-8"
 
-# optional shell command to run before the language backend (LSP or JetBrains) is initialised.
-# the command runs in the project root directory and is only executed if the project is trusted
-# (see trusted_project_path_patterns in the global configuration).
-# serena waits for the command to exit: a non-zero exit code is logged as an error but does not
-# abort activation. a per-project timeout (activation_command_timeout, default 180s) is the safety
-# backstop for non-terminating commands; on expiry the process is killed and activation continues.
-# example: activation_command: "npx nx run-many -t build"
+# 可选的命令行操作，在语言后端（LSP 或 JetBrains）初始化前执行。
+# 仅对受信任的项目执行此命令，工作目录为项目根目录。
+# 可信项目的路径规则见全局配置中的 trusted_project_path_patterns。
+# Serena 会等待命令结束。若退出码非零，会记录错误，
+# 但仍会激活项目。为防止命令一直运行，可通过项目配置项
+# activation_command_timeout 设置超时（默认 180 秒）。超时后终止进程并继续激活。
+# 示例：activation_command: "npx nx run-many -t build"
 activation_command:
 
-# maximum time in seconds to wait for activation_command to complete before killing it (default 180s).
-# must be a positive number.
+# 等待 activation_command 完成的最长时间，单位为秒，默认 180 秒。超时后终止该命令。
+# 必须为正数。
 activation_command_timeout: 180
 
-# line ending convention to use when writing source files.
-# Possible values: unset (use global setting), "lf", "crlf", or "native" (platform default)
-# This does not affect Serena's own files (e.g. memories and configuration files), which always use native line endings.
+# 写入源文件时使用的换行格式。
+# 可留空以使用全局设置，或指定 "lf"、"crlf"、"native"（当前平台的默认格式）。
+# 此设置不影响 Serena 自身的文件。记忆和配置等文件始终使用当前平台的换行格式。
 line_ending:
 
-# The language backend to use for this project.
-# If not set, the global setting from serena_config.yml is used.
-# Valid values: LSP, JetBrains
-# Note: the backend is fixed at startup. If a project with a different backend
-# is activated post-init, an error will be returned.
+# 本项目使用的语言后端。
+# 留空时使用 serena_config.yml 中的全局设置。
+# 可选值为 LSP 或 JetBrains。
+# 注意：后端在启动时确定。若初始化完成后再激活的项目
+# 指定了不同的后端，系统会返回错误。
 language_backend:
 
-# The interface through which the agent (LLM) accesses Serena's functionality (overrides the global setting).
-# Valid values: tools, REPL (see the global configuration for details); leave empty to use the global setting.
-# Note: the interface is fixed at startup. If a project is activated post-init, its setting is not applied.
+# 智能体（大语言模型）访问 Serena 功能时使用的接口，此项可覆盖全局设置。
+# 可选值为 tools 或 REPL，详见全局配置。留空时沿用全局设置。
+# 注意：接口在启动时确定。初始化后激活项目时，该项目的接口设置不会生效。
 agent_interface:
 
-# whether to use project's .gitignore files to ignore files
+# 是否按项目中的 .gitignore 规则忽略文件。
 ignore_all_files_in_gitignore: true
 
-# advanced configuration option allowing to configure language server-specific options.
-# Maps the language key to the options.
-# The settings are considered only if the project is trusted (see global configuration to define trusted projects).
-# See https://oraios.github.io/serena/02-usage/050_configuration.html#language-server-specific-settings
+# 高级选项：为不同的语言服务器设置专用参数。
+# 以语言标识为键，填写对应的配置项。
+# 仅对受信任的项目生效。可信项目的定义见全局配置。
+# 详见 https://oraios.github.io/serena/02-usage/050_configuration.html#language-server-specific-settings
 ls_specific_settings: {}
 
-# list of workspace folder paths (LSP backend only).
-# These folders will be used to build up Serena's symbol index.
-# Paths must be within the project root and should thus be relative to the project root.
-# Furthermore, the paths should not be filtered by ignore settings.
-# Default setting: The entire project root folder (".") is considered.
-# In (large) monorepos, this can be used to index only subfolders of the project root, e.g.
+# 工作区目录路径列表，仅用于 LSP 后端。
+# Serena 在这些目录中建立符号索引。
+# 路径必须位于项目根目录内，建议使用相对路径。
+# 确保这些路径没有被忽略规则排除。
+# 默认索引整个项目根目录（"."）。
+# 在包含多个子项目的大型仓库中，可只为部分子目录建立索引，例如：
 #   ls_workspace_folders:
 #     - "./subproject1"
 #     - "./subproject2"
 ls_workspace_folders: ["."]
 
-# list of additional workspace folder paths for cross-package reference support.
-# Paths can be absolute or relative to the project root.
-# Each folder is registered as an LSP workspace folder, enabling language servers to discover
-# symbols and references across package boundaries, but these folders are not indexed by Serena,
-# i.e. the respective symbols will not be found using Serena's symbol search tools.
-# Example:
+# 支持跨包引用的额外工作区目录。
+# 可使用绝对路径或相对于项目根目录的路径。
+# 每个目录都会注册为 LSP 工作区目录，使语言服务器能跨包
+# 查找符号及其引用。Serena 不会为这些目录建立索引，
+# 因而其符号搜索工具无法查到这些目录中的符号。
+# 示例：
 #   additional_workspace_folders:
 #     - ../sibling-package
 #     - ../shared-lib
 ls_additional_workspace_folders: []
 
-# list of additional paths to ignore in this project.
-# Same syntax as gitignore, so you can use * and **.
-# Important: quote patterns that start with `*`, otherwise YAML treats them as aliases.
-# Example:
+# 项目中额外忽略的路径列表。
+# 语法与 .gitignore 相同，支持 * 和 ** 通配符。
+# 注意：以 * 开头的模式要加引号，否则 YAML 会将其解析为别名。
+# 示例：
 #   ignored_paths:
 #     - "examples/**"
 #     - ".worktrees/**"
 #     - "**/bin/**"
 #     - "**/obj/**"
-# Note: global ignored_paths from serena_config.yml are also applied additively.
+# 此处的规则与 serena_config.yml 中的全局 ignored_paths 规则同时生效。
 ignored_paths: []
 
-# whether the project is in read-only mode
-# If set to true, all editing tools will be disabled and attempts to use them will result in an error
-# Added on 2025-04-18
+# 是否将项目设为只读。
+# 设为 true 时将禁用所有编辑工具，尝试使用这些工具会报错。
+# 此选项于 2025-04-18 添加。
 read_only: false
 
-# list of tool names to exclude.
-# This extends the existing exclusions (e.g. from the global configuration)
-# Find the list of tools here: https://oraios.github.io/serena/01-about/035_tools.html
+# 要排除的工具名称列表。
+# 这些工具会加入已有的排除列表（包括全局配置中的列表）。
+# 工具列表见 https://oraios.github.io/serena/01-about/035_tools.html
 excluded_tools: []
 
-# list of tools to include that would otherwise be disabled (particularly optional tools that are disabled by default).
-# This extends the existing inclusions (e.g. from the global configuration).
-# Find the list of tools here: https://oraios.github.io/serena/01-about/035_tools.html
+# 要额外启用的工具列表，主要用于默认禁用的可选工具。
+# 这些工具会加入已有的启用列表（包括全局配置中的列表）。
+# 工具列表见 https://oraios.github.io/serena/01-about/035_tools.html
 included_optional_tools: []
 
-# fixed set of tools to use as the base tool set (if non-empty), replacing Serena's default set of tools.
-# This cannot be combined with non-empty excluded_tools or included_optional_tools.
-# Find the list of tools here: https://oraios.github.io/serena/01-about/035_tools.html
+# 非空时，用此固定工具集替换 Serena 默认的基础工具集。
+# 此时 excluded_tools 和 included_optional_tools 必须为空。
+# 工具列表见 https://oraios.github.io/serena/01-about/035_tools.html
 fixed_tools: []
 
-# list of APIs (facades or facade methods, e.g. "lsp" or "lsp.find_symbol") to exclude from the REPL.
-# This extends the existing exclusions (e.g. from the global configuration).
+# 要从 REPL 中排除的接口或接口方法，例如 "lsp" 或 "lsp.find_symbol"。
+# 这些项会加入已有的排除列表（包括全局配置中的列表）。
 excluded_apis: []
 
-# list of APIs (facades or facade methods, e.g. "lsp" or "lsp.get_diagnostics_for_symbol") to include in the REPL
-# that would otherwise be disabled (particularly optional methods, which are disabled by default).
-# This extends the existing inclusions (e.g. from the global configuration).
+# 要在 REPL 中额外启用的接口或接口方法，例如 "lsp" 或 "lsp.get_diagnostics_for_symbol"。
+# 此项主要用于启用默认禁用的可选方法。
+# 这些项会加入已有的启用列表（包括全局配置中的列表）。
 included_apis: []
 
-# list of mode names that are to be activated by default, overriding the setting in the global configuration.
-# The full set of modes to be activated is base_modes (from global config) + default_modes + added_modes.
-# If the setting is undefined/empty, the default_modes from the global configuration (serena_config.yml) apply.
-# Otherwise, this overrides the setting from the global configuration (serena_config.yml).
-# Therefore, you can set this to [] if you do not want the default modes defined in the global config to apply
-# for this project.
-# This setting can, in turn, be overridden by CLI parameters (--mode).
-# See https://oraios.github.io/serena/02-usage/050_configuration.html#modes
+# 项目默认启用的模式名称列表，可覆盖全局设置。
+# 最终启用的模式为全局 base_modes、默认模式 default_modes 和附加模式 added_modes 的合集。
+# 未设置或留空时，沿用全局配置文件 serena_config.yml 中的 default_modes。
+# 指定项目设置后，将覆盖全局配置中的同名设置。
+# 若希望该项目不启用全局配置中指定的默认模式，
+# 可将此项显式设为空列表 []。
+# 命令行参数 --mode 可进一步覆盖此项。
+# 详见 https://oraios.github.io/serena/02-usage/050_configuration.html#modes
 default_modes:
 
-# list of mode names to be activated additionally for this project, e.g. ["query-projects"]
-# The full set of modes to be activated is base_modes (from global config) + default_modes + added_modes.
-# See https://oraios.github.io/serena/02-usage/050_configuration.html#modes
+# 为本项目额外启用的模式名称列表，例如 ["query-projects"]。
+# 最终启用的模式为全局 base_modes、默认模式 default_modes 和附加模式 added_modes 的合集。
+# 详见 https://oraios.github.io/serena/02-usage/050_configuration.html#modes
 added_modes:
 
-# initial prompt for the project. It will always be given to the LLM upon activating the project
-# (contrary to the memories, which are loaded on demand).
+# 项目的初始提示词。每次激活项目时都会将其提供给大语言模型，
+# 项目记忆则按需加载。
 initial_prompt: ""
 
-# time budget (seconds) per tool call for the retrieval of additional symbol information
-# such as docstrings or parameter information.
-# This overrides the corresponding setting in the global configuration; see the documentation there.
-# If null or missing, use the setting from the global configuration.
+# 每次调用工具时，用于获取额外符号信息的时间上限，单位为秒。
+# 额外信息包括文档字符串和参数说明等。
+# 此项覆盖全局配置中的对应设置，详见该设置的说明。
+# 若值为 null 或未设置，则使用全局配置。
 symbol_info_budget:
 
-# list of regex patterns which, when matched, mark a memory entry as read‑only.
-# Extends the list from the global configuration, merging the two lists.
+# 用于匹配只读记忆条目的正则表达式列表。
+# 此列表与全局配置中的列表合并使用。
 read_only_memory_patterns: []
 
-# list of regex patterns for memories to completely ignore.
-# Matching memories will not appear in list_memories or activate_project output
-# and cannot be accessed via read_memory or write_memory.
-# To access ignored memory files, use the read_file tool on the raw file path.
-# Extends the list from the global configuration, merging the two lists.
-# Example: ["_archive/.*", "_episodes/.*"]
+# 用于完全忽略特定记忆条目的正则表达式列表。
+# 匹配的条目不会出现在 list_memories 或 activate_project 的输出中，
+# 也无法通过 read_memory 或 write_memory 访问。
+# 若要读取被忽略的记忆文件，可将原始文件路径传给 read_file 工具。
+# 此列表与全局配置中的列表合并使用。
+# 示例：["_archive/.*", "_episodes/.*"]
 ignored_memory_patterns: []

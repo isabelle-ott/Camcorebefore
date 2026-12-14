@@ -23,7 +23,7 @@ public:
   [[nodiscard]] std::size_t size() const noexcept;
   [[nodiscard]] bool valid() const noexcept;
   void reset() noexcept;
-  // Explicit cleanup path that reports munmap errno while still dropping ownership.
+  // 显式解除内存映射。即使 munmap 失败也放弃所有权，并返回系统错误号。
   [[nodiscard]] std::optional<int> unmap_with_error() noexcept;
 
   MappedRegion(void *address, std::size_t length, UnmapFunction unmap_function,
@@ -36,4 +36,4 @@ private:
   CleanupFailureSink failure_sink_{nullptr};
 };
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

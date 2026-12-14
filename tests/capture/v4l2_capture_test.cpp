@@ -471,4 +471,4 @@ TEST(V4l2CaptureTest, WaitPollFailurePreservesErrnoWithoutReleasingResources) {
   EXPECT_EQ(fake.munmap_calls, 0);
 }
 
-} // namespace
+} // 匿名命名空间

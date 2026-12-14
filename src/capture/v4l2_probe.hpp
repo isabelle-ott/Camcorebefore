@@ -158,4 +158,4 @@ matches_target_v4l2_mode(std::uint32_t pixel_format,
 [[nodiscard]] V4l2TargetModeProbeResult
 probe_target_v4l2_mode(int fd, const V4l2Syscalls &syscalls);
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

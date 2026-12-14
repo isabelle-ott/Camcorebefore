@@ -60,9 +60,9 @@ public:
     const bool succeeded =
         gst_element_set_state(pipeline_, GST_STATE_NULL) !=
         GST_STATE_CHANGE_FAILURE;
-    // Only remember a successful transition.  If the first attempt fails,
-    // fail_writer (and the destructor) must be allowed to retry and preserve
-    // the cleanup error instead of treating the failed attempt as complete.
+    // 仅当管线成功切换到关闭状态时才标记为已关闭。
+    // 首次切换失败后，fail_writer 和析构函数仍可重试，
+    // 同时保留清理错误，避免把失败的尝试当作已完成的清理。
     shutdown_succeeded_ = succeeded;
     return succeeded;
   }
@@ -89,7 +89,7 @@ void unref_created_elements(const std::vector<GstElement*>& elements) noexcept {
 
 PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                                    const std::string& temporary_path) {
-  GstElement* const pipeline = gst_pipeline_new("camcore-h264-writer");
+  GstElement* const pipeline = gst_pipeline_new("camcore-h264-writer");//创建空管道
   if (pipeline == nullptr) {
     return {std::nullopt,
             media_error("gstreamer_pipeline_create_failed",
@@ -97,6 +97,9 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                         "failed to create GStreamer pipeline")};
   }
 
+  //pair:将两个数据结合在一起
+  //用vector套起来，就是多组数据动态数组
+  //GStreamer 已经把各种视频处理功能封装成了组件，你只需要创建对应的组件，配置参数，然后组合起来使用
   const std::vector<std::pair<const char*, const char*>> specifications{
       {"appsrc", "source"},       {"jpegparse", "jpeg-parser"},
       {"jpegdec", "jpeg-decoder"}, {"videoconvert", "converter"},
@@ -104,8 +107,8 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
       {"h264parse", "h264-parser"}, {"mp4mux", "muxer"},
       {"filesink", "file-sink"},
   };
-  std::vector<GstElement*> elements;
-  elements.reserve(specifications.size());
+  std::vector<GstElement*> elements;//创建动态数组，保存各个Gstreamer组件
+  elements.reserve(specifications.size());//预留空间
   for (const auto& specification : specifications) {
     GstElement* const element =
         gst_element_factory_make(specification.first, specification.second);
@@ -120,18 +123,26 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
     elements.push_back(element);
   }
 
+  //这四个组件后面要单独设置参数
   GstElement* const appsrc = elements[0];
   GstElement* const raw_caps_filter = elements[4];
   GstElement* const encoder = elements[5];
   GstElement* const file_sink = elements[8];
 
+  //width：属性，表示宽度
+  //G_TYPE_INT:整数，后面高度类推
+  //framerate：帧率
+  //GST_TYPE_FRACTION：分数，framerate_numerator表示分子，framerate_denominator表示分母
+  //这里定义输入数据格式
   GstCaps* const input_caps = gst_caps_new_simple(
       "image/jpeg", "width", G_TYPE_INT, static_cast<int>(options.width),
       "height", G_TYPE_INT, static_cast<int>(options.height), "framerate",
       GST_TYPE_FRACTION, static_cast<int>(options.framerate_numerator),
       static_cast<int>(options.framerate_denominator), nullptr);
+  //这里定义编码前的图像格式
   GstCaps* const raw_caps = gst_caps_new_simple(
       "video/x-raw", "format", G_TYPE_STRING, "I420", nullptr);
+
   if (input_caps == nullptr || raw_caps == nullptr) {
     if (input_caps != nullptr) {
       gst_caps_unref(input_caps);
@@ -147,18 +158,27 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                         "failed to create input or raw-video caps")};
   }
 
-  gst_app_src_set_caps(GST_APP_SRC(appsrc), input_caps);
-  gst_caps_unref(input_caps);
+  //设置appsrc输入格式
+  gst_app_src_set_caps(GST_APP_SRC(appsrc), input_caps);//引用计数加******
+  // 释放当前持有的格式对象引用
+  gst_caps_unref(input_caps);//引用计数减1，释放内存******
+  // 设置 capsfilter 要求通过的数据格式
   g_object_set(G_OBJECT(raw_caps_filter), "caps", raw_caps, nullptr);
+  // 释放当前持有的格式对象引用
   gst_caps_unref(raw_caps);
 
+  //设置输入组件，appsrc 的属性，表示输入数据的格式、流类型、是否实时、是否阻塞、最大缓冲区数和最大字节数
+  //之前设置输入数据格式，现在设置工作模式
   g_object_set(G_OBJECT(appsrc), "format", GST_FORMAT_TIME, "stream-type",
                GST_APP_STREAM_TYPE_STREAM, "is-live", TRUE, "block", FALSE,
                "emit-signals", FALSE, "max-buffers",
                static_cast<guint64>(options.appsrc_max_buffers), "max-bytes",
                static_cast<guint64>(options.appsrc_max_bytes), nullptr);
+  //设置文件输出组件，filesink 的属性，表示输出文件路径、是否同步、是否异步
   g_object_set(G_OBJECT(file_sink), "location", temporary_path.c_str(), "sync",
                FALSE, "async", FALSE, nullptr);
+
+  //设置编码器格式
   if (options.encoder_factory == "x264enc") {
     g_object_set(G_OBJECT(encoder), "bitrate", static_cast<guint>(2000U),
                  "key-int-max",
@@ -166,20 +186,24 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                  static_cast<guint>(0U), nullptr);
   }
 
+  //将之前创建好的组件全部都放到管道中
+  //GST_BIN:将管道转换为二进制**类型**，方便后续操作
   gst_bin_add_many(GST_BIN(pipeline), elements[0], elements[1], elements[2],
                    elements[3], elements[4], elements[5], elements[6],
                    elements[7], elements[8], nullptr);
   if (!gst_element_link_many(elements[0], elements[1], elements[2], elements[3],
                              elements[4], elements[5], elements[6], elements[7],
                              elements[8], nullptr)) {
-    gst_object_unref(pipeline);
+    gst_object_unref(pipeline);//失败取消引用
     return {std::nullopt,
             media_error("gstreamer_element_link_failed", "create_pipeline",
                         "gst_element_link_many", "pipeline",
                         "failed to link H.264 writer elements")};
   }
 
+  //获取管道的消息总线，用于接收异步错误和状态变化
   GstBus* const bus = gst_element_get_bus(pipeline);
+  //判断消息总线有没存在
   if (bus == nullptr) {
     gst_object_unref(pipeline);
     return {std::nullopt,
@@ -187,6 +211,8 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                         "gst_element_get_bus", "pipeline",
                         "pipeline returned no message bus")};
   }
+
+  //std::in_place 表示原地构造，即直接在 optional 内部创建 Pipeline 对象。
   return {std::optional<Pipeline>{std::in_place, pipeline, appsrc, bus},
           std::nullopt};
 }
@@ -229,23 +255,30 @@ std::optional<SystemError> validate_options(const H264WriterOptions& options) {
 }
 
 std::string make_temporary_path(const std::string& output_path) {
-  static std::atomic<std::uint64_t> counter{0U};
+  static std::atomic<std::uint64_t> counter{0U};//原子操作保护，保证单次原子操作不会被其他线程拆开干扰
   return output_path + ".camcore.tmp." + std::to_string(::getpid()) + "." +
          std::to_string(counter.fetch_add(1U));
 }
 
 std::optional<SystemError> reserve_temporary_path(const std::string& path) {
-  // O_EXCL makes the temporary name an actual reservation rather than a
-  // check-then-create race.  The filesink will open this already-reserved
-  // name later in the same directory.
-  const int descriptor = ::open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL |
-                                               O_CLOEXEC,
-                                0600);
+  // 使用 O_EXCL（独占创建）直接占用临时文件名，
+  // 避免先检查再创建时被其他进程抢占。
+  // 随后 filesink 会在同一目录中打开该临时文件。
+  const int descriptor = ::open(
+    path.c_str(),  // 文件路径
+    O_WRONLY |     // 只写模式
+    O_CREAT  |     // 文件不存在时创建
+    O_EXCL   |     // 文件已存在时创建失败
+    O_CLOEXEC,     // 执行新程序时自动关闭该文件描述符
+    0600           // 文件访问权限
+  );
+  //判断是否创建失败
   if (descriptor < 0) {
     const int error_number = errno;
     return media_error("gstreamer_temp_output_reserve_failed", "validate_writer",
                        "open", path, std::strerror(error_number));
   }
+  //判断是否关闭失败
   if (::close(descriptor) != 0) {
     const int error_number = errno;
     std::error_code ignored;
@@ -385,9 +418,9 @@ std::optional<SystemError> wait_for_appsrc_capacity(
         queued_bytes <= maximum_bytes - frame_bytes) {
       return std::nullopt;
     }
-    // Queue closure is the producer's cancellation signal.  Check it only
-    // after determining that capacity is actually unavailable: a closed queue
-    // may still contain the final lease(s) that must be flushed to EOS.
+    // 生产者通过关闭队列通知取消。只有确认 appsrc 容量不足后才检查关闭状态，
+    // 因为队列关闭后仍可能有最后几份租约等待处理，
+    // 需要在发送 EOS（流结束信号）前推送这些帧。
     if (queue.closed()) {
       return media_error("gstreamer_push_cancelled", "push_frame",
                          "wait_for_capacity", "queue",
@@ -422,8 +455,9 @@ H264WriterResult fail_writer(BoundedFrameQueue& queue, Pipeline* pipeline,
           std::move(cleanup_error)};
 }
 
-}  // namespace
+}  // 匿名命名空间
 
+//将摄像头采集的 MJPEG 图像帧编码为 H.264，再封装成 MP4 视频文件。
 H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
                                 const H264WriterOptions& options,
                                 MediaStopRequest request_stop) {
@@ -447,7 +481,7 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
             std::move(cleanup_error)};
   }
 
-  auto built = build_pipeline(options, temporary_path);
+  auto built = build_pipeline(options, temporary_path);//根据参数和文件路径，搭建Gstreame管道，并保留搭建结果
   if (built.error.has_value() || !built.pipeline.has_value()) {
     const SystemError error = built.error.value_or(media_error(
         "gstreamer_pipeline_missing", "create_pipeline", "validate",
@@ -455,8 +489,10 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
     return fail_writer(queue, nullptr, temporary_path, 0U, error,
                        request_stop);
   }
+  
   Pipeline& pipeline = *built.pipeline;
 
+  //gst_element_set_state：启动管道
   if (gst_element_set_state(pipeline.element(), GST_STATE_PLAYING) ==
       GST_STATE_CHANGE_FAILURE) {
     return fail_writer(
@@ -467,8 +503,11 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
   }
   const GstClockTime state_timeout =
       static_cast<GstClockTime>(options.state_timeout.count()) * GST_MSECOND;
+
+  //等待并检查启动结果
   const GstStateChangeReturn state_result =
       gst_element_get_state(pipeline.element(), nullptr, nullptr, state_timeout);
+
   if (state_result == GST_STATE_CHANGE_FAILURE ||
       state_result == GST_STATE_CHANGE_ASYNC) {
     const char* const code = state_result == GST_STATE_CHANGE_ASYNC
@@ -484,13 +523,17 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
   const GstClockTime frame_duration = gst_util_uint64_scale(
       GST_SECOND, options.framerate_denominator,
       options.framerate_numerator);
-  // A timed queue wait keeps the consumer responsive to asynchronous
-  // GStreamer bus errors even when the camera is temporarily silent.  The
-  // interval is deliberately short compared with the state/EOS timeouts but
-  // long enough not to spin a CPU when no frame is available.
+  // 即使摄像头暂时没有输出，消费者也会定期结束等待，
+  // 以便及时处理 GStreamer 消息总线上的异步错误。
+  // 等待间隔远短于状态切换和流结束的超时时间，
+  // 同时避免无帧可取时反复轮询占用处理器。
+
+  //每次队列等待的最长时间是100ms
   constexpr auto queue_poll_interval = std::chrono::milliseconds{100};
   std::size_t pushed = 0U;
   while (true) {
+    //target_frames:要录制的帧数
+    //pushed：已经成功推送的参数
     if (options.target_frames != 0U && pushed >= options.target_frames) {
       const auto stop_error = request_capture_stop(request_stop);
       queue.close();
@@ -501,7 +544,10 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
       }
       break;
     }
+
+    //从队列中获取一帧
     auto item = queue.wait_pop_for(queue_poll_interval);
+
     if (item.status == FrameQueuePopStatus::Empty) {
       const auto asynchronous_error = pop_bus_error(pipeline.bus());
       if (asynchronous_error.has_value()) {
@@ -518,12 +564,14 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
     }
 
     FrameLease& lease = *item.lease;
+
+    //metadata带了图像相关的数据
     const FrameMetadata& metadata = lease.metadata();
     if (!lease.valid() || lease.data() == nullptr || lease.size() == 0U ||
         metadata.bytes_used != lease.size() ||
         metadata.width != options.width || metadata.height != options.height ||
         metadata.pixel_format != V4L2_PIX_FMT_MJPEG) {
-      lease.release();
+      lease.release();//有问题的时候立刻归还
       return fail_writer(
           queue, &pipeline, temporary_path, pushed,
           media_error("gstreamer_frame_invalid", "push_frame", "validate",
@@ -537,14 +585,15 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
     if (capacity_error.has_value()) {
       lease.release();
       if (capacity_error->code == "gstreamer_push_cancelled") {
-        // Keep already-pushed frames and finish them with EOS.  The producer
-        // has closed the queue, so no future frame can make this wait useful.
+        // 保留已推送的帧，并发送流结束信号完成写入。
+        // 生产者已关闭队列，不会再有新帧到达，无需继续等待。
         break;
       }
       return fail_writer(queue, &pipeline, temporary_path, pushed,
                          *capacity_error, request_stop);
     }
 
+    //申请一块由 GStreamer 管理的缓冲区，大小与当前图像帧一致
     GstBuffer* const buffer =
         gst_buffer_new_allocate(nullptr, lease.size(), nullptr);
     if (buffer == nullptr) {
@@ -567,11 +616,13 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
                       "failed to copy complete frame into GStreamer buffer"),
           request_stop);
     }
-    GST_BUFFER_PTS(buffer) =
-        static_cast<GstClockTime>(pushed) * frame_duration;
+
+    GST_BUFFER_PTS(buffer) = static_cast<GstClockTime>(pushed) * frame_duration;
+
     GST_BUFFER_DURATION(buffer) = frame_duration;
 
-    // gst_app_src_push_buffer takes ownership of buffer for every return code.
+    // 无论返回何种状态，gst_app_src_push_buffer 都会接管缓冲区的所有权。
+    //将图像推入Gstreamer
     const GstFlowReturn flow = gst_app_src_push_buffer(pipeline.appsrc(), buffer);
     lease.release();
     if (flow != GST_FLOW_OK) {
@@ -594,6 +645,7 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
       break;
     }
 
+    //检查Gstreamer消息总线上有没有异步错误
     const auto asynchronous_error = pop_bus_error(pipeline.bus());
     if (asynchronous_error.has_value()) {
       return fail_writer(queue, &pipeline, temporary_path, pushed,
@@ -608,6 +660,8 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
                     "appsrc", "no frames were pushed to the media pipeline"),
         request_stop);
   }
+
+  //EOS:表示数据流结束-----------------------
   const GstFlowReturn eos_result = gst_app_src_end_of_stream(pipeline.appsrc());
   if (eos_result != GST_FLOW_OK) {
     return fail_writer(
@@ -619,9 +673,11 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
 
   const GstClockTime eos_timeout =
       static_cast<GstClockTime>(options.eos_timeout.count()) * GST_MSECOND;
+
   GstMessage* const terminal_message = gst_bus_timed_pop_filtered(
       pipeline.bus(), eos_timeout,
       static_cast<GstMessageType>(GST_MESSAGE_ERROR | GST_MESSAGE_EOS));
+
   if (terminal_message == nullptr) {
     return fail_writer(
         queue, &pipeline, temporary_path, pushed,
@@ -629,6 +685,7 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
                     "pipeline", "timed out waiting for muxer EOS"),
         request_stop);
   }
+
   if (GST_MESSAGE_TYPE(terminal_message) == GST_MESSAGE_ERROR) {
     const SystemError error = bus_error(terminal_message);
     gst_message_unref(terminal_message);
@@ -648,12 +705,10 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
 
   const std::filesystem::path temporary{temporary_path};
   std::error_code filesystem_error;
-  const bool nonempty = std::filesystem::is_regular_file(temporary,
-                                                          filesystem_error) &&
-                        !filesystem_error &&
-                        std::filesystem::file_size(temporary, filesystem_error) >
-                            0U &&
-                        !filesystem_error;
+  const bool nonempty = std::filesystem::is_regular_file(temporary, filesystem_error) && //是不是普通文件
+                        !filesystem_error && //查询文件类型是否成功
+                        std::filesystem::file_size(temporary, filesystem_error) > 0U && //文件大小是否大于0
+                        !filesystem_error;//获取文件大小是否成功
   if (!nonempty) {
     return fail_writer(
         queue, &pipeline, temporary_path, pushed,
@@ -663,10 +718,10 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
         request_stop);
   }
 
-  // Linux renameat2(RENAME_NOREPLACE) atomically commits the finalized file
-  // while refusing to overwrite a destination created after initial
-  // validation.  Unlike link()+unlink(), success cannot leave two names if a
-  // later cleanup operation fails.
+  // 在 Linux 上通过 renameat2(RENAME_NOREPLACE) 原子地发布写完的文件。
+  // 若其他进程在初次检查后创建了目标文件，该操作会拒绝覆盖。
+  // 这样就无需先创建硬链接再删除临时文件，
+  // 避免删除失败时同一文件留下两个名称。
   const auto publish_error =
       publish_without_replace(temporary_path, options.output_path);
   if (publish_error.has_value()) {
@@ -678,4 +733,4 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
   return {H264WriterStatus::Completed, pushed, std::nullopt, std::nullopt};
 }
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

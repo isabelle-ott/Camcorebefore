@@ -94,7 +94,7 @@ bool set_nonblocking(const int descriptor) noexcept {
     return ::fcntl(descriptor, F_SETFL, flags | O_NONBLOCK) == 0;
 }
 
-// 创建管道并给两端设置 close-on-exec；任一步失败都在这里清理已创建的描述符。
+// 创建管道并设置执行新程序时自动关闭描述符。任一步失败都要清理已创建的描述符。
 bool make_pipe(PipePair& pipe) noexcept {
     int descriptors[2]{};//初始化0
     if (::pipe(descriptors) != 0) {
@@ -134,7 +134,7 @@ bool contains_nul(const std::vector<std::string>& argv) {
     );
 }
 
-// 命令及其全部参数必须精确命中允许列表，避免此 runner 成为通用 shell 执行入口。
+// 命令及全部参数必须与允许列表完全匹配，防止执行器被用来运行任意命令。
 bool is_allowed_command(const std::vector<std::string>& argv) {
     if (argv.empty() || contains_nul(argv)) {
         return false;
@@ -422,7 +422,7 @@ CommandResult failure_result(
     return {outcome, exit_code, {}, std::move(message)};
 }
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -653,4 +653,4 @@ CommandResult execute_command(const CommandSpec& spec) {
     return run_command(spec);
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -70,7 +70,7 @@ ProbeResult dependency_missing_result() {
     };
 }
 
-} // namespace
+} // 匿名命名空间
 
 namespace camcore::detail {
 
@@ -210,4 +210,4 @@ ProbeResult collect_mpp_probe() {
     return collect_mpp_probe(run_command, read_mpp_availability);
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

@@ -230,7 +230,7 @@ int exit_code_for_error(const SystemError &error) noexcept {
   return 5;
 }
 
-} // namespace
+} // 匿名命名空间
 
 V4l2ProbeCliResult
 probe_v4l2_device_report(const std::string_view device_path) {
@@ -306,4 +306,4 @@ V4l2ProbeCliResult probe_v4l2_device_report(const std::string_view device_path,
           5};
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

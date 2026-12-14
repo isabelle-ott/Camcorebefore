@@ -33,7 +33,7 @@ bool is_allowed_probe_status(const std::string_view status) {
     return false;
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(DoctorContractTest, ProbeStatusValuesAreFrozen) {
     EXPECT_EQ(

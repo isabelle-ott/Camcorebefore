@@ -82,7 +82,7 @@ namespace {
       return std::string(value);
   }
 
-  } // namespace
+  } // 匿名命名空间
 
   namespace camcore::detail {
 
@@ -158,4 +158,4 @@ namespace {
   ProbeResult collect_os_probe() {
       return collect_os_probe(read_os_release_file);
     }
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

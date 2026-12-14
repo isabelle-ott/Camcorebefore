@@ -7,9 +7,9 @@
 
 namespace camcore::detail {
 
-// Metadata that travels with one captured frame.  bytes_used is the number of
-// bytes currently valid in the associated slot; it is deliberately separate
-// from the fixed slot capacity.
+// 随采集帧一起传递的元数据。
+// bytes_used 表示当前槽位中有效数据的字节数，
+// 与槽位的固定容量分开记录。
 struct FrameMetadata final {
   std::size_t bytes_used{0U};
   std::uint32_t sequence{0U};
@@ -21,12 +21,12 @@ struct FrameMetadata final {
 
 struct FramePoolState;
 
-// Move-only ownership token for one fixed frame-pool slot.
+// 帧租约独占帧池中的一个固定槽位，只能移动。
 //
-// A lease owns the slot until release() or destruction.  Its shared control
-// state keeps the slot storage alive if a caller accidentally lets the pool
-// object leave scope first; normal pipeline shutdown must still release all
-// leases before destroying the pool.
+// 租约在调用 release() 或析构时归还槽位。
+// 共享的控制状态会维持槽位存储的生命周期，
+// 即使帧池对象意外提前析构，租约也能继续访问该槽位。
+// 正常关闭管线时，仍须先归还所有租约，再销毁帧池。
 class FrameLease final {
 public:
   FrameLease() noexcept = default;
@@ -45,17 +45,17 @@ public:
   [[nodiscard]] std::size_t size() const noexcept;
   [[nodiscard]] const FrameMetadata& metadata() const noexcept;
 
-  // Copies one frame into this lease.  The source may be null only when
-  // bytes_used is zero.  Metadata must agree with the copied byte count.
+  // 将一帧数据复制到租约持有的槽位。仅当 bytes_used 为 0 时源指针才可为空。
+  // 元数据中的有效字节数必须与实际复制的字节数一致。
   [[nodiscard]] bool copy_from(const void* source, std::size_t bytes_used,
                                const FrameMetadata& metadata) noexcept;
 
-  // Synonym used by producers that model the operation as a write.
+  // 写入接口与复制接口等价，供生产者使用。
   [[nodiscard]] bool write(const void* source, std::size_t bytes_used,
                            const FrameMetadata& metadata) noexcept;
 
-  // Idempotent explicit release.  The destructor performs the same operation
-  // when the caller does not release explicitly.
+  // 显式归还槽位，可重复调用。
+  // 若调用方未主动归还，析构函数会自动归还。
   void release() noexcept;
 
 private:
@@ -69,8 +69,8 @@ private:
   bool active_{false};
 };
 
-// Fixed-capacity pool of byte slots.  Slot storage is allocated once during
-// construction and each slot address remains stable for the pool lifetime.
+// 固定容量的帧池。构造时一次性分配所有槽位的存储空间，
+// 每个槽位的地址在帧池存续期间保持不变。
 class FramePool final {
 public:
   FramePool(std::size_t slot_count, std::size_t slot_capacity);
@@ -92,4 +92,4 @@ private:
   std::shared_ptr<FramePoolState> state_{};
 };
 
-}  // namespace camcore::detail
+}  // 命名空间 camcore::detail

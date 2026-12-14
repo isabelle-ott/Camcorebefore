@@ -395,7 +395,7 @@ TEST(ProbeCliTest, RejectedPathReturnsSchemaJsonAndExitThree) {
 }
 
 TEST(ProbeCliTest, MissingDirectDeviceReturnsPathError) {
-    // Arrange/Act: the path shape is valid, but the device node is absent.
+    // 执行探测：设备路径格式正确，但对应节点不存在。
     const ProcessResult result = run_camcore({
         "probe",
         "--device",
@@ -403,7 +403,7 @@ TEST(ProbeCliTest, MissingDirectDeviceReturnsPathError) {
         "--json"
     });
 
-    // Assert: replace this placeholder with the expected exit-code assertion.
+    // 验证：退出码应符合路径错误的约定。
     EXPECT_EQ(result.exit_code, 3);
 }
 
@@ -476,4 +476,4 @@ TEST(RecordH264CliTest, MissingDeviceReturnsStructuredPathError) {
               0U);
 }
 
-} // namespace
+} // 匿名命名空间

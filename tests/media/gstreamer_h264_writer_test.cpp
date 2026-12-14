@@ -236,8 +236,8 @@ TEST(GstreamerH264WriterTest, FinalizesPartialQueueWhenProducerStopsEarly) {
                                      V4L2_PIX_FMT_MJPEG}));
   ASSERT_EQ(queue.try_push(std::move(*lease)),
             camcore::detail::FrameQueuePushStatus::Accepted);
-  // Closing the producer side before the target is reached models SIGINT or
-  // SIGTERM after a partial recording.  The consumer must still send EOS.
+  // 在达到目标帧数前关闭生产者一侧的队列，模拟录制途中收到
+  // SIGINT（中断信号）或 SIGTERM（终止信号）。消费者仍须发送流结束信号。
   queue.close();
 
   auto options = camcore::detail::H264WriterOptions{};
@@ -255,4 +255,4 @@ TEST(GstreamerH264WriterTest, FinalizesPartialQueueWhenProducerStopsEarly) {
   remove_if_present(output);
 }
 
-}  // namespace
+}  // 匿名命名空间

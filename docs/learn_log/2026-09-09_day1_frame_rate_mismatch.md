@@ -204,7 +204,7 @@ UVC 传输错误或设备内部行为。
 
 - [Day 1 收口报告](../../evidence/day1/20260909-closeout/summary.md)
 - [目标板 HIL 原始输出](../../evidence/day1/20260909-closeout/target-hil-raw.txt)
-- [冲刺进度](../sprint-progress.md)
+- [帧率与时间来源的改进计划](../roadmap.md#12-帧率与时间来源)
 
 原始日志 SHA-256：
 

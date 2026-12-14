@@ -81,8 +81,8 @@ read_cpu_information_from_system() {
         return {false, {}, {}, {}, error_number};
     }
 
-    // device-tree/model is optional; x86 and other non-DT systems can still
-    // be identified from cpuinfo and uname.
+    // 设备树中的 device-tree/model 是可选项。对于 x86 等不使用设备树的系统，
+    // 仍可通过 cpuinfo 和 uname 获取处理器信息。
     const BoundedFileRead device_tree_model = read_bounded_file(
         k_device_tree_model_path,
         k_device_tree_model_limit
@@ -265,4 +265,4 @@ namespace camcore::detail {
         return collect_cpu_information(read_cpu_information_from_system);
     }
   
-    } // namespace camcore::detail
+    } // 命名空间 camcore::detail

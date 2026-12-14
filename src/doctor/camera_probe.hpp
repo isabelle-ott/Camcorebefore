@@ -7,7 +7,7 @@
 
 namespace camcore::detail {
 
-// 一个 video4linux 节点的只读快照，由 collector 从 sysfs 收集。
+// 单个视频设备节点的只读快照，由采集函数从 sysfs 读取。
 // node 仅用于定位当前的 /dev/videoN 入口；该编号会变化，不能作为设备身份。
 struct VideoNodeObservation final {
     const std::string node;
@@ -28,7 +28,7 @@ struct UsbIdentityObservation final {
     const std::string serial;
 };
 
-// 调用方根据真实设备 inventory 提供的待验证摄像头身份。
+// 调用方根据实际设备清单提供待验证的摄像头身份信息。
 // 此处不内置任何 VID/PID，避免把猜测的硬件信息当作事实。
 struct CameraTarget final {
     const std::string vendor_id;
@@ -38,7 +38,7 @@ struct CameraTarget final {
 
 // 一次 /sys/class/video4linux 枚举的完整只读结果。
 struct CameraInventoryObservation final {
-    // false 表示枚举本身失败，decision 应返回 camera_enumeration_failed。
+    // false 表示枚举失败，判断函数应返回 camera_enumeration_failed。
     const bool enumeration_succeeded;
     // 仅当枚举成功时，这些节点才代表当前可观察到的视频设备。
     const std::vector<VideoNodeObservation> video_nodes;
@@ -46,7 +46,7 @@ struct CameraInventoryObservation final {
     const int error_number;
 };
 
-// 可替换的枚举入口：测试传入 fake reader，生产代码使用真实 sysfs reader。
+// 可替换的枚举入口：测试时传入模拟读取函数，实际运行时读取 sysfs。
 using CameraInventoryReader = CameraInventoryObservation (*)();
 
 [[nodiscard]] UsbIdentityObservation
@@ -54,19 +54,19 @@ using CameraInventoryReader = CameraInventoryObservation (*)();
       const std::vector<UsbIdentityObservation>& ancestors
 );
 
-// 纯 decision：只比较 observation 与 target，不读取 sysfs、/dev 或其他系统状态。
+// 只比较观测结果与目标设备，不读取 sysfs、/dev 或其他系统状态。
 [[nodiscard]] ProbeResult decide_camera_probe(
     const CameraInventoryObservation& observation,
     const CameraTarget& target
 );
 
-// 可测试的 collector：调用 reader 取得观察值后，再交给纯 decision 判断。
+// 可测试的采集入口：调用传入的读取函数，再把观测结果交给判断函数。
 [[nodiscard]] ProbeResult collect_camera_probe(
     const CameraTarget& target,
     CameraInventoryReader reader
 );
 
-// 生产 collector：读取 /sys/class/video4linux 并向 USB 父目录查找身份字段。
+// 实际采集入口：读取 /sys/class/video4linux，向上查找 USB 父设备的身份字段。
 [[nodiscard]] ProbeResult collect_camera_probe(const CameraTarget& target);
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

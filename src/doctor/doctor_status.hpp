@@ -30,4 +30,4 @@ enum class ProbeConclusion {
 
 [[nodiscard]] std::string_view probe_status_name(ProbeStatus status) noexcept;
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail

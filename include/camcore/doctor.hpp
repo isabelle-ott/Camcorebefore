@@ -6,4 +6,4 @@ namespace camcore {
 
 [[nodiscard]] std::string doctor_report_json();
 
-} // namespace camcore
+} // 命名空间 camcore

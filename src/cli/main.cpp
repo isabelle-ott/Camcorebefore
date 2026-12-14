@@ -21,7 +21,7 @@ void print_probe_usage() {
     std::cerr << "Usage: camcore probe --device PATH --json\n";
 }
 
-} // namespace
+} // 匿名命名空间
 
 //这里argv[0]永远是你的程序名，所以这里要输入camcore doctor --json
 int main(int argc, char* argv[]) {

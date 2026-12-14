@@ -111,6 +111,16 @@ ffprobe -v error -select_streams v:0 -count_frames \
   -of default=noprint_wrappers=1 "$record_dir/clip.mp4"
 ```
 
+在安装了 FFmpeg 的 Linux 开发板上，继续检查完整解码与摄像头释放。先确认没有其他程序在用同一设备，然后在录像命令退出后运行。
+
+```bash
+ffmpeg -nostdin -v error -xerror -i "$record_dir/clip.mp4" -f null -
+fuser -v /dev/video0
+./build-ninja/camcore capture-one --device /dev/video0 --output "$record_dir/reopen.jpg" --json
+```
+
+解码应成功，`fuser` 应不再列出录像进程，重新拍照应返回 `captured`。首帧前主动停止时没有可供解码的 MP4，单独核对退出状态和设备释放。
+
 ## 改完代码后编译和测试
 
 在 Ubuntu 的项目根目录，按需要选一条。快捷命令定义在仓库的 [Makefile](../../Makefile) 中。
@@ -134,4 +144,4 @@ ffprobe -v error -select_streams v:0 -count_frames \
 | 只打印 `Usage: camcore ...` | 复制对应小节的整行命令，保留参数顺序和末尾的 `--json`。 |
 | 设备存在，但打开时报 `Permission denied` 或设备忙 | 用 `ls -l /dev/video0` 和 `id` 对照设备权限与当前用户组；若另一个程序正占用摄像头，关闭它再试。 |
 | 录像报告 `gstreamer_element_missing` | 查看报告指出的插件。若缺的是 H.264 编码器，用 `gst-inspect-1.0 x264enc` 检查；本机该插件已就绪。 |
-| 想直接播放局域网直播 | 当前版本提供诊断、探测、单帧拍照和 MP4 录像四个命令。单客户端 RTSP（注释：实时流协议）直播的进度见[冲刺记录](../sprint-progress.md)。 |
+| 想直接播放局域网直播 | 本地版本提供诊断、探测、单帧拍照和 MP4 录像四个命令。板端 RTSP（注释：实时流协议）原型与本地集成进度见[验收记录](../sprint-progress.md)。 |

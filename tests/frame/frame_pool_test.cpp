@@ -43,7 +43,7 @@ TEST(FramePoolTest, AcquiresExactlyFixedNumberOfStableSlots) {
   EXPECT_EQ(pool.slot_capacity(), 64U);
   EXPECT_EQ(pool.available_count(), 0U);
 
-  // 槽位地址在 pool 生命周期内不因获取顺序改变。
+  // 帧池存续期间，获取顺序不会改变槽位地址。
   EXPECT_NE(first->data(), second->data());
   EXPECT_NE(first->data(), third->data());
   EXPECT_NE(second->data(), third->data());
@@ -168,7 +168,7 @@ TEST(FramePoolTest, PoolStateOutlivesPoolUntilLeaseIsReleased) {
     lease = std::move(*acquired);
   }
 
-  // Lease 仍拥有其控制状态，不能悬空指向已经析构的 FramePool。
+  // 租约仍持有共享控制状态，不能悬空指向已析构的帧池。
   EXPECT_TRUE(lease.valid());
   EXPECT_EQ(lease.data(), address);
   EXPECT_EQ(lease.capacity(), 16U);
@@ -206,4 +206,4 @@ TEST(FramePoolTest, ConcurrentAcquireAndReleasePreservesCapacity) {
   EXPECT_GT(acquired_count.load(), 0);
 }
 
-}  // namespace
+}  // 匿名命名空间

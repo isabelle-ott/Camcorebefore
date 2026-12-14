@@ -113,7 +113,7 @@ camcore::detail::CameraInventoryObservation failed_camera_inventory() {
     return {false, {}, EACCES};
 }
 
-} // namespace
+} // 匿名命名空间
 
 TEST(
     CameraUsbIdentitySelectionTest,

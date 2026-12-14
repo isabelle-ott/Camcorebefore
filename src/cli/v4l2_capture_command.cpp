@@ -471,7 +471,7 @@ V4l2CaptureOneCliResult capture_one_v4l2_frame_report_impl(
     };
 }
 
-} // namespace
+} // 匿名命名空间
 
 V4l2CaptureOneCliResult capture_one_v4l2_frame_report(
     const std::string_view device_path,
@@ -498,4 +498,4 @@ V4l2CaptureOneCliResult capture_one_v4l2_frame_report(
     );
 }
 
-} // namespace camcore::detail
+} // 命名空间 camcore::detail
