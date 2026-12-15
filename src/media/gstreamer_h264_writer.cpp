@@ -21,12 +21,19 @@ namespace camcore::detail {
 
 namespace {
 
-SystemError media_error(const std::string& code, const std::string& stage,
-                        const std::string& operation,
-                        const std::string& resource,
-                        const std::string& message) {
-  return {code, stage, operation, resource, std::nullopt, std::nullopt,
-          message, ErrorContext{}};
+// 将媒体处理过程中发生的错误封装成 SystemError，供调用方检查和报告。
+SystemError media_error(
+    const std::string& code,       // 错误标识，如 gstreamer_frame_invalid
+    const std::string& stage,      // 出错阶段，如推送图像帧
+    const std::string& operation,  // 出错时执行的操作，如校验帧数据
+    const std::string& resource,   // 涉及的资源，如帧租约或文件路径
+    const std::string& message) {  // 具体的错误描述
+  // 按 SystemError 成员的声明顺序初始化各字段。
+  return {code, stage, operation, resource,
+          std::nullopt,     // ioctl 留空，不指定设备控制命令
+          std::nullopt,     // error_number 留空，不单独记录系统错误码
+          message,
+          ErrorContext{}};  // 格式、分辨率和帧间隔的索引均为空
 }
 
 class Pipeline final {
@@ -87,6 +94,45 @@ void unref_created_elements(const std::vector<GstElement*>& elements) noexcept {
   }
 }
 
+
+
+//GstPad:指向当前被监控的接口
+//GstPadProbeInfo:指向当前探针的数据信息
+//gpointer：指向用户自定义的数据
+GstPadProbeReturn ensure_buffer_duration(
+  GstPad* pad,
+  GstPadProbeInfo* info,
+  gpointer user_data){
+
+  (void)pad;
+  // 获取当前经过探针的缓冲区
+  GstBuffer* buffer = GST_PAD_PROBE_INFO_BUFFER(info);
+
+  // 没有缓冲区时直接放行
+  if (buffer == nullptr) {
+     return GST_PAD_PROBE_OK;
+  }
+
+  if(!GST_BUFFER_DURATION_IS_VALID(buffer) || GST_BUFFER_DURATION(buffer) == 0U){
+    //为什么这里已经获取了buffer的指针，还是不能够直接修改，一个Gstreamer的缓冲区有可能被多个组件持有，所以直接修改会影响
+    const auto* default_duration = static_cast<const GstClockTime*>(user_data);//这里不使用局部变量的原因是因为，局部变量离开这个函数会失去作用，但是如果是用当前情况使用new划分内存，等之后free
+    if(default_duration == nullptr){
+      return GST_PAD_PROBE_OK;
+    }
+
+  
+    buffer = gst_buffer_make_writable(buffer);
+    GST_PAD_PROBE_INFO_DATA(info) = buffer;
+    
+    if(buffer == nullptr){
+      return GST_PAD_PROBE_DROP;
+    }
+    GST_BUFFER_DURATION(buffer)  = *default_duration;
+  }
+  return GST_PAD_PROBE_OK;
+
+}
+
 PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                                    const std::string& temporary_path) {
   GstElement* const pipeline = gst_pipeline_new("camcore-h264-writer");//创建空管道
@@ -101,10 +147,14 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
   //用vector套起来，就是多组数据动态数组
   //GStreamer 已经把各种视频处理功能封装成了组件，你只需要创建对应的组件，配置参数，然后组合起来使用
   const std::vector<std::pair<const char*, const char*>> specifications{
-      {"appsrc", "source"},       {"jpegparse", "jpeg-parser"},
-      {"jpegdec", "jpeg-decoder"}, {"videoconvert", "converter"},
-      {"capsfilter", "raw-caps"}, {options.encoder_factory.c_str(), "encoder"},
-      {"h264parse", "h264-parser"}, {"mp4mux", "muxer"},
+      {"appsrc", "source"},
+      {"jpegparse", "jpeg-parser"},
+      {"jpegdec", "jpeg-decoder"}, 
+      {"videoconvert", "converter"},
+      {"capsfilter", "raw-caps"}, 
+      {options.encoder_factory.c_str(), "encoder"},
+      {"h264parse", "h264-parser"},
+      {"mp4mux", "muxer"},
       {"filesink", "file-sink"},
   };
   std::vector<GstElement*> elements;//创建动态数组，保存各个Gstreamer组件
@@ -137,8 +187,7 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
   GstCaps* const input_caps = gst_caps_new_simple(
       "image/jpeg", "width", G_TYPE_INT, static_cast<int>(options.width),
       "height", G_TYPE_INT, static_cast<int>(options.height), "framerate",
-      GST_TYPE_FRACTION, static_cast<int>(options.framerate_numerator),
-      static_cast<int>(options.framerate_denominator), nullptr);
+      GST_TYPE_FRACTION, 0, 1, nullptr);
   //这里定义编码前的图像格式
   GstCaps* const raw_caps = gst_caps_new_simple(
       "video/x-raw", "format", G_TYPE_STRING, "I420", nullptr);
@@ -200,6 +249,50 @@ PipelineBuildResult build_pipeline(const H264WriterOptions& options,
                         "gst_element_link_many", "pipeline",
                         "failed to link H.264 writer elements")};
   }
+
+  GstPad* const parser_pad = gst_element_get_static_pad(elements[6] , "src");
+  if(parser_pad == nullptr){
+    gst_object_unref(pipeline);
+    return {std::nullopt,
+            media_error("gstreamer_parser_pad_missing", 
+                        "create_pipeline",
+                        "gst_element_get_static_pad", 
+                        "h264-parser:src",
+                        "failed to get H.264 parser source pad")};
+  }
+
+  // 注册缓冲区探针
+  auto* default_duration = g_new(GstClockTime, 1);
+
+  //根据配置帧率计算默认帧持续时间，单位是ns
+  *default_duration = gst_util_uint64_scale(
+    GST_SECOND,
+    options.framerate_denominator,
+    options.framerate_numerator
+  );
+
+  const gulong probe_id = gst_pad_add_probe(
+    parser_pad,                 //监控端口
+    GST_PAD_PROBE_TYPE_BUFFER,
+    ensure_buffer_duration,     //回调函数
+    default_duration,           //传入的自定义数据
+    g_free
+  );
+
+  gst_object_unref(parser_pad);
+  if(probe_id == 0){
+    
+    g_free(default_duration);
+    gst_object_unref(pipeline);
+    
+    return {std::nullopt,
+            media_error("gstreamer_duration_probe_failed",
+                        "create_pipeline",
+                        "gst_pad_add_probe",
+                        "h264-parser:src",
+                        "failed to register duration probe")};
+  }
+
 
   //获取管道的消息总线，用于接收异步错误和状态变化
   GstBus* const bus = gst_element_get_bus(pipeline);
@@ -531,7 +624,12 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
   //每次队列等待的最长时间是100ms
   constexpr auto queue_poll_interval = std::chrono::milliseconds{100};
   std::size_t pushed = 0U;
+
+  std::int64_t timestamp_first_us = 0;
+
+  //循环开始
   while (true) {
+
     //target_frames:要录制的帧数
     //pushed：已经成功推送的参数
     if (options.target_frames != 0U && pushed >= options.target_frames) {
@@ -580,6 +678,10 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
           request_stop);
     }
 
+    if(pushed == 0U){
+      timestamp_first_us = metadata.timestamp_microseconds;
+    }
+
     const auto capacity_error =
         wait_for_appsrc_capacity(pipeline, queue, options, lease.size());
     if (capacity_error.has_value()) {
@@ -617,7 +719,9 @@ H264WriterResult write_h264_mp4(BoundedFrameQueue& queue,
           request_stop);
     }
 
-    GST_BUFFER_PTS(buffer) = static_cast<GstClockTime>(pushed) * frame_duration;
+    const std::int64_t elapsed_us = metadata.timestamp_microseconds - timestamp_first_us;
+
+    GST_BUFFER_PTS(buffer) = static_cast<GstClockTime>(elapsed_us)*GST_USECOND; 
 
     GST_BUFFER_DURATION(buffer) = frame_duration;
 
